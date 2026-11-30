@@ -1,0 +1,143 @@
+{% load static %}
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>{% block title %}ArchAI — AI Tech Lead Mentor{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/layout.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pages.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body data-page="{{ page }}">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <noscript>
+    <div class="form-alert form-alert--warning" style="margin:16px;">
+      ArchAI requires JavaScript to run interactive mentoring, discovery, and workspace tools.
+    </div>
+  </noscript>
+
+  {% block body_shell %}
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="topbar__brand" href="/">
+        <span class="topbar__logo" aria-hidden="true">A</span>
+        <span class="topbar__name">ArchAI</span>
+      </a>
+
+      <div class="topbar__spacer"></div>
+
+      {% if request.user.is_authenticated %}
+      <nav class="topbar__nav" aria-label="Primary navigation">
+        {% if request.user.is_instructor %}
+          <a class="topbar__nav-link {% if page == 'instructor-learners' or page == 'instructor-report' %}active{% endif %}" href="/instructor/">Learners</a>
+        {% else %}
+          <a class="topbar__nav-link {% if page == 'projects' or page == 'project-new' or page == 'discovery' or page == 'workspace' %}active{% endif %}" href="/projects/">Projects</a>
+          <a class="topbar__nav-link {% if page == 'dashboard' or page == 'project-dashboard' %}active{% endif %}" href="/me/">Dashboard</a>
+          <a class="topbar__nav-link {% if page == 'achievements' %}active{% endif %}" href="/me/achievements/">Achievements</a>
+        {% endif %}
+      </nav>
+
+      {% if not request.user.is_instructor %}
+      <div class="topbar__xp-chip" data-xp-chip title="Experience Points">
+        Lvl {{ request.user.profile.xp_level|default:1 }} · {{ request.user.profile.total_xp|default:0 }} XP
+      </div>
+      {% endif %}
+
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme" title="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+
+      <div class="topbar__user-menu">
+        <button type="button" class="topbar__avatar" data-user-menu-btn aria-expanded="false" aria-haspopup="true" aria-label="Account menu">
+          {{ request.user.full_name|default:request.user.email|slice:":1"|upper }}
+        </button>
+        <div class="topbar__dropdown" data-user-dropdown role="menu">
+          <div class="topbar__dropdown-header">
+            <div class="topbar__dropdown-name">{{ request.user.full_name|default:"User" }}</div>
+            <div class="topbar__dropdown-email">{{ request.user.email }}</div>
+          </div>
+          <a class="topbar__dropdown-item" href="/me/profile/" role="menuitem">Profile &amp; Settings</a>
+          {% if not request.user.is_instructor %}
+          <a class="topbar__dropdown-item" href="/me/achievements/" role="menuitem">Badges &amp; XP</a>
+          {% endif %}
+          <button type="button" class="topbar__dropdown-item danger" data-logout role="menuitem">Sign out</button>
+        </div>
+      </div>
+      {% else %}
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme" title="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+      <nav class="topbar__nav" aria-label="Guest navigation">
+        <a class="topbar__nav-link" href="/login/">Sign in</a>
+        <a class="btn btn-primary btn-sm" href="/register/">Get started</a>
+      </nav>
+      {% endif %}
+    </header>
+
+    <div class="page-body">
+      {% if request.user.is_authenticated and page != 'workspace' %}
+      <aside class="sidebar" aria-label="Sidebar navigation">
+        {% if request.user.is_instructor %}
+        <div class="sidebar__section">
+          <div class="sidebar__label">Instructor</div>
+          <a class="sidebar__link {% if page == 'instructor-learners' %}active{% endif %}" href="/instructor/">Assigned Learners</a>
+          <a class="sidebar__link {% if page == 'profile' %}active{% endif %}" href="/me/profile/">Profile &amp; Settings</a>
+        </div>
+        {% else %}
+        <div class="sidebar__section">
+          <div class="sidebar__label">Workspace</div>
+          <a class="sidebar__link {% if page == 'projects' or page == 'discovery' %}active{% endif %}" href="/projects/">Projects</a>
+          <a class="sidebar__link {% if page == 'project-new' %}active{% endif %}" href="/projects/new/">+ New Project</a>
+          <a class="sidebar__link {% if page == 'dashboard' or page == 'project-dashboard' %}active{% endif %}" href="/me/">Dashboard</a>
+        </div>
+        <div class="sidebar__section">
+          <div class="sidebar__label">Growth</div>
+          <a class="sidebar__link {% if page == 'achievements' %}active{% endif %}" href="/me/achievements/">Achievements &amp; XP</a>
+          <a class="sidebar__link {% if page == 'onboarding' %}active{% endif %}" href="/onboarding/">Skill Quiz</a>
+          <a class="sidebar__link {% if page == 'profile' %}active{% endif %}" href="/me/profile/">Profile &amp; Settings</a>
+        </div>
+        {% endif %}
+      </aside>
+      {% endif %}
+
+      <main id="main-content" class="main-content {% block main_class %}{% endblock %}" tabindex="-1">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+
+    {% if request.user.is_authenticated %}
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-nav__items">
+        {% if request.user.is_instructor %}
+          <a class="mobile-nav__item {% if page == 'instructor-learners' %}active{% endif %}" href="/instructor/">Learners</a>
+          <a class="mobile-nav__item {% if page == 'profile' %}active{% endif %}" href="/me/profile/">Profile</a>
+        {% else %}
+          <a class="mobile-nav__item {% if page == 'projects' %}active{% endif %}" href="/projects/">Projects</a>
+          <a class="mobile-nav__item {% if page == 'dashboard' %}active{% endif %}" href="/me/">Dashboard</a>
+          <a class="mobile-nav__item {% if page == 'achievements' %}active{% endif %}" href="/me/achievements/">Badges</a>
+          <a class="mobile-nav__item {% if page == 'profile' %}active{% endif %}" href="/me/profile/">Profile</a>
+        {% endif %}
+      </div>
+    </nav>
+    {% endif %}
+  </div>
+  {% endblock %}
+
+  <div class="toast-container" data-toast-container aria-live="polite" aria-atomic="true"></div>
+  {{ bootstrap|json_script:"bootstrap" }}
+  <script type="module" src="{% static 'js/core/shell.js' %}"></script>
+  {% block page_script %}{% endblock %}
+</body>
+</html>

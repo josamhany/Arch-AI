@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Create Account — ArchAI{% endblock %}
+{% block body_shell %}
+<div class="auth-layout">
+  <main id="main-content" class="auth-card" tabindex="-1">
+    <div class="auth-brand">
+      <a href="/" class="auth-brand__logo" style="text-decoration:none;">A</a>
+      <div class="auth-brand__name">ArchAI</div>
+      <div class="auth-brand__tagline">Start your guided engineering journey</div>
+    </div>
+
+    <h1 class="auth-title">Create learner account</h1>
+    <p class="auth-subtitle">You will take a quick 12-question skill check next.</p>
+
+    <form id="register-form" novalidate>
+      <div class="form-alert" data-form-alert hidden role="alert"></div>
+
+      <div class="form-group">
+        <label class="form-label" for="full_name">Full name</label>
+        <input class="input" id="full_name" name="full_name" type="text" autocomplete="name" placeholder="Sara Ahmed" required aria-describedby="full_name-err">
+        <div class="field-error" id="full_name-err" data-field-error="full_name"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email address</label>
+        <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="sara@example.com" required aria-describedby="email-err">
+        <div class="field-error" id="email-err" data-field-error="email"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input class="input" id="password" name="password" type="password" autocomplete="new-password" placeholder="Minimum 10 characters" required aria-describedby="password-err">
+        <div class="form-hint" data-password-strength>Use at least 10 characters with a mix of letters and numbers.</div>
+        <div class="field-error" id="password-err" data-field-error="password"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password_confirm">Confirm password</label>
+        <input class="input" id="password_confirm" name="password_confirm" type="password" autocomplete="new-password" placeholder="Repeat your password" required aria-describedby="password_confirm-err">
+        <div class="field-error" id="password_confirm-err" data-field-error="password_confirm"></div>
+      </div>
+
+      <button class="btn btn-primary btn-lg btn-block" type="submit" data-submit-btn>Create Account</button>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a href="/login/">Sign in</a>
+    </div>
+  </main>
+</div>
+{% endblock %}
+{% block page_script %}
+<script type="module" src="{% static 'js/pages/register.js' %}"></script>
+{% endblock %}

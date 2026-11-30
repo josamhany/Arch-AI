@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Server Error — ArchAI{% endblock %}
+{% block content %}
+<div class="empty-state" style="max-width:520px;margin:var(--space-8) auto;">
+  <div class="empty-state__icon" aria-hidden="true">500</div>
+  <h1 class="empty-state__title">Something Went Wrong</h1>
+  <p class="empty-state__text">An unexpected error occurred on our side. Please try again in a moment.</p>
+  <a class="btn btn-primary" href="/">Return Home</a>
+</div>
+{% endblock %}

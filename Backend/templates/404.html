@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found — ArchAI{% endblock %}
+{% block content %}
+<div class="empty-state" style="max-width:520px;margin:var(--space-8) auto;">
+  <div class="empty-state__icon" aria-hidden="true">404</div>
+  <h1 class="empty-state__title">Page Not Found</h1>
+  <p class="empty-state__text">The page or project you requested does not exist or is not visible to your account.</p>
+  <a class="btn btn-primary" href="/">Return Home</a>
+</div>
+{% endblock %}

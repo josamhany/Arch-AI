@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Skill Assessment — ArchAI{% endblock %}
+{% block content %}
+<div class="wizard-shell">
+  <div class="page-header">
+    <h1 class="page-title">Welcome to ArchAI</h1>
+    <p class="page-subtitle">Answer a quick 12-question assessment so your AI Tech Lead can tailor its mentoring depth.</p>
+  </div>
+
+  <div data-onboarding-root></div>
+</div>
+{% endblock %}
+{% block page_script %}
+<script type="module" src="{% static 'js/pages/onboarding.js' %}"></script>
+{% endblock %}

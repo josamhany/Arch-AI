@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}ArchAI — Stage-Gated AI Tech Lead Mentor{% endblock %}
+{% block body_shell %}
+<div class="app-shell">
+  <header class="landing-nav">
+    <div class="landing-nav__inner">
+      <a class="topbar__brand" href="/">
+        <span class="topbar__logo" aria-hidden="true">A</span>
+        <span class="topbar__name">ArchAI</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <a class="btn btn-ghost btn-sm" href="/login/">Sign in</a>
+        <a class="btn btn-primary btn-sm" href="/register/">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="landing-hero">
+      <div class="landing-hero__pill">Model2Product AI · Engineering Mentorship</div>
+      <h1 class="landing-hero__title">
+        Build AI products like a <span class="landing-hero__gradient">senior engineer</span>, one stage at a time.
+      </h1>
+      <p class="landing-hero__sub">
+        ArchAI guides you from raw idea to verified requirements, architecture, database schema, and delivery—recording every trade-off and justification along the way.
+      </p>
+      <div class="landing-hero__cta">
+        <a class="btn btn-primary btn-lg" href="/register/">Start Your First Project →</a>
+        <a class="btn btn-secondary btn-lg" href="/login/">Sign in to Workspace</a>
+      </div>
+    </section>
+
+    <section class="landing-section">
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="landing-feature-icon" aria-hidden="true">1</div>
+          <h2 style="font-size:var(--font-lg);margin-bottom:var(--space-2);">Stage-Gated Discovery</h2>
+          <p class="text-sm text-secondary">Upload proposals, answer mentor questions, and lock in a structured Project Brief before writing a single line of code.</p>
+        </div>
+        <div class="card">
+          <div class="landing-feature-icon" aria-hidden="true">2</div>
+          <h2 style="font-size:var(--font-lg);margin-bottom:var(--space-2);">Justified Decisions</h2>
+          <p class="text-sm text-secondary">Compare architectural options with pros &amp; cons, write your engineering justification, and receive mentor feedback.</p>
+        </div>
+        <div class="card">
+          <div class="landing-feature-icon" aria-hidden="true">3</div>
+          <h2 style="font-size:var(--font-lg);margin-bottom:var(--space-2);">Verified Artifacts &amp; XP</h2>
+          <p class="text-sm text-secondary">Unlock requirements specs, diagrams, and schemas upon stage approval—while earning XP, levels, and instructor-reviewed badges.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+{% endblock %}
