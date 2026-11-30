@@ -1,0 +1,14 @@
+[
+  {"code": "first_steps", "name": "First Steps", "description": "Complete onboarding", "icon": "first_steps", "xp_reward": 20, "condition_type": "event", "condition": {"event": "onboarding.completed"}},
+  {"code": "project_starter", "name": "Project Starter", "description": "Create your first project", "icon": "project_starter", "xp_reward": 10, "condition_type": "event", "condition": {"event": "project.created", "count": 1}},
+  {"code": "brief_ready", "name": "Brief Ready", "description": "Confirm a project brief", "icon": "brief_ready", "xp_reward": 20, "condition_type": "event", "condition": {"event": "brief.confirmed", "count": 1}},
+  {"code": "first_decision", "name": "First Decision", "description": "Get a decision approved", "icon": "first_decision", "xp_reward": 30, "condition_type": "event", "condition": {"event": "decision.approved", "count": 1}},
+  {"code": "retry_master", "name": "Retry Master", "description": "Improve a decision after feedback", "icon": "retry_master", "xp_reward": 20, "condition_type": "event", "condition": {"event": "decision.approved", "min_attempts": 2}},
+  {"code": "architect", "name": "Architect", "description": "Complete the architecture stage", "icon": "architect", "xp_reward": 50, "condition_type": "event", "condition": {"event": "stage.completed", "stage_key": "architecture"}},
+  {"code": "db_designer", "name": "DB Designer", "description": "Complete the database stage", "icon": "db_designer", "xp_reward": 50, "condition_type": "event", "condition": {"event": "stage.completed", "stage_key": "database"}},
+  {"code": "quality_guardian", "name": "Quality Guardian", "description": "Complete QA and security", "icon": "quality_guardian", "xp_reward": 50, "condition_type": "event", "condition": {"event": "stage.completed", "stage_key": "qa_security"}},
+  {"code": "quarter_way", "name": "Quarter Way", "description": "Reach 25 percent", "icon": "quarter_way", "xp_reward": 25, "condition_type": "milestone", "condition": {"progress_pct": 25}},
+  {"code": "half_way", "name": "Half Way", "description": "Reach 50 percent", "icon": "half_way", "xp_reward": 40, "condition_type": "milestone", "condition": {"progress_pct": 50}},
+  {"code": "almost_there", "name": "Almost There", "description": "Reach 75 percent", "icon": "almost_there", "xp_reward": 60, "condition_type": "milestone", "condition": {"progress_pct": 75}},
+  {"code": "ship_it", "name": "Ship It", "description": "Complete a project", "icon": "ship_it", "xp_reward": 150, "condition_type": "event", "condition": {"event": "project.completed"}}
+]
