@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Discovery — ArchAI{% endblock %}
+{% block content %}
+<div class="page-header flex items-center justify-between flex-wrap gap-4">
+  <div>
+    <h1 class="page-title">Project Discovery</h1>
+    <p class="page-subtitle">Upload your proposal documents, run mentor discovery, and confirm your Project Brief to unlock the workspace.</p>
+  </div>
+  <a class="btn btn-secondary btn-sm" href="/projects/">← Back to Projects</a>
+</div>
+
+<div class="discovery-grid">
+  <div class="flex flex-col gap-5">
+    <div class="card">
+      <h2 class="card__title" style="margin-bottom:var(--space-3);">1. Project Idea &amp; Context</h2>
+      <div class="form-group">
+        <label class="form-label" for="discovery-idea">Describe your product idea (min 20 characters)</label>
+        <textarea class="textarea" id="discovery-idea" placeholder="Explain the problem, target users, and core goals..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <span class="form-label">Proposal Documents (PDF, DOCX, TXT, MD · max 10 MB)</span>
+        <div class="dropzone" data-dropzone tabindex="0" role="button" aria-label="Upload proposal file by clicking or dragging and dropping">
+          <div class="dropzone__title">Drop a file here or click to browse</div>
+          <div class="dropzone__hint">Uploaded documents are stored privately for your project.</div>
+          <input id="discovery-file-input" type="file" accept=".pdf,.docx,.txt,.md" hidden>
+        </div>
+        <div class="progress-track" data-upload-progress hidden style="margin-top:var(--space-3);">
+          <div class="progress-fill" data-upload-progress-bar style="width:0%;"></div>
+        </div>
+        <div data-file-list></div>
+      </div>
+
+      <div class="flex justify-end" style="margin-top:var(--space-5);">
+        <button type="button" class="btn btn-primary" data-start-discovery>Run Mentor Discovery</button>
+      </div>
+    </div>
+
+    <div data-discovery-output></div>
+  </div>
+
+  <div class="card">
+    <h2 class="card__title" style="margin-bottom:var(--space-3);">2. Project Brief</h2>
+    <div data-brief-root></div>
+  </div>
+</div>
+{% endblock %}
+{% block page_script %}
+<script type="module" src="{% static 'js/pages/discovery.js' %}"></script>
+{% endblock %}

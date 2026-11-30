@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Workspace — ArchAI{% endblock %}
+{% block main_class %}workspace-wrap{% endblock %}
+{% block content %}
+<div class="workspace-header">
+  <div class="flex items-center gap-3 flex-wrap">
+    <a class="btn btn-secondary btn-sm" href="/projects/">← Projects</a>
+    <h1 class="page-title" style="font-size:var(--font-2xl);margin:0;" data-workspace-title>Workspace</h1>
+  </div>
+  <div class="flex items-center gap-3 flex-wrap">
+    <a class="btn btn-secondary btn-sm" href="/projects/{{ bootstrap.projectId }}/dashboard/">Progress</a>
+    <button type="button" class="btn btn-primary btn-sm" data-export-zip>Export ZIP</button>
+  </div>
+</div>
+
+<div class="form-alert form-alert--warning" data-workspace-degraded hidden role="status"></div>
+
+<div class="tabs workspace-mobile-tabs" role="tablist" aria-label="Workspace sections">
+  <button type="button" class="tab-btn" data-mobile-region="stages">Stages</button>
+  <button type="button" class="tab-btn active" data-mobile-region="chat">Chat</button>
+  <button type="button" class="tab-btn" data-mobile-region="side">Decisions</button>
+</div>
+
+<div class="workspace-grid">
+  <!-- Left: Stage Map -->
+  <section class="workspace-panel" data-region-panel="stages" aria-label="Stage Map">
+    <div class="workspace-panel__head">
+      <h2 class="card__title" style="font-size:var(--font-base);">Stage Map</h2>
+    </div>
+    <div class="workspace-panel__body" data-stage-map></div>
+  </section>
+
+  <!-- Center: Mentor Chat -->
+  <section class="workspace-panel is-mobile-active" data-region-panel="chat" aria-label="Mentor Chat">
+    <div class="workspace-panel__head">
+      <h2 class="card__title" style="font-size:var(--font-base);">AI Tech Lead</h2>
+      <div class="flex items-center gap-2">
+        <label class="visually-hidden" for="mentor-mode">Mentoring mode</label>
+        <select class="select" id="mentor-mode" data-mentor-mode style="min-height:32px;padding:4px 10px;font-size:var(--font-xs);width:auto;">
+          <option value="learn">Learn</option>
+          <option value="pair">Pair</option>
+          <option value="assist">Assist</option>
+          <option value="review">Review</option>
+          <option value="recovery">Recovery</option>
+        </select>
+        <button type="button" class="btn btn-ghost btn-sm" data-load-earlier hidden>Load earlier</button>
+      </div>
+    </div>
+
+    <div class="chat-log" data-chat-log role="log" aria-live="polite"></div>
+
+    <form class="chat-composer" data-chat-form>
+      <label class="visually-hidden" for="chat-input">Message your mentor</label>
+      <textarea class="textarea" id="chat-input" data-chat-input placeholder="Ask a question or discuss the current stage..." rows="1"></textarea>
+      <button type="submit" class="btn btn-primary" data-chat-send>Send</button>
+    </form>
+  </section>
+
+  <!-- Right: Decisions & Artifacts -->
+  <section class="workspace-panel" data-region-panel="side" aria-label="Decisions and Artifacts">
+    <div class="tabs" style="margin:0;padding:0 var(--space-3);background:var(--color-bg-raised);" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-side-tab="decisions">
+        Decisions <span class="tab-count" data-decisions-count>0</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-side-tab="artifacts">
+        Artifacts <span class="tab-count" data-artifacts-count>0</span>
+      </button>
+    </div>
+    <div class="workspace-panel__body">
+      <div data-decisions-list></div>
+      <div data-artifacts-list hidden></div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block page_script %}
+<script type="module" src="{% static 'js/pages/workspace.js' %}"></script>
+{% endblock %}

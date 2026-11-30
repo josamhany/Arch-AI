@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Profile &amp; Settings — ArchAI{% endblock %}
+{% block content %}
+<div class="page-header flex items-center justify-between flex-wrap gap-4">
+  <div>
+    <h1 class="page-title">Profile &amp; Settings</h1>
+    <p class="page-subtitle">Manage your account details, learning goals, and password.</p>
+  </div>
+  <span class="badge badge--primary" data-profile-level>Level: —</span>
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h2 class="card__title" style="margin-bottom:var(--space-4);">Personal Details</h2>
+    <form id="profile-form" novalidate>
+      <div class="form-alert" data-form-alert hidden role="alert"></div>
+
+      <div class="form-group">
+        <label class="form-label" for="full_name">Full name</label>
+        <input class="input" id="full_name" name="full_name" type="text" required>
+        <div class="field-error" data-field-error="full_name"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="goals">Learning goals</label>
+        <textarea class="textarea" id="goals" name="goals" style="min-height:84px;"></textarea>
+        <div class="field-error" data-field-error="goals"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="bio">Bio</label>
+        <textarea class="textarea" id="bio" name="bio" style="min-height:84px;"></textarea>
+        <div class="field-error" data-field-error="bio"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="preferred_language">Preferred language</label>
+        <select class="select" id="preferred_language" name="preferred_language">
+          <option value="en">English</option>
+          <option value="ar">Arabic</option>
+        </select>
+        <div class="field-error" data-field-error="preferred_language"></div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" data-submit-btn>Save Changes</button>
+    </form>
+  </div>
+
+  <div class="flex flex-col gap-5">
+    <div class="card">
+      <div class="card__header">
+        <h2 class="card__title">Skill Assessment</h2>
+        {% if request.user.is_learner %}
+        <a class="btn btn-secondary btn-sm" href="/onboarding/">Retake Quiz</a>
+        {% endif %}
+      </div>
+      <div data-profile-skills></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card__title" style="margin-bottom:var(--space-4);">Change Password</h2>
+      <form id="password-form" novalidate>
+        <div class="form-alert" data-form-alert hidden role="alert"></div>
+        <div class="form-group">
+          <label class="form-label" for="old_password">Current password</label>
+          <input class="input" id="old_password" name="old_password" type="password" required>
+          <div class="field-error" data-field-error="old_password"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new_password">New password</label>
+          <input class="input" id="new_password" name="new_password" type="password" required>
+          <div class="field-error" data-field-error="new_password"></div>
+        </div>
+        <button type="submit" class="btn btn-secondary" data-submit-btn>Update Password</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block page_script %}
+<script type="module" src="{% static 'js/pages/profile.js' %}"></script>
+{% endblock %}

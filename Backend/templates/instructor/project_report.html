@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Project Report — ArchAI Instructor{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Learner Project Report</h1>
+  <p class="page-subtitle">Detailed stage progress, competency breakdown, AI share, and recorded justifications.</p>
+</div>
+
+<div data-instructor-report></div>
+{% endblock %}
+{% block page_script %}
+<script type="module" src="{% static 'js/pages/instructorReport.js' %}"></script>
+{% endblock %}

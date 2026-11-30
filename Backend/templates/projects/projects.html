@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Projects — ArchAI{% endblock %}
+{% block content %}
+<div class="page-header flex items-center justify-between flex-wrap gap-4">
+  <div>
+    <h1 class="page-title">Your Projects</h1>
+    <p class="page-subtitle">Select a project to resume discovery or enter your stage-gated workspace.</p>
+  </div>
+  <a class="btn btn-primary" href="/projects/new/">+ New Project</a>
+</div>
+
+<div class="flex items-center gap-3 flex-wrap" style="margin-bottom:var(--space-6);">
+  <div style="flex:1;min-width:220px;">
+    <label class="visually-hidden" for="project-search">Search projects</label>
+    <input class="input" id="project-search" type="search" placeholder="Search projects by title..." data-project-search>
+  </div>
+  <div style="min-width:170px;">
+    <label class="visually-hidden" for="project-status">Filter by status</label>
+    <select class="select" id="project-status" data-project-status>
+      <option value="">Active &amp; Drafts</option>
+      <option value="draft">Draft</option>
+      <option value="discovery">Discovery</option>
+      <option value="active">Active</option>
+      <option value="completed">Completed</option>
+      <option value="archived">Archived</option>
+    </select>
+  </div>
+</div>
+
+<div data-projects-list></div>
+{% endblock %}
+{% block page_script %}
+<script type="module" src="{% static 'js/pages/projects.js' %}"></script>
+{% endblock %}

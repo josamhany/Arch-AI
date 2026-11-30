@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Instructor Dashboard — ArchAI{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Assigned Learners</h1>
+  <p class="page-subtitle">Review learner progress, inspect architectural justifications, and evaluate AI vs learner contributions.</p>
+</div>
+
+<div class="flex items-center gap-3 flex-wrap" style="margin-bottom:var(--space-6);">
+  <div style="flex:1;min-width:220px;">
+    <label class="visually-hidden" for="learner-search">Search learners</label>
+    <input class="input" id="learner-search" type="search" placeholder="Search assigned learners by name or email..." data-learner-search>
+  </div>
+  <div style="min-width:190px;">
+    <label class="visually-hidden" for="learner-ordering">Sort learners</label>
+    <select class="select" id="learner-ordering" data-learner-ordering>
+      <option value="learner.full_name">Name (A–Z)</option>
+      <option value="-learner.full_name">Name (Z–A)</option>
+      <option value="-total_xp">Highest XP</option>
+      <option value="level">Level</option>
+    </select>
+  </div>
+</div>
+
+<div data-instructor-learners></div>
+{% endblock %}
+{% block page_script %}
+<script type="module" src="{% static 'js/pages/instructorLearners.js' %}"></script>
+{% endblock %}

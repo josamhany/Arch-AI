@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}New Project — ArchAI{% endblock %}
+{% block content %}
+<div style="max-width:680px;">
+  <div class="page-header">
+    <h1 class="page-title">Start a New Project</h1>
+    <p class="page-subtitle">Name your product and share a brief initial idea. You will refine it with your mentor in Discovery.</p>
+  </div>
+
+  <div class="card">
+    <form id="project-new-form" novalidate>
+      <div class="form-alert" data-form-alert hidden role="alert"></div>
+
+      <div class="form-group">
+        <label class="form-label" for="title">Project title</label>
+        <input class="input" id="title" name="title" type="text" placeholder="e.g., Shop Support Bot" required aria-describedby="title-err">
+        <div class="field-error" id="title-err" data-field-error="title"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="idea_text">Initial idea (optional)</label>
+        <textarea class="textarea" id="idea_text" name="idea_text" placeholder="Describe the problem you want to solve and who it helps..."></textarea>
+        <div class="field-error" data-field-error="idea_text"></div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3" style="margin-top:var(--space-6);">
+        <a class="btn btn-secondary" href="/projects/">Cancel</a>
+        <button class="btn btn-primary" type="submit" data-submit-btn>Create &amp; Enter Discovery →</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block page_script %}
+<script type="module" src="{% static 'js/pages/projectNew.js' %}"></script>
+{% endblock %}

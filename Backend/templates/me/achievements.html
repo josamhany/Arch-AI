@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Achievements &amp; XP — ArchAI{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Achievements &amp; XP</h1>
+  <p class="page-subtitle">Track your engineering milestones, earned badges, and XP ledger.</p>
+</div>
+
+<div data-achievements-root></div>
+{% endblock %}
+{% block page_script %}
+<script type="module" src="{% static 'js/pages/achievements.js' %}"></script>
+{% endblock %}
