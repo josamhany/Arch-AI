@@ -1,0 +1,168 @@
+{
+  "stages": {
+    "discovery": {
+      "title": "Discovery",
+      "description": "Understand the product idea and its intended users.",
+      "entry_conditions": ["A project idea has been provided."],
+      "exit_conditions": ["The project brief is ready and confirmed."],
+      "lines": [
+        "Tell me who will use this product.",
+        "What problem hurts most for those users?"
+      ],
+      "decision": null
+    },
+    "requirements": {
+      "title": "Requirements",
+      "description": "Identify and prioritize the product requirements.",
+      "entry_conditions": ["The project brief is confirmed."],
+      "exit_conditions": ["The MVP requirements are justified."],
+      "lines": [
+        "Let us list what the system must do.",
+        "Which requirement is the riskiest?"
+      ],
+      "decision": {
+        "question": "Which requirement is the MVP core?",
+        "options": [
+          {"id": "a", "label": "Answer FAQs", "pros": ["simple"], "cons": ["limited"]},
+          {"id": "b", "label": "Order tracking", "pros": ["valuable"], "cons": ["needs integration"]}
+        ]
+      }
+    },
+    "architecture": {
+      "title": "Architecture",
+      "description": "Choose the system structure and its boundaries.",
+      "entry_conditions": ["MVP requirements are justified."],
+      "exit_conditions": ["The architecture trade-off is justified."],
+      "lines": [
+        "Let us compare architecture boundaries.",
+        "Which quality attribute matters most?"
+      ],
+      "decision": {
+        "question": "Which architecture should guide the first release?",
+        "options": [
+          {"id": "a", "label": "Modular monolith", "pros": ["simple deployment"], "cons": ["shared runtime"]},
+          {"id": "b", "label": "Microservices", "pros": ["independent scaling"], "cons": ["more operations"]}
+        ]
+      }
+    },
+    "database": {
+      "title": "Database",
+      "description": "Select persistence technology and data boundaries.",
+      "entry_conditions": ["The main system components are identified."],
+      "exit_conditions": ["The persistence trade-off is justified."],
+      "lines": [
+        "Let us identify the data and its relationships.",
+        "Which consistency requirement matters here?"
+      ],
+      "decision": {
+        "question": "Which database should store the application data?",
+        "options": [
+          {"id": "a", "label": "PostgreSQL", "pros": ["relational constraints"], "cons": ["schema changes"]},
+          {"id": "b", "label": "MongoDB", "pros": ["flexible documents"], "cons": ["weaker relational modeling"]}
+        ]
+      }
+    },
+    "ai_integration": {
+      "title": "AI Integration",
+      "description": "Define how AI capabilities connect to the product.",
+      "entry_conditions": ["Core data entities are understood."],
+      "exit_conditions": ["The AI integration trade-off is justified."],
+      "lines": [
+        "Let us decide where AI adds measurable value.",
+        "What should happen when the model is unavailable?"
+      ],
+      "decision": {
+        "question": "How should the product access its language model?",
+        "options": [
+          {"id": "a", "label": "Hosted API", "pros": ["quick to integrate"], "cons": ["external dependency"]},
+          {"id": "b", "label": "Self-hosted model", "pros": ["deployment control"], "cons": ["operational burden"]}
+        ]
+      }
+    },
+    "backend_api": {
+      "title": "Backend/API",
+      "description": "Define backend responsibilities and API behavior.",
+      "entry_conditions": ["AI and data boundaries are defined."],
+      "exit_conditions": ["The backend/API trade-off is justified."],
+      "lines": [
+        "Let us map the main API responsibilities.",
+        "How should the client recover from a failed request?"
+      ],
+      "decision": {
+        "question": "How should the API be structured for the first release?",
+        "options": [
+          {"id": "a", "label": "REST resources", "pros": ["clear resource model"], "cons": ["multiple requests"]},
+          {"id": "b", "label": "GraphQL", "pros": ["flexible reads"], "cons": ["more schema complexity"]}
+        ]
+      }
+    },
+    "frontend_ux": {
+      "title": "Frontend/UX",
+      "description": "Plan the user interface and interaction flow.",
+      "entry_conditions": ["The API responsibilities are clear."],
+      "exit_conditions": ["The first user flow is justified."],
+      "lines": [
+        "Let us sketch the most important user journey.",
+        "Which interaction should be easiest to discover?"
+      ],
+      "decision": {
+        "question": "Which interface approach fits the first release?",
+        "options": [
+          {"id": "a", "label": "Server-rendered pages", "pros": ["simple delivery"], "cons": ["less client interactivity"]},
+          {"id": "b", "label": "Single-page application", "pros": ["rich interactions"], "cons": ["more client complexity"]}
+        ]
+      }
+    },
+    "qa_security": {
+      "title": "QA/Security",
+      "description": "Identify validation, testing, and security controls.",
+      "entry_conditions": ["The key user flow is mapped."],
+      "exit_conditions": ["The test and security trade-off is justified."],
+      "lines": [
+        "Let us identify the highest-impact failure modes.",
+        "Which security control should be verified first?"
+      ],
+      "decision": {
+        "question": "Which quality gate should run on every change?",
+        "options": [
+          {"id": "a", "label": "Automated tests", "pros": ["repeatable checks"], "cons": ["maintenance cost"]},
+          {"id": "b", "label": "Manual review", "pros": ["human judgment"], "cons": ["slower feedback"]}
+        ]
+      }
+    },
+    "devops": {
+      "title": "DevOps",
+      "description": "Plan deployment, monitoring, and operational readiness.",
+      "entry_conditions": ["Quality and security controls are defined."],
+      "exit_conditions": ["The deployment trade-off is justified."],
+      "lines": [
+        "Let us choose a deployment path for the first release.",
+        "How will you know the service is unhealthy?"
+      ],
+      "decision": {
+        "question": "How should the first release be deployed?",
+        "options": [
+          {"id": "a", "label": "Managed platform", "pros": ["less operations"], "cons": ["platform constraints"]},
+          {"id": "b", "label": "Self-managed containers", "pros": ["deployment control"], "cons": ["operational work"]}
+        ]
+      }
+    },
+    "final_review": {
+      "title": "Final Review",
+      "description": "Review evidence that the project is ready to deliver.",
+      "entry_conditions": ["Deployment and verification are complete."],
+      "exit_conditions": ["The release readiness decision is justified."],
+      "lines": [
+        "Let us review the evidence for the release.",
+        "What remaining risk should the team accept or reduce?"
+      ],
+      "decision": {
+        "question": "Is the product ready for its first release?",
+        "options": [
+          {"id": "a", "label": "Release to a small pilot", "pros": ["limits exposure"], "cons": ["small feedback pool"]},
+          {"id": "b", "label": "Release to all users", "pros": ["broad access"], "cons": ["higher impact of issues"]}
+        ]
+      }
+    }
+  }
+}

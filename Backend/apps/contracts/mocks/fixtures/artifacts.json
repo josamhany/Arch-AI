@@ -1,0 +1,25 @@
+{
+  "artifacts": [
+    {
+      "type": "requirements_doc",
+      "title": "Requirements",
+      "format": "markdown",
+      "stage_key": "requirements",
+      "content": "# Requirements\n\nThis fixture represents the approved product requirements."
+    },
+    {
+      "type": "architecture_diagram",
+      "title": "Architecture",
+      "format": "mermaid",
+      "stage_key": "architecture",
+      "content": "flowchart LR\n  learner --> platform\n  platform --> services"
+    },
+    {
+      "type": "db_schema",
+      "title": "Database schema",
+      "format": "sql",
+      "stage_key": "database",
+      "content": "CREATE TABLE example_records (id UUID PRIMARY KEY);"
+    }
+  ]
+}
