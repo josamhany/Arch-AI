@@ -1,0 +1,143 @@
+/* =====================================================================
+   tokens.css — ArchAI design system tokens
+   Dark theme default · Light theme via [data-theme="light"]
+   ===================================================================== */
+
+:root {
+  /* ── Palette (dark theme default) ───────────────────────────────── */
+  --color-bg:              #0d0f14;
+  --color-bg-raised:       #13161d;
+  --color-surface:         #1a1e28;
+  --color-surface-raised:  #222738;
+  --color-border:          #2a2f3f;
+  --color-border-subtle:   #1f2330;
+
+  --color-text:            #e8ecf4;
+  --color-text-secondary:  #8892a4;
+  --color-text-muted:      #5a6378;
+  --color-text-inverse:    #0d0f14;
+
+  --color-primary:         #6366f1;
+  --color-primary-hover:   #7c7ff5;
+  --color-primary-active:  #4f52d8;
+  --color-primary-subtle:  rgba(99,102,241,.12);
+  --color-primary-contrast:#ffffff;
+
+  --color-secondary:       #22c55e;
+  --color-secondary-hover: #34d26a;
+  --color-secondary-subtle:rgba(34,197,94,.12);
+
+  --color-success:         #22c55e;
+  --color-success-bg:      rgba(34,197,94,.1);
+  --color-warning:         #f59e0b;
+  --color-warning-bg:      rgba(245,158,11,.1);
+  --color-danger:          #ef4444;
+  --color-danger-bg:       rgba(239,68,68,.1);
+  --color-info:            #38bdf8;
+  --color-info-bg:         rgba(56,189,248,.1);
+
+  /* Stage colours */
+  --color-stage-locked:    #3a3f52;
+  --color-stage-current:   #6366f1;
+  --color-stage-review:    #f59e0b;
+  --color-stage-completed: #22c55e;
+
+  /* ── Spacing scale (4px base) ─────────────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  32px;
+  --space-8:  40px;
+  --space-9:  48px;
+  --space-10: 64px;
+
+  /* ── Radius ───────────────────────────────────────────────────── */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* ── Shadows ──────────────────────────────────────────────────── */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.4), 0 1px 2px rgba(0,0,0,.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.25);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.3);
+  --shadow-xl: 0 20px 50px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.35);
+  --shadow-glow: 0 0 20px rgba(99,102,241,.25);
+
+  /* ── Typography ───────────────────────────────────────────────── */
+  --font-family:    "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono:      "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+
+  --font-xs:   0.75rem;    /* 12px */
+  --font-sm:   0.875rem;   /* 14px */
+  --font-base: 1rem;       /* 16px */
+  --font-lg:   1.125rem;   /* 18px */
+  --font-xl:   1.25rem;    /* 20px */
+  --font-2xl:  1.5rem;     /* 24px */
+  --font-3xl:  1.875rem;   /* 30px */
+  --font-4xl:  2.25rem;    /* 36px */
+  --font-5xl:  3rem;       /* 48px */
+
+  --line-tight:  1.25;
+  --line-normal: 1.5;
+  --line-relaxed:1.75;
+
+  --weight-normal:  400;
+  --weight-medium:  500;
+  --weight-semibold:600;
+  --weight-bold:    700;
+
+  /* ── Focus ────────────────────────────────────────────────────── */
+  --focus-ring: 0 0 0 3px rgba(99,102,241,.5);
+  --focus-ring-offset: 2px;
+
+  /* ── Transitions ──────────────────────────────────────────────── */
+  --transition-fast:   100ms ease;
+  --transition-base:   160ms ease;
+  --transition-slow:   240ms ease;
+
+  /* ── Z-index ──────────────────────────────────────────────────── */
+  --z-below:   -1;
+  --z-base:     0;
+  --z-raised:  10;
+  --z-sticky:  100;
+  --z-overlay: 200;
+  --z-modal:   300;
+  --z-toast:   400;
+  --z-tooltip: 500;
+
+  /* ── Layout ───────────────────────────────────────────────────── */
+  --topbar-height: 60px;
+  --sidebar-width: 240px;
+  --content-max: 1200px;
+}
+
+/* Light theme override */
+[data-theme="light"] {
+  --color-bg:              #f4f6fb;
+  --color-bg-raised:       #ffffff;
+  --color-surface:         #ffffff;
+  --color-surface-raised:  #f8faff;
+  --color-border:          #e2e7f0;
+  --color-border-subtle:   #edf0f7;
+
+  --color-text:            #111827;
+  --color-text-secondary:  #4b5563;
+  --color-text-muted:      #9ca3af;
+  --color-text-inverse:    #ffffff;
+
+  --color-primary-subtle:  rgba(99,102,241,.08);
+  --color-secondary-subtle:rgba(34,197,94,.08);
+
+  --color-stage-locked:    #cbd5e1;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.05);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,.1),  0 4px 12px rgba(0,0,0,.07);
+  --shadow-xl: 0 20px 50px rgba(0,0,0,.12), 0 8px 24px rgba(0,0,0,.08);
+  --shadow-glow: 0 0 20px rgba(99,102,241,.15);
+}
