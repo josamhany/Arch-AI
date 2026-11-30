@@ -1,0 +1,11 @@
+-r base.txt
+pytest
+pytest-django
+pytest-cov
+factory_boy
+requests-mock
+ruff
+black
+pre-commit
+playwright
+django-debug-toolbar
