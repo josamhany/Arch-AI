@@ -17,15 +17,27 @@ accept_confirmed_brief(
 
 The real target is `apps.orchestration.services.ConfirmedBriefReceiver`.
 M1 calls it with the final saved brief in the same transaction as project
-activation. The existing ten-method mentor port is unchanged. Keep the mentor
-backend on its current setting until a full mentor implementation is available.
+activation. The registry's real mentor target is
+`apps.orchestration.services.MentorService`.
 
 `selectors.get_stage_map` and `selectors.get_confirmed_brief` are
 project-scoped reads. Before confirmation, the initial map is computed without
 creating rows. Confirmation completes Discovery and opens Requirements.
 `StageEngine.complete_requirements` accepts an already approved MVP decision
 from that stage, records approval, and opens Architecture. Each transition
-stores its ordered event envelopes in its checkpoint for later delivery.
+stores its ordered event envelopes in its checkpoint. Delivery through the
+registry event sink starts after commit and resumes at the first undelivered
+envelope. Run `python manage.py recover_orchestration` after a provider or
+sink outage to resume submitted attempts and replay pending envelopes.
+
+Configure `M2_GENERATION_PROVIDER` and `M2_EVALUATION_PROVIDER` as dotted
+paths to zero-argument adapter factories through Django settings or environment
+variables. Their private interfaces are in `providers.py`. Generation supplies
+discovery questions or a proposed brief, and specialist replies with optional
+MVP decision cards. The evaluator must return the same assessment for a
+retried attempt ID and echo the requested rubric version. An unavailable
+evaluator leaves the attempt submitted and Architecture locked. Engineering
+tool authorization is closed pending agreement with M4.
 
 From `Backend`, use an isolated test database with the project dependencies:
 
@@ -36,4 +48,4 @@ python manage.py test apps.orchestration.tests --settings=apps.orchestration.tes
 ```
 
 The test settings extend the existing test configuration and register M2 for
-that process. PostgreSQL exercises the simultaneous confirmation test.
+that process. PostgreSQL exercises concurrent confirmation and decision approval.

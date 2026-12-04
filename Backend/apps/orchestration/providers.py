@@ -1,0 +1,116 @@
+"""Private adapter interfaces. No shared protocol or provider SDK dependency."""
+
+import os
+from dataclasses import dataclass, field
+from typing import Protocol
+from uuid import UUID
+
+from django.conf import settings
+from django.utils.module_loading import import_string
+
+from apps.contracts.dtos import (
+    ContractDTO,
+    DecisionDTO,
+    DecisionOptionDTO,
+    DiscoveryResultDTO,
+    FileInput,
+    MentorMessageDTO,
+    ProjectBriefDTO,
+    SourceRefDTO,
+)
+from apps.contracts.enums import MentoringMode, StageKey
+from apps.contracts.ports import PortUnavailable
+from apps.core.exceptions import PermissionDenied
+
+
+@dataclass(frozen=True)
+class Context:
+    project_id: UUID
+    user_id: UUID
+    stage: StageKey
+    mode: MentoringMode
+    brief: ProjectBriefDTO | None
+    history: list[MentorMessageDTO]
+    decisions: list[DecisionDTO]
+
+
+@dataclass(frozen=True)
+class Card(ContractDTO):
+    question: str
+    options: list[DecisionOptionDTO]
+
+
+@dataclass(frozen=True)
+class Turn(ContractDTO):
+    content_md: str
+    card: Card | None = None
+    sources: list[SourceRefDTO] = field(default_factory=list)
+    suggested_next: list[str] = field(default_factory=list)
+    tokens_used: int | None = None
+
+
+class GenerationProvider(Protocol):
+    def discover(
+        self, idea: str, files: list[FileInput], history: list[dict]
+    ) -> DiscoveryResultDTO: ...
+    def generate(self, instructions: str, context: Context, text: str) -> Turn: ...
+
+
+@dataclass(frozen=True)
+class EvaluationRequest(ContractDTO):
+    attempt_id: UUID
+    user_id: UUID
+    decision: DecisionDTO
+    brief: ProjectBriefDTO
+    rubric_version: str
+
+
+@dataclass(frozen=True)
+class Assessment(ContractDTO):
+    attempt_id: UUID
+    assessment_id: UUID
+    rubric_version: str
+    meets_rubric: bool
+    feedback: str
+
+
+class EvaluationProvider(Protocol):
+    def evaluate(self, request: EvaluationRequest) -> Assessment: ...
+
+
+def configured(name: str):
+    path = getattr(settings, name, None) or os.environ.get(name)
+    if not path:
+        raise PortUnavailable(f"{name} is not configured.")
+    try:
+        adapter = import_string(path)()
+        methods = (
+            ("discover", "generate")
+            if name == "M2_GENERATION_PROVIDER"
+            else ("evaluate",)
+        )
+        if not all(callable(getattr(adapter, method, None)) for method in methods):
+            raise TypeError
+        return adapter
+    except Exception:
+        raise PortUnavailable(f"{name} could not be loaded.") from None
+
+
+def invoke(call, result_type, *args):
+    """Validate even an in-process provider's response before it can change state."""
+    try:
+        result = call(*args)
+        if not isinstance(result, result_type):
+            raise TypeError
+        return result_type.from_dict(result.to_dict())
+    except Exception:
+        raise PortUnavailable(
+            "Provider failed or returned an invalid response."
+        ) from None
+
+
+def authorize_tool_start(*, project_id: UUID, user_id: UUID, tool_key: str) -> None:
+    """No engineering tools have an approved execution policy for this slice."""
+    raise PermissionDenied(
+        "Engineering tool execution has no approved authorization policy."
+    )

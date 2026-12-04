@@ -10,11 +10,12 @@ from apps.contracts.enums import DecisionStatus, EventType, StageKey, StageStatu
 from apps.contracts.ports import PortValidationError
 from apps.core.exceptions import Conflict, NotFound
 
+from .events import append_checkpoint
 from .models import Decision, ProjectStage, StageApproval, WorkflowCheckpoint
 from .stages import STAGES, validate_advance
 
 
-def _lock_workflow(project_id: UUID) -> ProjectStage:
+def lock_workflow(project_id: UUID) -> ProjectStage:
     rows = ProjectStage.objects.select_for_update()
     discovery, created = rows.get_or_create(
         project_id=project_id,
@@ -54,7 +55,6 @@ def _advance(current: ProjectStage, target: ProjectStage, actor_id: UUID) -> lis
     target.status = StageStatus.CURRENT.value
     target.started_at = now
     target.save(update_fields=["status", "started_at", "updated_at"])
-    # Store committed facts for the event-delivery integration milestone.
     payload = {
         "progress_pct": round(100 * current.position / len(STAGES)),
         "current_stage_key": target.key,
@@ -67,7 +67,9 @@ def _advance(current: ProjectStage, target: ProjectStage, actor_id: UUID) -> lis
             user_id=actor_id,
             project_id=current.project_id,
             stage_key=StageKey(stage.key),
-            payload=payload,
+            payload={**payload, "stage_key": stage.key}
+            if event_type == EventType.STAGE_STARTED
+            else payload,
         ).to_dict()
         for event_type, stage in (
             (EventType.STAGE_COMPLETED, current),
@@ -102,7 +104,7 @@ class StageEngine:
             item.strip() for item in validated.scope
         ):
             raise PortValidationError("A confirmed brief requires a problem and scope.")
-        discovery = _lock_workflow(project_id)
+        discovery = lock_workflow(project_id)
         receipt = WorkflowCheckpoint.objects.filter(
             project_id=project_id, kind="brief_confirmed"
         ).first()
@@ -124,9 +126,8 @@ class StageEngine:
             policy_version="1",
             approved_at=discovery.completed_at,
         )
-        WorkflowCheckpoint.objects.create(
+        append_checkpoint(
             project_id=project_id,
-            version=1,
             kind="brief_confirmed",
             actor_id=user_id,
             dedupe_key=str(confirmation_id),
@@ -137,7 +138,7 @@ class StageEngine:
     @staticmethod
     @transaction.atomic
     def complete_requirements(*, project_id: UUID, decision_id: UUID) -> None:
-        """Apply an existing approved MVP decision; grading belongs to a later slice."""
+        """Advance once using the recorded approval of this project's MVP scope."""
         # A failed transition never initializes a workflow.
         root = (
             ProjectStage.objects.select_for_update()
@@ -184,12 +185,8 @@ class StageEngine:
             policy_version="1",
             approved_at=requirements.completed_at,
         )
-        latest = WorkflowCheckpoint.objects.filter(project_id=project_id).latest(
-            "version"
-        )
-        WorkflowCheckpoint.objects.create(
+        append_checkpoint(
             project_id=project_id,
-            version=latest.version + 1,
             kind="stage_completed",
             actor_id=decision.submitted_by_id,
             decision=decision,
