@@ -18,7 +18,7 @@ from apps.contracts.dtos import (
     StageDTO,
 )
 from apps.contracts.enums import MentoringMode, StageKey
-from apps.contracts.ports import PortValidationError
+from apps.contracts.ports import KnowledgePort, PortValidationError
 
 from .agents import TechLead
 from .providers import EvaluationProvider, GenerationProvider, configured
@@ -58,8 +58,10 @@ class MentorService(ConfirmedBriefReceiver):
         *,
         generation: GenerationProvider | None = None,
         evaluation: EvaluationProvider | None = None,
+        knowledge: KnowledgePort | None = None,
     ):
         self.generation = generation
+        self.knowledge = knowledge
         self.evaluation = evaluation
         self.lead = TechLead()
 
@@ -83,7 +85,7 @@ class MentorService(ConfirmedBriefReceiver):
         if mode is not None and not isinstance(mode, MentoringMode):
             raise PortValidationError("Unknown mentoring mode.")
         return conversation.send(
-            self._generator(), self.lead, user_id, project_id, text, mode
+            self._generator, self.lead, user_id, project_id, text, mode, self.knowledge
         )
 
     def list_messages(
@@ -123,6 +125,16 @@ class MentorService(ConfirmedBriefReceiver):
         return decisions.submit(
             user_id, project_id, decision_id, option_id, justification, self.evaluation
         )
+
+    def get_mode(self, project_id: UUID) -> MentoringMode:
+        return records.effective_mode(project_id)
+
+    def refresh_message_sources(
+        self, project_id: UUID, message_id: UUID
+    ) -> MentorMessageDTO:
+        from .knowledge import refresh_message_sources
+
+        return refresh_message_sources(project_id, message_id, self.knowledge)
 
     def get_blockers(self, project_id: UUID) -> list[BlockerDTO]:
         return records.blockers(project_id)

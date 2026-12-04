@@ -162,6 +162,7 @@ class GeminiGenerationProvider:
             "history": [
                 {
                     "role": m.role.value,
+                    "sources": [ref.to_dict() for ref in m.sources],
                     "text": m.content_md,
                     "stage": m.stage_key.value if m.stage_key else None,
                 }

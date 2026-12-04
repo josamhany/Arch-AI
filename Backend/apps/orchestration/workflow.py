@@ -179,7 +179,14 @@ class StageEngine:
             ).exists()
         ):
             raise Conflict("An approved stage decision is required.")
-        if stage == StageKey.DEVOPS:
+        if stage == StageKey.FINAL_REVIEW:
+            raise Conflict("Final Review uses the terminal readiness gate.")
+        if (
+            stage == StageKey.DEVOPS
+            and not WorkflowCheckpoint.objects.filter(
+                project_id=project_id, decision=decision, kind="verified_release"
+            ).exists()
+        ):
             # A decision cannot attest to deployment and verification.
             raise Conflict(
                 "Deployment and verification evidence is required for Final Review."

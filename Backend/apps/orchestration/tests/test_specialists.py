@@ -151,3 +151,100 @@ class SpecialistWorkflowTests(DatabaseTestCase):
             StageEngine.complete_specialist(
                 project_id=project.pk, decision_id=approved.id, stage=StageKey.DEVOPS
             )
+
+    def test_verified_final_review_rollback_recovery_and_terminal_events(self):
+        from django.db import transaction
+
+        from apps.contracts.registry import ServiceRegistry
+
+        from ..events import drain_project
+        from ..final_review import FinalReview, ReleaseEvidence
+        from ..models import WorkflowCheckpoint
+        from ..services import MentorService
+        from .test_mentor import Sink
+
+        user = get_user_model().objects.create_user("review@example.test")
+        project = Project.objects.create(owner=user, title="Review")
+        provider = Mock()
+        provider.generate.side_effect = lambda instructions, context, text: reply(
+            context.stage
+        )
+        service = MentorService(generation=provider, evaluation=Evaluator())
+        service.accept_confirmed_brief(
+            confirmation_id=uuid4(),
+            project_id=project.pk,
+            user_id=user.pk,
+            brief=ProjectBriefDTO("Release", [], ["Scope"], [], [], []),
+        )
+        with self.assertRaises(Conflict):
+            FinalReview().open(project.pk)
+        for stage in STAGES[1:-1]:
+            card = service.send_message(user.pk, project.pk, "Compare", None).decision
+            self.assertEqual(card.stage_key, stage)
+            service.submit_decision(
+                user.pk, project.pk, card.id, "small", "Approved fixture reasoning"
+            )
+        with self.assertRaises(PortUnavailable):
+            FinalReview().open(project.pk)
+        m4 = Mock()
+        m4.verified_release.return_value = ReleaseEvidence(
+            uuid4(), card.id, "dep", "ver"
+        )
+        with self.assertRaises(PortUnavailable):
+            FinalReview(m4).open(project.pk)
+        m4.verified_release.return_value = ReleaseEvidence(
+            project.pk, card.id, "dep", "ver"
+        )
+        final = FinalReview(m4).open(project.pk)
+        self.assertEqual(FinalReview().open(project.pk), final)
+        result = service.send_message(user.pk, project.pk, "Show evidence", None)
+        self.assertIn("dep", result.message.content_md)
+        self.assertEqual(result.decision, final)
+
+        def submit(option):
+            return service.submit_decision(
+                user.pk, project.pk, final.id, option, "Approved fixture reasoning"
+            )
+
+        self.assertEqual(submit("defer").status.value, "needs_revision")
+        with self.assertRaises(RuntimeError), transaction.atomic():
+            submit("release")
+            raise RuntimeError
+        self.assertEqual(
+            MentorService().get_stage_map(project.pk)[-1].status.value, "current"
+        )
+        self.assertFalse(
+            WorkflowCheckpoint.objects.filter(kind="project_completed").exists()
+        )
+        approved = submit("release")
+        self.assertEqual(submit("release"), approved)
+        self.assertTrue(
+            all(
+                row.status.value == "completed"
+                for row in MentorService().get_stage_map(project.pk)
+            )
+        )
+        from apps.gamification.services import PlatformEventSink
+
+        sink = Sink()
+        original = sink.publish
+
+        def publish(event):
+            PlatformEventSink().publish(event)
+            original(event)
+
+        sink.publish = publish
+        with patch(
+            "apps.contracts.registry.registry", ServiceRegistry(event_sink=sink)
+        ):
+            drain_project(project.pk)
+            drain_project(project.pk)
+        self.assertEqual(
+            [e.type.value for e in sink.events][-3:],
+            ["decision.approved", "stage.completed", "project.completed"],
+        )
+        self.assertEqual(len(sink.events), len({e.event_id for e in sink.events}))
+        project.refresh_from_db()
+        self.assertEqual(
+            (project.status, project.cached_progress_pct), ("completed", 100)
+        )

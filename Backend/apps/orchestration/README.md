@@ -1,5 +1,7 @@
 # M2 orchestration
 
+[Integration handoff](INTEGRATION_HANDOFF.md) | [Internal completion status](M2_COMPLETION_STATUS.md)
+
 Phase 1 persists an owner-confirmed brief, approval evidence, and ten ordered
 stages. The receiver uses the caller's database transaction. An exact replay of
 the same project, actor, confirmation ID and brief succeeds without another

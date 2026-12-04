@@ -3,17 +3,20 @@
 from contextlib import contextmanager
 from datetime import timedelta
 
+from django.conf import settings
 from django.db import transaction
 from django.db.models import Max
 from django.utils import timezone
 
 from apps.contracts.dtos import DiscoveryResultDTO, MentorReplyDTO
 from apps.contracts.enums import EventType, MentoringMode, StageKey
-from apps.contracts.ports import PortValidationError
+from apps.contracts.ports import PortUnavailable, PortValidationError
 from apps.core.exceptions import Conflict
 
 from . import records
 from .events import append_checkpoint, envelope, version
+from .final_review import release_snapshot
+from .knowledge import refresh_message_sources
 from .models import (
     AgentRun,
     Decision,
@@ -147,6 +150,8 @@ def discover(provider, user_id, project_id, idea, files):
             history,
         )
         validate_discovery(result, files)
+        if result.message and result.message.sources:
+            raise PortUnavailable("Discovery supplied unverified sources.")
         with transaction.atomic():
             finish(run)
             message = None
@@ -166,27 +171,45 @@ def discover(provider, user_id, project_id, idea, files):
             return result
 
 
-def send(provider, lead, user_id, project_id, text, mode):
+def send(generator_factory, lead, user_id, project_id, text, mode, knowledge=None):
     if not isinstance(text, str) or not 1 <= len(text.strip()) <= 4000:
         raise PortValidationError("Message text must contain 1 to 4000 characters.")
     text = text.strip()
     stage = ProjectStage.objects.filter(project_id=project_id, status="current").first()
     brief = get_confirmed_brief(project_id)
-    if not stage or not brief:
+    if not stage and brief:
+        raise Conflict("This project has no current mentoring stage.")
+    if not brief or not stage:
         raise Conflict("Confirm the project brief before chatting.")
     key = StageKey(stage.key)
+    if key == StageKey.FINAL_REVIEW:
+        return review_message(user_id, project_id, text, mode)
     specialist = lead.route(key)
     with reserved_run(project_id, key, user_id, mode) as run:
+        history = records.messages(project_id, None, 16)
+        if (
+            knowledge is not None
+            or settings.SERVICE_BACKENDS.get("knowledge") == "real"
+        ):
+            for index in reversed(range(len(history))):
+                if history[index].role.value == "mentor":
+                    history[index] = refresh_message_sources(
+                        project_id, history[index].id, knowledge
+                    )
+                    break
         context = Context(
             project_id,
             user_id,
             key,
             MentoringMode(run.mode),
             brief,
-            records.messages(project_id, None, 16),
+            history,
             records.list_decisions(project_id, None),
         )
-        turn = specialist.respond(provider, context, text)
+        turn = specialist.respond(generator_factory(), context, text)
+        trusted = [source for message in history for source in message.sources]
+        if any(source not in trusted for source in turn.sources):
+            raise PortUnavailable("The reply included an unverified source.")
         with transaction.atomic():
             finish(run, turn.tokens_used)
             store_mode(project_id, user_id, context.mode)
@@ -223,4 +246,28 @@ def send(provider, lead, user_id, project_id, text, mode):
                 False,
                 records.get_decision(project_id, decision.pk) if decision else None,
                 turn.suggested_next,
+            )
+
+
+def review_message(user_id, project_id, text, mode):
+    with reserved_run(project_id, StageKey.FINAL_REVIEW, user_id, mode) as run:
+        with transaction.atomic():
+            finish(run)
+            evidence = release_snapshot(project_id)
+            decision = Decision.objects.get(stage=run.stage, card_key="final_review")
+            content = (
+                f"Deployment reference: {evidence['deployment_ref']}. "
+                f"Verification reference: {evidence['verification_ref']}. "
+                "Compare the evidence with your brief and justify release or deferral."
+            )
+            store_mode(project_id, user_id, MentoringMode(run.mode))
+            message = add_messages(run, text, content, [], decision)
+            append_checkpoint(
+                project_id,
+                "mentor_turn",
+                actor_id=user_id,
+                data={"run_id": str(run.pk)},
+            )
+            return MentorReplyDTO(
+                message, False, records.get_decision(project_id, decision.pk), []
             )

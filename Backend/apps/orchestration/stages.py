@@ -70,7 +70,7 @@ GUIDANCE = {
 
 
 def decision_card_key(stage: StageKey) -> str:
-    if stage not in STAGES[1:-1]:
+    if stage not in STAGES[1:]:
         raise Conflict("This stage has no specialist decision.")
     return "mvp_scope" if stage == StageKey.REQUIREMENTS else stage.value
 

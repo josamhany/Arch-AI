@@ -14,6 +14,7 @@ from apps.contracts.ports import PortUnavailable, PortValidationError
 from apps.core.exceptions import Conflict, NotFound
 
 from .events import append_checkpoint, envelope
+from .final_review import complete_review, release_snapshot
 from .models import Decision, ProjectStage, WorkflowCheckpoint
 from .providers import Assessment, EvaluationRequest, configured, invoke
 from .records import get_decision
@@ -93,6 +94,9 @@ def submit(
                 dedupe_key=key,
                 data={
                     "brief": brief.to_dict(),
+                    "release_evidence": release_snapshot(project_id)
+                    if row.stage.key == "final_review"
+                    else None,
                     "decision": get_decision(project_id, decision_id).to_dict(),
                     "rubric_version": getattr(
                         settings,
@@ -129,6 +133,7 @@ def _evaluate(attempt, evaluator):
         {
             "attempt_id": str(attempt.pk),
             "user_id": str(attempt.actor_id),
+            "release_evidence": None,
             **attempt.data,
         }
     )
@@ -145,13 +150,21 @@ def _evaluate(attempt, evaluator):
     with transaction.atomic():
         row = _locked_decision(project_id, decision_id)
         if row.status == "submitted" and row.attempts == attempt.attempt_no:
-            row.status = "approved" if result.meets_rubric else "needs_revision"
-            row.feedback = result.feedback
-            row.decided_at = timezone.now() if result.meets_rubric else None
+            deferred = (
+                row.stage.key == "final_review" and row.selected_option_key == "defer"
+            )
+            accepted = result.meets_rubric and not deferred
+            row.status = "approved" if accepted else "needs_revision"
+            row.feedback = (
+                "Release deferred by learner. Revisit readiness when ready."
+                if deferred and result.meets_rubric
+                else result.feedback
+            )
+            row.decided_at = timezone.now() if accepted else None
             row.save(update_fields=["status", "feedback", "decided_at", "updated_at"])
             kind = (
                 EventType.DECISION_APPROVED
-                if result.meets_rubric
+                if accepted
                 else EventType.DECISION_NEEDS_REVISION
             )
             append_checkpoint(
@@ -171,7 +184,9 @@ def _evaluate(attempt, evaluator):
                     )
                 ],
             )
-            if result.meets_rubric and row.stage.key != StageKey.DEVOPS.value:
+            if accepted and row.stage.key == "final_review":
+                complete_review(row)
+            elif accepted and row.stage.key != StageKey.DEVOPS.value:
                 StageEngine.complete_specialist(
                     stage=StageKey(row.stage.key),
                     project_id=project_id,

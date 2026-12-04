@@ -20,7 +20,6 @@ from apps.contracts.dtos import (
 )
 from apps.contracts.enums import MentoringMode, StageKey
 from apps.contracts.ports import PortUnavailable
-from apps.core.exceptions import PermissionDenied
 
 
 @dataclass(frozen=True)
@@ -86,6 +85,7 @@ class EvaluationRequest(ContractDTO):
     decision: DecisionDTO
     brief: ProjectBriefDTO
     rubric_version: str
+    release_evidence: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -95,6 +95,7 @@ class Assessment(ContractDTO):
     rubric_version: str
     meets_rubric: bool
     feedback: str
+    sources: list[SourceRefDTO] = field(default_factory=list)
 
 
 class EvaluationProvider(Protocol):
@@ -114,11 +115,11 @@ def configured(name: str):
         raise PortUnavailable(f"{name} is not configured.")
     try:
         adapter = import_string(path)()
-        methods = (
-            ("discover", "generate")
-            if name == "M2_GENERATION_PROVIDER"
-            else ("evaluate",)
-        )
+        methods = {
+            "M2_GENERATION_PROVIDER": ("discover", "generate"),
+            "M2_EVALUATION_PROVIDER": ("evaluate",),
+            "M2_RELEASE_PROVIDER": ("verified_release",),
+        }[name]
         if not all(callable(getattr(adapter, method, None)) for method in methods):
             raise TypeError
         return adapter
@@ -140,7 +141,8 @@ def invoke(call, result_type, *args):
 
 
 def authorize_tool_start(*, project_id: UUID, user_id: UUID, tool_key: str) -> None:
-    """No engineering tools have an approved execution policy for this slice."""
-    raise PermissionDenied(
-        "Engineering tool execution has no approved authorization policy."
+    from .authorization import ToolAuthorization
+
+    ToolAuthorization().authorize(
+        project_id=project_id, user_id=user_id, tool_key=tool_key
     )

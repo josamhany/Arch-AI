@@ -1,7 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 from unittest import SkipTest, skipUnless
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from uuid import uuid4
 
 from django.apps import apps
@@ -216,6 +216,40 @@ class MentorTests(TransactionTestCase):
         approved = MentorService().get_decision(self.p, card.id)
         self.assertEqual((approved.status.value, approved.attempts), ("approved", 1))
 
+    def test_pending_recovery_retains_assessment_sources(self):
+        from apps.contracts.dtos import SourceRefDTO
+
+        card = self.card()
+        with (
+            override_settings(M2_EVALUATION_PROVIDER=""),
+            self.assertRaises(PortUnavailable),
+        ):
+            MentorService().submit_decision(self.u, self.p, card.id, "faq", "Reason")
+        ref = SourceRefDTO("fixture", "Fixture reference", None, "1")
+        assessment_id = uuid4()
+
+        def evaluate(request):
+            return Assessment(
+                request.attempt_id,
+                assessment_id,
+                request.rubric_version,
+                True,
+                "Accepted",
+                [ref],
+            )
+
+        with (
+            override_settings(M2_EVALUATION_PROVIDER=__name__ + ".Evaluator"),
+            patch.object(Evaluator, "evaluate", side_effect=evaluate),
+        ):
+            call_command("recover_orchestration")
+            call_command("recover_orchestration")
+        retained = WorkflowCheckpoint.objects.get(
+            decision_id=card.id, kind="attempt_evaluated"
+        )
+        self.assertEqual(retained.data["sources"], [ref.to_dict()])
+        self.assertEqual(retained.data["assessment_id"], str(assessment_id))
+
     def test_mismatched_or_malformed_assessment_leaves_stage_locked(self):
         card = self.card()
         for assessment in (
@@ -253,6 +287,70 @@ class MentorTests(TransactionTestCase):
             count = ledger.count()
             drain_project(self.p)
             self.assertEqual(ledger.count(), count)
+
+    def test_tool_authorization_checks_actor_and_approved_prerequisites(self):
+        from ..authorization import ToolAuthorization
+
+        actor = Mock(return_value=True)
+        policy = ToolAuthorization({"fixture": ["requirements"]}, actor)
+        args = dict(project_id=self.p, user_id=self.u, tool_key="fixture")
+        card = self.card()
+        with self.assertRaises(PermissionDenied):
+            policy.authorize(**args)
+        self.submit(card, "Approved fixture reasoning")
+        for changes in ({"project_id": self.other}, {"tool_key": "unknown"}):
+            with self.assertRaises(PermissionDenied):
+                policy.authorize(**(args | changes))
+        actor.return_value = False
+        with self.assertRaises(PermissionDenied):
+            policy.authorize(**args)
+        actor.return_value = True
+        receipt = WorkflowCheckpoint.objects.get(pk=policy.authorize(**args))
+        self.assertEqual(receipt.actor_id, self.u)
+        self.assertEqual(
+            receipt.data["approvals"]["requirements"],
+            str(
+                StageApproval.objects.get(
+                    stage__project_id=self.p, stage__key="requirements"
+                ).pk
+            ),
+        )
+
+    def test_m3_source_refresh_context_and_outage(self):
+        from apps.contracts.dtos import SourceRefDTO
+        from apps.workspace.services import WorkspaceService
+
+        self.card()
+        project = Project.objects.get(pk=self.p)
+        project.status = "active"
+        user = get_user_model().objects.get(pk=self.u)
+        with patch("apps.workspace.services.registry", self.registry):
+            history = WorkspaceService.messages(user, project, None, 101)
+            self.assertEqual(
+                WorkspaceService.stages(project), self.s.get_stage_map(self.p)
+            )
+            self.assertEqual(
+                WorkspaceService.decisions(project, None),
+                self.s.list_decisions(self.p, None),
+            )
+            self.assertEqual(WorkspaceService.blockers(project), [])
+        self.assertEqual(MentorService().get_mode(self.p), MentoringMode.PAIR)
+        ref = SourceRefDTO("fixture-source", "Fixture source", None, "v1")
+        self.s.knowledge = Mock()
+        self.s.knowledge.get_sources_for_message.return_value = [ref]
+        self.s.send_message(self.u, self.p, "Discuss the evidence", None)
+        self.s.knowledge.get_sources_for_message.assert_called_once_with(
+            self.p, history[-1].id
+        )
+        self.assertEqual(self.gen.context.history[-1].sources, [ref])
+        self.s.knowledge.get_sources_for_message.side_effect = TimeoutError
+        with self.assertRaises(PortUnavailable):
+            self.s.refresh_message_sources(self.p, history[-1].id)
+        with self.assertRaises(NotFound):
+            self.s.refresh_message_sources(self.other, history[-1].id)
+        self.assertEqual(
+            MentorService().list_messages(self.u, self.p, None, 101)[-3].sources, [ref]
+        )
 
     def test_event_commit_rollback_and_failed_delivery_replay(self):
         with self.assertRaises(RuntimeError), transaction.atomic():
