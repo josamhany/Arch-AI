@@ -69,6 +69,12 @@ GUIDANCE = {
 }
 
 
+def decision_card_key(stage: StageKey) -> str:
+    if stage not in STAGES[1:-1]:
+        raise Conflict("This stage has no specialist decision.")
+    return "mvp_scope" if stage == StageKey.REQUIREMENTS else stage.value
+
+
 def validate_advance(
     current: StageKey, status: StageStatus, target: StageKey, target_status: StageStatus
 ) -> None:

@@ -9,7 +9,7 @@ from django.utils import timezone
 
 from apps.contracts.dtos import DiscoveryResultDTO, MentorReplyDTO
 from apps.contracts.enums import EventType, MentoringMode, StageKey
-from apps.contracts.ports import PortUnavailable, PortValidationError
+from apps.contracts.ports import PortValidationError
 from apps.core.exceptions import Conflict
 
 from . import records
@@ -22,8 +22,9 @@ from .models import (
     ProjectStage,
     WorkflowCheckpoint,
 )
-from .providers import Context, invoke
+from .providers import Context, invoke, validate_discovery
 from .selectors import get_confirmed_brief
+from .stages import decision_card_key
 from .workflow import lock_workflow
 
 
@@ -145,23 +146,7 @@ def discover(provider, user_id, project_id, idea, files):
             files,
             history,
         )
-        if result.status == "questions":
-            valid = (
-                result.brief is None
-                and bool(result.questions)
-                and all(q.strip() for q in result.questions)
-            )
-        else:
-            brief = result.brief
-            valid = (
-                result.status == "brief_ready"
-                and brief
-                and brief.problem.strip()
-                and any(x.strip() for x in brief.scope)
-                and set(brief.source_file_ids).issubset({f.file_id for f in files})
-            )
-        if not valid or (result.message and not result.message.content_md.strip()):
-            raise PortUnavailable("Invalid discovery result.")
+        validate_discovery(result, files)
         with transaction.atomic():
             finish(run)
             message = None
@@ -198,7 +183,7 @@ def send(provider, lead, user_id, project_id, text, mode):
             key,
             MentoringMode(run.mode),
             brief,
-            records.messages(project_id, None, 101),
+            records.messages(project_id, None, 16),
             records.list_decisions(project_id, None),
         )
         turn = specialist.respond(provider, context, text)
@@ -209,7 +194,7 @@ def send(provider, lead, user_id, project_id, text, mode):
             if turn.card:
                 decision, created = Decision.objects.get_or_create(
                     stage=run.stage,
-                    card_key="mvp_scope",
+                    card_key=decision_card_key(key),
                     defaults={"question": turn.card.question},
                 )
                 if created:

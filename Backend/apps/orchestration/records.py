@@ -122,7 +122,7 @@ def blockers(project_id: UUID) -> list[BlockerDTO]:
         .select_related("stage")
         .order_by("created_at", "id")
     )
-    return [
+    result = [
         BlockerDTO(
             str(row.pk),
             StageKey(row.stage.key),
@@ -133,6 +133,23 @@ def blockers(project_id: UUID) -> list[BlockerDTO]:
         )
         for row in rows
     ]
+    approved_plan = Decision.objects.filter(
+        stage__project_id=project_id,
+        stage__key="devops",
+        stage__status="current",
+        card_key="devops",
+        status="approved",
+    ).first()
+    if approved_plan:
+        result.append(
+            BlockerDTO(
+                str(approved_plan.pk),
+                StageKey.DEVOPS,
+                "Final Review awaits evidence of deployment and verification.",
+                "blocking",
+            )
+        )
+    return result
 
 
 def contribution(project_id: UUID) -> AgentContributionDTO:

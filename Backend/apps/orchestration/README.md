@@ -30,13 +30,18 @@ registry event sink starts after commit and resumes at the first undelivered
 envelope. Run `python manage.py recover_orchestration` after a provider or
 sink outage to resume submitted attempts and replay pending envelopes.
 
-Configure `M2_GENERATION_PROVIDER` and `M2_EVALUATION_PROVIDER` as dotted
-paths to zero-argument adapter factories through Django settings or environment
-variables. Their private interfaces are in `providers.py`. Generation supplies
-discovery questions or a proposed brief, and specialist replies with optional
-MVP decision cards. The evaluator must return the same assessment for a
+The real mentor uses the Gemini Developer API for discovery and all eight stages with specialist mentors. Set `GEMINI_API_KEY` in the backend process environment. The default
+model is `gemini-3.8-flash`. Override it with `M2_GEMINI_MODEL` and set
+`M2_GEMINI_MAX_OUTPUT_TOKENS` to change the 4096-token output limit. The
+adapter requests low thinking on supported Gemini 3 text models. Responses
+are validated against the mentor DTOs before the conversation is saved.
+
+`M2_GENERATION_PROVIDER` can select another generation adapter explicitly.
+Configure `M2_EVALUATION_PROVIDER` separately for M3 rubric evaluation. Both
+settings accept a dotted path to a zero-argument factory. The private
+interfaces are in `providers.py`. The evaluator must return the same assessment for a
 retried attempt ID and echo the requested rubric version. An unavailable
-evaluator leaves the attempt submitted and Architecture locked. Engineering
+evaluator leaves the attempt submitted and the next stage locked. Engineering
 tool authorization is closed pending agreement with M4.
 
 From `Backend`, use an isolated test database with the project dependencies:
@@ -49,3 +54,14 @@ python manage.py test apps.orchestration.tests --settings=apps.orchestration.tes
 
 The test settings extend the existing test configuration and register M2 for
 that process. PostgreSQL exercises concurrent confirmation and decision approval.
+
+The Tech Lead selects the current stage's specialist. Each specialist receives
+the confirmed brief, decisions and up to 16 recent messages. The Gemini adapter
+drops older history first to meet a 64,000-byte JSON input budget and rejects
+oversized essential context. The output limit is configurable up to 8,192 tokens.
+
+M3 receives the stage on the decision snapshot and the requested rubric version
+(default `1`, optionally set using `M2_<STAGE>_RUBRIC_VERSION` in Django
+settings). An accepted assessment of the current stage decision advances to
+the immediate successor through QA/Security. Approval of a DevOps deployment
+plan leaves Final Review locked pending evidence of deployment and verification.

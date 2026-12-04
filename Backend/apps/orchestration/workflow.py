@@ -12,7 +12,7 @@ from apps.core.exceptions import Conflict, NotFound
 
 from .events import append_checkpoint
 from .models import Decision, ProjectStage, StageApproval, WorkflowCheckpoint
-from .stages import STAGES, validate_advance
+from .stages import STAGES, decision_card_key, validate_advance
 
 
 def lock_workflow(project_id: UUID) -> ProjectStage:
@@ -136,9 +136,18 @@ class StageEngine:
         )
 
     @staticmethod
-    @transaction.atomic
     def complete_requirements(*, project_id: UUID, decision_id: UUID) -> None:
         """Advance once using the recorded approval of this project's MVP scope."""
+        StageEngine.complete_specialist(
+            project_id=project_id, decision_id=decision_id, stage=StageKey.REQUIREMENTS
+        )
+
+    @staticmethod
+    @transaction.atomic
+    def complete_specialist(
+        *, project_id: UUID, decision_id: UUID, stage: StageKey
+    ) -> None:
+        card_key = decision_card_key(stage)
         # A failed transition never initializes a workflow.
         root = (
             ProjectStage.objects.select_for_update()
@@ -146,22 +155,20 @@ class StageEngine:
             .first()
         )
         if root is None or root.status != StageStatus.COMPLETED.value:
-            raise Conflict("Confirm the project brief before completing Requirements.")
-        requirements = ProjectStage.objects.get(
-            project_id=project_id, key=StageKey.REQUIREMENTS.value
-        )
+            raise Conflict("Confirm the project brief before advancing.")
+        current = ProjectStage.objects.get(project_id=project_id, key=stage.value)
         decision = (
             Decision.objects.select_for_update()
-            .filter(pk=decision_id, stage=requirements)
+            .filter(pk=decision_id, stage=current)
             .first()
         )
         if decision is None:
-            raise NotFound("Requirements decision was not found.")
-        approval = StageApproval.objects.filter(stage=requirements).first()
+            raise NotFound("Stage decision was not found.")
+        approval = StageApproval.objects.filter(stage=current).first()
         if approval and approval.decision_id == decision_id:
             return
         if (
-            decision.card_key != "mvp_scope"
+            decision.card_key != card_key
             or decision.status != DecisionStatus.APPROVED.value
             or not decision.submitted_by_id
             or not decision.decided_at
@@ -171,25 +178,30 @@ class StageEngine:
                 key=decision.selected_option_key
             ).exists()
         ):
-            raise Conflict("An approved MVP scope decision is required.")
-        architecture = ProjectStage.objects.get(
-            project_id=project_id, key=StageKey.ARCHITECTURE.value
+            raise Conflict("An approved stage decision is required.")
+        if stage == StageKey.DEVOPS:
+            # A decision cannot attest to deployment and verification.
+            raise Conflict(
+                "Deployment and verification evidence is required for Final Review."
+            )
+        successor = ProjectStage.objects.get(
+            project_id=project_id, key=STAGES[STAGES.index(stage) + 1].value
         )
-        events = _advance(requirements, architecture, decision.submitted_by_id)
+        events = _advance(current, successor, decision.submitted_by_id)
         StageApproval.objects.create(
-            stage=requirements,
+            stage=current,
             triggered_by_id=decision.submitted_by_id,
             basis="approved_decision",
             decision=decision,
             evidence={"attempt": decision.attempts},
             policy_version="1",
-            approved_at=requirements.completed_at,
+            approved_at=current.completed_at,
         )
         append_checkpoint(
             project_id=project_id,
             kind="stage_completed",
             actor_id=decision.submitted_by_id,
             decision=decision,
-            data={"stage_key": requirements.key, "current_stage_key": architecture.key},
+            data={"stage_key": current.key, "current_stage_key": successor.key},
             events=events,
         )

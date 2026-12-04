@@ -49,6 +49,29 @@ class Turn(ContractDTO):
     tokens_used: int | None = None
 
 
+def validate_discovery(
+    result: DiscoveryResultDTO, files: list[FileInput]
+) -> DiscoveryResultDTO:
+    if result.status == "questions":
+        valid = (
+            result.brief is None
+            and bool(result.questions)
+            and all(q.strip() for q in result.questions)
+        )
+    else:
+        brief = result.brief
+        valid = (
+            result.status == "brief_ready"
+            and brief
+            and brief.problem.strip()
+            and any(x.strip() for x in brief.scope)
+            and set(brief.source_file_ids).issubset({f.file_id for f in files})
+        )
+    if not valid or (result.message and not result.message.content_md.strip()):
+        raise PortUnavailable("Invalid discovery result.")
+    return result
+
+
 class GenerationProvider(Protocol):
     def discover(
         self, idea: str, files: list[FileInput], history: list[dict]
@@ -79,7 +102,14 @@ class EvaluationProvider(Protocol):
 
 
 def configured(name: str):
-    path = getattr(settings, name, None) or os.environ.get(name)
+    default = (
+        "apps.orchestration.gemini.GeminiGenerationProvider"
+        if name == "M2_GENERATION_PROVIDER"
+        else None
+    )
+    path = getattr(settings, name, None)
+    if path is None:
+        path = os.environ.get(name, default)
     if not path:
         raise PortUnavailable(f"{name} is not configured.")
     try:

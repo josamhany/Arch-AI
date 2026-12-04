@@ -18,6 +18,7 @@ from .models import Decision, ProjectStage, WorkflowCheckpoint
 from .providers import Assessment, EvaluationRequest, configured, invoke
 from .records import get_decision
 from .selectors import get_confirmed_brief
+from .stages import decision_card_key
 from .workflow import StageEngine
 
 
@@ -64,7 +65,7 @@ def submit(
             return get_decision(project_id, decision_id)
         if prior is None:
             if (
-                row.stage.key != "requirements"
+                row.card_key != decision_card_key(StageKey(row.stage.key))
                 or row.stage.status != "current"
                 or row.status not in {"open", "needs_revision"}
             ):
@@ -94,7 +95,9 @@ def submit(
                     "brief": brief.to_dict(),
                     "decision": get_decision(project_id, decision_id).to_dict(),
                     "rubric_version": getattr(
-                        settings, "M2_REQUIREMENTS_RUBRIC_VERSION", "1"
+                        settings,
+                        f"M2_{row.stage.key.upper()}_RUBRIC_VERSION",
+                        "1",
                     ),
                 },
                 events=[
@@ -102,7 +105,7 @@ def submit(
                         EventType.DECISION_SUBMITTED,
                         user_id,
                         project_id,
-                        StageKey.REQUIREMENTS,
+                        StageKey(row.stage.key),
                         {"decision_id": str(row.pk)},
                     )
                 ],
@@ -163,13 +166,15 @@ def _evaluate(attempt, evaluator):
                         kind,
                         attempt.actor_id,
                         project_id,
-                        StageKey.REQUIREMENTS,
+                        StageKey(row.stage.key),
                         {"decision_id": str(row.pk), "attempts": row.attempts},
                     )
                 ],
             )
-            if result.meets_rubric:
-                StageEngine.complete_requirements(
-                    project_id=project_id, decision_id=decision_id
+            if result.meets_rubric and row.stage.key != StageKey.DEVOPS.value:
+                StageEngine.complete_specialist(
+                    stage=StageKey(row.stage.key),
+                    project_id=project_id,
+                    decision_id=decision_id,
                 )
         return get_decision(project_id, decision_id)
