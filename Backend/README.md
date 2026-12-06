@@ -118,7 +118,7 @@ For local development, copy `Backend/.env.example` to `Backend/.env` and run
 The Compose stack uses development settings and sample credentials; do not use
 it for production.
 
-## Josam
+## M4
 
 ### Backend completion update
 
@@ -137,7 +137,6 @@ it for production.
 - GitHub publishing remains blocked until authorization is configured; generated
   code is never executed, and no deployment provider is configured.
 
-### M4 Tasks
 
 | Task | Status | Result |
 |---|---|---|
