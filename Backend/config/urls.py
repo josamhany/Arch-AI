@@ -77,6 +77,7 @@ urlpatterns = [
     path("api/v1/", include("apps.projects.urls")),
     path("api/v1/", include("apps.gamification.urls")),
     path("api/v1/", include("apps.workspace.urls")),
+    path("api/v1/", include("apps.engineering.urls")),
     path("api/v1/", include("apps.progress.urls")),
     path("api/v1/", include("apps.instructor.urls")),
 ]

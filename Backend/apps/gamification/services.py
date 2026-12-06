@@ -111,6 +111,12 @@ class GamificationService:
             reason = f"stage.completed:{stage_key}"
         elif event_name == "export.created":
             reason = f"export.created:{payload.get('kind', '')}"
+            if project and XPEvent.objects.filter(
+                user=user,
+                project=project,
+                reason=reason,
+            ).exists():
+                amount = 0
         if amount:
             cls.award_xp(user, amount, reason, project, source_event_id)
 

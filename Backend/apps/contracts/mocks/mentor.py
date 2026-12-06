@@ -275,6 +275,10 @@ class MockMentor:
         self._state(project_id).mode = mode
         return mode
 
+    def get_mode(self, project_id: UUID) -> MentoringMode:
+        """Return the selected mentoring mode for the project."""
+        return self._state(project_id).mode
+
     def get_stage_map(self, project_id: UUID) -> list[StageDTO]:
         """Return all ten stages with statuses derived from the mock state."""
         state = self._state(project_id)

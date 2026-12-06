@@ -29,8 +29,8 @@
 | INT-001 | MentorPort implementation | M2 | M2 | OPEN | `apps/contracts/ports.py`; mock `apps/contracts/mocks/mentor.py` |
 | INT-002 | Enum values and DTO freeze | All | M2, M3, M4 | OPEN | `apps/contracts/enums.py`, `dtos.py` |
 | INT-003 | KnowledgePort (RAG search and sources) | M3 | M3 | OPEN | `apps/contracts/ports.py`; mock `apps/contracts/mocks/knowledge.py` |
-| INT-004 | EngineeringPort, artifact approval, exports | M4 | M4 | OPEN | `apps/contracts/ports.py`; mock `apps/contracts/mocks/engineering.py` |
-| INT-005 | EventSink publishing | M2, M4 publish; M1 consumes | M2, M4 | OPEN | `apps/contracts/ports.py`; sink `apps/contracts/mocks/events.py` |
+| INT-004 | EngineeringPort, artifact approval, exports | M4 | M4 | PARTIAL | `apps/engineering/`; GitHub export awaits authorization |
+| INT-005 | EventSink publishing | M2, M4 publish; M1 consumes | M2, M4 | PARTIAL | M4 publishes artifact/export events; M2 publishing remains open |
 | INT-006 | ServiceRegistry and backend switch | M1 | All | OPEN | `apps/contracts/registry.py` |
 | INT-007 | Initial migrations and table ownership | M1 | M2, M3, M4 | OPEN | `docs/SPEC.md` section 8.4; mock state model deferred |
 | INT-008 | Auth and identity | M1 | All | OPEN | `apps/accounts/` |
@@ -45,7 +45,7 @@
 - Status: OPEN
 - Owner who must act: M2
 - What M1 assumes: The synchronous `MentorPort` contract in section 10.4 of `docs/SPEC.md`.
-- What M2 must supply: A real implementation in `apps/orchestration` satisfying the shared port.
+- What M2 must supply: A real implementation in `apps/orchestration` satisfying the shared port, including `get_mode`.
 - Contract version: 1.0.0
 - Used by (M1 files): `apps/projects/` discovery and `apps/workspace/` gateways.
 - Mock to replace: `apps/contracts/mocks/mentor.py`.
@@ -75,21 +75,22 @@
 - Decision needed from the team? No.
 
 ### INT-004 EngineeringPort, approval, and exports (M1 needs, M4 provides)
-- Status: OPEN
+- Status: PARTIAL
 - Owner who must act: M4
 - What M1 assumes: The synchronous `EngineeringPort` contract in section 10.4.
-- What M4 must supply: A real implementation in `apps/engineering`.
+- What M4 supplies: A persistent `EngineeringService`, owner-only artifact approvals, static stage-gated artifacts, private ZIP export and authenticated download, and post-commit events.
+- Remaining: GitHub repository export requires team-provided authorization and consent-flow configuration.
 - Contract version: 1.0.0
 - Used by (M1 files): `apps/workspace/` artifact and export gateways.
-- Mock to replace: `apps/contracts/mocks/engineering.py`.
-- How to verify: Shared EngineeringPort tests with the real backend selected.
-- Decision needed from the team? Yes, decide artifact approval ownership.
+- Mock: `apps/contracts/mocks/engineering.py` remains the default backend.
+- How to verify: `pytest apps/engineering/tests` and the shared EngineeringPort tests; set `SERVICE_BACKENDS=mentor=mock,knowledge=mock,engineering=real` to exercise the real service.
+- Decision needed from the team? No; project-owner approval was selected.
 
 ### INT-005 EventSink (M1 consumes; M2 and M4 publish)
-- Status: OPEN
+- Status: PARTIAL
 - Owner who must act: M2 and M4
 - What M1 assumes: Events use the `DomainEvent` DTO and `EventSink.publish` contract.
-- What others must supply: Publish the agreed event types through the port.
+- What M4 supplies: `artifact.approved` and ZIP `export.created` events after commit. M2 still needs to publish its agreed events.
 - Contract version: 1.0.0
 - Used by (M1 files): `apps/gamification/`, `apps/projects/`
 - Mock to replace: `apps/contracts/mocks/events.py`.

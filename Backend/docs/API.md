@@ -62,6 +62,7 @@ available at [`/api/v1/schema/`](/api/v1/schema/) and Swagger UI at
 | E-51 | `GET /health` |
 | E-52 | `GET /schema/` |
 | E-53 | `GET /docs/` |
+| E-54 | `GET /projects/{id}/exports/{export_id}/download` |
 
 Prepend `/api/v1` to each path in the table. Request and response schemas,
 status codes, and role requirements are defined in [SPEC.md](SPEC.md). The
@@ -71,8 +72,9 @@ generated OpenAPI document lists the registered paths and methods.
 
 Browser writes use the Django session and CSRF token. Uploads accept the
 specified file extensions and configured size limit, then store the original
-file; M1 does not extract text. Discovery and workspace operations are
-forwarded to the configured mock ports.
+file; M1 does not extract text. Discovery and workspace operations are forwarded to their configured ports.
+Export downloads require project membership and stream the private ZIP; a
+download URL is returned only for a ready export.
 
 ## Error format
 

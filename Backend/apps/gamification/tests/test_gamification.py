@@ -97,6 +97,42 @@ def test_event_replay_awards_xp_and_badges_only_once():
     assert UserAchievement.objects.filter(user=user).count() == 1
 
 
+def test_export_xp_is_awarded_once_per_kind_and_project():
+    user = get_user_model().objects.create_user(
+        "export-xp@example.test",
+        "ArchAI-Secure-Password-42!",
+    )
+    project = Project.objects.create(owner=user, title="Export XP project")
+    first_zip = _event(
+        user,
+        project,
+        EventType.EXPORT_CREATED,
+        payload={"kind": "zip"},
+    )
+    second_zip = _event(
+        user,
+        project,
+        EventType.EXPORT_CREATED,
+        payload={"kind": "zip"},
+    )
+    github = _event(
+        user,
+        project,
+        EventType.EXPORT_CREATED,
+        payload={"kind": "github"},
+    )
+
+    for event in (first_zip, second_zip, github):
+        GamificationService.handle_event(event)
+    user.profile.refresh_from_db()
+
+    assert user.profile.total_xp == 40
+    assert XPEvent.objects.filter(user=user, reason="export.created:zip").count() == 1
+    assert (
+        XPEvent.objects.filter(user=user, reason="export.created:github").count() == 1
+    )
+
+
 @pytest.mark.parametrize(
     ("total", "level"),
     [(0, 1), (99, 1), (100, 2), (250, 3), (4600, 10), (5800, 11)],

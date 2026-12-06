@@ -94,19 +94,71 @@ Set `SERVICE_BACKENDS` in `.env`, for example:
 SERVICE_BACKENDS=mentor=mock,knowledge=mock,engineering=mock
 ```
 
-When M2, M3, or M4 implementations are ready, switch individual backends to `real`
-and verify with `pytest apps/contracts/tests --backend=real`. See [INTEGRATION.md](INTEGRATION.md).
+M4's `EngineeringService` is available as a real backend; M2 and M3 remain
+mocks. Switch only the ready backend to `real` and verify against the contract
+tests. See [INTEGRATION.md](INTEGRATION.md).
 
 ## Project map
 
 - `config/`: environment-specific Django settings (`base.py`, `dev.py`, `prod.py`, `test.py`) and root URLs.
-- `apps/`: Member 1 apps (`contracts`, `core`, `accounts`, `onboarding`, `projects`, `workspace`, `progress`, `gamification`, `instructor`) and README-only placeholders for Members 2–4.
+- `apps/`: Member 1 platform apps, shared `contracts`, M4's `engineering` artifact/export service, and README-only placeholders for M2/M3.
 - `templates/` & `static/`: Django HTML templates, CSS design system (`tokens.css`, `base.css`, `layout.css`, `components.css`, `pages.css`), and vanilla ES-module JS.
 - `requirements/`: base, development, and production dependencies.
 - `docs/`: architecture, API, conventions, assumptions, prompts, and full spec.
 
 ## Current build status
 
-Steps 0 to 16 are complete: M1 backend, contract mocks, full responsive dark/light UI,
-demo seeding (`seed_demo`), and automated tests are implemented and verified. Step 17
-(switching `SERVICE_BACKENDS` to `real` M2/M3/M4 classes) awaits team integration.
+M1 backend and UI are implemented. M4 now provides a real, persistent
+`EngineeringPort` implementation for static artifacts, owner approval, ZIP
+exports, authenticated downloads, and post-commit events. M2/M3 implementations, GitHub authorization, and a deployment provider remain
+pending.
+
+For local development, copy `Backend/.env.example` to `Backend/.env` and run
+`docker compose --env-file Backend/.env up --build` from the repository root.
+The Compose stack uses development settings and sample credentials; do not use
+it for production.
+
+## Josam
+
+### Backend completion update
+
+- Added `MentorPort.get_mode(project_id)` and implemented it in `MockMentor`.
+- Updated the workspace endpoint to report the selected mentoring mode instead of
+  always returning `learn`. If the mentor backend is unavailable, the endpoint
+  retains the `learn` fallback and includes `mode` in its `degraded` response.
+- Added contract, workspace, and degradation regression tests, and documented the
+  port addition in `docs/SPEC.md` and `INTEGRATION.md`.
+- Implemented persistent, stage-gated M4 artifacts, owner-only approvals, private
+  approved-artifact ZIP exports, authenticated downloads, and post-commit
+  `artifact.approved` / `export.created` events. Export XP is limited to once per
+  kind per project.
+- Added a non-root production Docker image and root GitHub Actions workflow for
+  backend tests, checks, migrations, lint, and image builds.
+- GitHub publishing remains blocked until authorization is configured; generated
+  code is never executed, and no deployment provider is configured.
+
+### M4 Tasks
+
+| Task | Status | Result |
+|---|---|---|
+| EngineeringPort service and persistence | Done | Stage-gated requirements, architecture, and database artifacts are persisted by `EngineeringService`. |
+| Artifact approval and events | Done | Only the project owner may approve; `artifact.approved` and `export.created` publish after commit. Export XP is awarded once per kind per project. |
+| Private artifact exports | Done | ZIPs include approved text artifacts only, enforce content/archive size limits, and download through an authenticated project-member route. |
+| GitHub publishing | Blocked | Requires GitHub authorization and a user-consent flow; requests return an explicit unavailable response until configured. |
+| Scaffolds, generated tests, and sandbox execution | Deferred | The agreed scope is static artifacts only; generated code is not executed and no sandbox is provided. |
+| Docker and CI delivery | Done | Non-root production image, local PostgreSQL Compose stack with migrations, and GitHub Actions checks/build. |
+| Cloud deployment | Pending | No deployment provider has been selected or configured. |
+
+### Verification
+
+- `pytest -q`: **174 passed**.
+- `python manage.py check`: **no issues**.
+- `python manage.py makemigrations --check --dry-run`: **no changes detected**.
+- `ruff check .`: **passed**.
+- Targeted Black check for changed Python files: **passed**.
+- Docker image build and container `/api/v1/health` smoke test: **passed**.
+- Docker Compose PostgreSQL startup, migrations, and `/api/v1/health` smoke test:
+  **passed**.
+
+The mock EngineeringPort remains the default; set `engineering=real` in
+`SERVICE_BACKENDS` to use the M4 service.

@@ -5,7 +5,7 @@ from uuid import uuid4
 import pytest
 
 from apps.contracts.dtos import FileInput
-from apps.contracts.enums import DecisionStatus, StageKey, StageStatus
+from apps.contracts.enums import DecisionStatus, MentoringMode, StageKey, StageStatus
 from apps.contracts.ports import MentorPort, PortValidationError
 
 
@@ -17,6 +17,10 @@ def test_mentor_port_discovery_decision_retry_and_approval(
     user_id = uuid4()
     project_id = uuid4()
     file_id = uuid4()
+    assert mentor.get_mode(project_id) == MentoringMode.LEARN
+    selected_mode = mentor.set_mode(user_id, project_id, MentoringMode.PAIR)
+    assert selected_mode == MentoringMode.PAIR
+    assert mentor.get_mode(project_id) == MentoringMode.PAIR
 
     discovery = mentor.start_discovery(
         user_id,

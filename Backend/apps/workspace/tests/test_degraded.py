@@ -2,6 +2,7 @@
 
 import pytest
 from django.contrib.auth import get_user_model
+
 # pyrefly: ignore[missing-import]
 from rest_framework.test import APIClient
 
@@ -30,6 +31,9 @@ def test_workspace_and_progress_degrade_gracefully_on_port_unavailable(monkeypat
             raise PortUnavailable("Engineering offline")
 
     class BrokenMentor:
+        def get_mode(self, project_id):
+            raise PortUnavailable("Mentor offline")
+
         def get_stage_map(self, project_id):
             raise PortUnavailable("Mentor offline")
 
@@ -47,8 +51,14 @@ def test_workspace_and_progress_degrade_gracefully_on_port_unavailable(monkeypat
 
     ws = client.get(f"/api/v1/projects/{project.pk}/workspace")
     assert ws.status_code == 200
-    assert set(ws.data["degraded"]) == {"stages", "blockers", "artifacts"}
+    assert set(ws.data["degraded"]) == {
+        "stages",
+        "blockers",
+        "artifacts",
+        "mode",
+    }
     assert ws.data["stages"] == []
+    assert ws.data["mode"] == "learn"
     assert ws.data["artifact_count"] == 0
 
     prog = client.get(f"/api/v1/projects/{project.pk}/progress")

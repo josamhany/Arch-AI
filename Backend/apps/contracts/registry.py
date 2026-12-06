@@ -13,9 +13,6 @@ from .ports import EngineeringPort, EventSink, KnowledgePort, MentorPort
 # TODO(M3): [INT-003] Provide KnowledgeService in apps/intelligence/services.py;
 # used by M1 instructor and workspace services; mock lives at
 # apps/contracts/mocks/knowledge.py.
-# TODO(M4): [INT-004] Provide EngineeringService in apps/engineering/services.py;
-# used by M1 workspace services; mock lives at
-# apps/contracts/mocks/engineering.py.
 SERVICE_BACKENDS: dict[str, dict[str, str]] = {
     "mentor": {
         "mock": "apps.contracts.mocks.mentor.MockMentor",

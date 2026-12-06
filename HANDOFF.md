@@ -78,7 +78,7 @@ Backend/
 │   ├── instructor/         # InstructorAssignment, learner list, project report (graceful port degradation)
 │   ├── orchestration/      # Placeholder README only (owned by M2)
 │   ├── intelligence/       # Placeholder README only (owned by M3)
-│   └── engineering/        # Placeholder README only (owned by M4)
+│   └── engineering/        # Persistent artifacts and ZIP exports (M4)
 ├── templates/              # Django HTML shells (landing, auth, onboarding, projects, discovery, workspace, dashboard, me, instructor, 403/404/500)
 ├── static/
 │   ├── css/                # Design system: tokens.css (dark/light), base.css, layout.css, components.css, pages.css
@@ -104,7 +104,7 @@ Backend/
 | Instructor Dashboard & Project Report | **Built (hybrid)** | Assignments in M1; competency & AI share via `KnowledgePort` / `MentorPort` mocks |
 | Real AI Tech Lead, Stage Engine, Decision Evaluator | **Not built (M2)** | Owned by Member 2 (`apps/orchestration`) |
 | Knowledge Base, RAG, Competency Engine | **Not built (M3)** | Owned by Member 3 (`apps/intelligence`) |
-| Real Artifact Generator, Sandbox, ZIP/GitHub Export | **Not built (M4)** | Owned by Member 4 (`apps/engineering`) |
+| Engineering artifacts and exports | **Partial (M4)** | Persistent static artifacts, owner approval, private ZIP downloads/events, production Docker image, local Compose and CI; no code execution or GitHub publishing, deployment provider pending |
 
 ---
 
@@ -145,6 +145,7 @@ All errors follow `{"error": {"code", "message", "details", "request_id"}}`. Uns
 | `GET /projects/{id}/artifacts`, `GET .../artifacts/{aid}` | List artifacts (no content) / get artifact with content | Member (`active` project) |
 | `POST /projects/{id}/artifacts/{aid}/approve` | Proxy artifact approval to `EngineeringPort` | Owner (`active` project) |
 | `POST /projects/{id}/exports`, `GET .../exports/{eid}` | Start ZIP/GitHub export (202) / poll status | Owner (`active` project) |
+| `GET /projects/{id}/exports/{eid}/download` | Download ready ZIP export | Project member |
 | `GET /projects/{id}/progress` | Live stage/decision/blocker/XP progress (degrades gracefully) | Member or Assigned Instructor |
 | `GET /me/dashboard` | Cached projects, XP, recent badges (zero port calls) | Learner |
 | `GET /me/xp`, `GET /me/achievements`, `GET /achievements` | XP summary, earned/locked badges, full catalog | Authenticated |
@@ -190,17 +191,16 @@ All primary keys are UUID v4 (`BaseModel`).
 
 ## 8. Known Issues, Shortcuts & TODOs (Ordered by Priority)
 
-1. **[High] Real M2/M3/M4 Port Implementations (`INT-001`, `INT-003`, `INT-004`, `INT-005`):** Search `grep -rn "TODO(M" Backend/apps` — all 13 markers point to `MentorPort`, `KnowledgePort`, `EngineeringPort`, and `EventSink` integration points. Currently running on `mock` backends.
+1. **[High] Real M2/M3 integrations and remaining M4 authorization (`INT-001`, `INT-003`, `INT-004`, `INT-005`):** M2/M3 services and M2 event publication remain open. M4's local EngineeringPort is implemented; GitHub publishing awaits team authorization and consent configuration.
 2. **[Medium] File Text Extraction (`A-013`/`A-033`, `INT-011`):** `FileService` stores files without extracting text (`extracted_text=""`); M3 or M1 must enable extraction if M2 requires `FileInput.text` on real discovery.
 3. **[Medium] Collaborator Management UI:** Endpoints `E-18`–`E-20` (add/remove project members) are built and tested in the API, but there is no UI modal for managing collaborators yet (owner-only workflow in UI).
-4. **[Low] `WorkspaceView` Mode Persistence:** `WorkspaceView.get` currently returns `"mode": "learn"` because `MentorPort` defines `set_mode` without `get_mode`.
-5. **[Low] `collectstatic` Warning in Tests:** Running `pytest` emits a harmless Django warning that `Backend/staticfiles/` does not exist until `python manage.py collectstatic` is run for production.
+4. **[Low] `collectstatic` Warning in Tests:** Running `pytest` emits a harmless Django warning that `Backend/staticfiles/` does not exist until `python manage.py collectstatic` is run for production.
 
 ---
 
 ## 9. Suggested Next Steps
 
-1. Coordinate with **M2, M3, and M4** using [Backend/INTEGRATION.md](Backend/INTEGRATION.md) to implement `MentorService`, `KnowledgeService`, and `EngineeringService`.
-2. Flip `SERVICE_BACKENDS` in `.env` from `mock` to `real` one service at a time and run `pytest apps/contracts/tests --backend=real` (Step 17).
+1. Coordinate with **M2 and M3** using [Backend/INTEGRATION.md](Backend/INTEGRATION.md) to implement `MentorService` and `KnowledgeService`; coordinate GitHub authorization with M4 if required.
+2. Set `engineering=real` with the other backends still on mock to use the M4 implementation; test M2/M3 real backends independently as they become available.
 3. Add a "Manage Members" modal on the Projects/Workspace UI if collaborator workflows are needed for the final demo.
 4. Run `python manage.py collectstatic` before deploying with Gunicorn/WhiteNoise (`config.settings.prod`).

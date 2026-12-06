@@ -55,6 +55,11 @@ class WorkspaceService:
         return registry.mentor().set_mode(user.pk, project.pk, mode)
 
     @staticmethod
+    def mode(project):
+        require_active(project)
+        return registry.mentor().get_mode(project.pk)
+
+    @staticmethod
     def decisions(project, stage_key: StageKey | None):
         require_active(project)
         return registry.mentor().list_decisions(project.pk, stage_key)
@@ -89,7 +94,6 @@ class WorkspaceService:
     @staticmethod
     def artifacts(project, stage_key: StageKey | None):
         require_active(project)
-        # TODO(M4): [INT-004] Supply the real artifact list through EngineeringPort.
         return registry.engineering().list_artifacts(project.pk, stage_key)
 
     @staticmethod
@@ -100,7 +104,6 @@ class WorkspaceService:
     @staticmethod
     def approve_artifact(user, project, artifact_id: UUID):
         require_active(project)
-        # TODO(M4): [INT-004] Supply the real artifact approval through EngineeringPort.
         return registry.engineering().approve_artifact(
             user.pk,
             project.pk,
@@ -110,7 +113,6 @@ class WorkspaceService:
     @staticmethod
     def request_export(user, project, kind: ExportKind):
         require_active(project)
-        # TODO(M4): [INT-004] Supply the real export request through EngineeringPort.
         return registry.engineering().request_export(user.pk, project.pk, kind)
 
     @staticmethod

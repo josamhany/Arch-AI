@@ -69,9 +69,6 @@ class MockEngineering:
         artifact_id: UUID,
     ) -> ArtifactDTO:
         """Mark a fixture artifact approved in the mock's in-memory state."""
-        # TODO(M4): [INT-004] Provide EngineeringService.approve_artifact in
-        # apps/engineering/services.py; used by M1's artifact gateway, with the
-        # mock behavior in apps/contracts/mocks/engineering.py.
         artifact = self.get_artifact(project_id, artifact_id)
         if artifact.status == ArtifactStatus.APPROVED:
             return artifact
@@ -90,9 +87,6 @@ class MockEngineering:
         kind: ExportKind,
     ) -> ExportDTO:
         """Return a ready mock export with a deterministic download identifier."""
-        # TODO(M4): [INT-004] Provide EngineeringService.request_export in
-        # apps/engineering/services.py; used by M1's export gateway, with the
-        # mock behavior in apps/contracts/mocks/engineering.py.
         export_id = uuid5(
             NAMESPACE_URL,
             f"archai-mock-export:{project_id}:{kind.value}",

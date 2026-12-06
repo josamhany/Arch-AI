@@ -29,7 +29,7 @@ the team confirms or changes it.
 | A-022 | PostgreSQL is configured with `DATABASE_URL` or discrete DB variables; the database owner creates it. | 2026-11-29 | assumed | — |
 | A-023 | Use Django 5.2 and Python 3.12 or newer. | 2026-11-29 | assumed | — |
 | A-024 | M1 exposes gateway endpoints for decisions and artifacts owned by other members. | 2026-11-29 | assumed | — |
-| A-025 | Artifact approval ownership is undecided; M1 delegates approval to `EngineeringPort`. | 2026-11-29 | assumed | — |
+| A-025 | The project owner approves artifacts through `EngineeringPort`. | 2026-12-06 | confirmed | User selected project-owner approval |
 | A-026 | Cached progress fields replace the early sketch's `current_stage` field. | 2026-11-29 | assumed | — |
 | A-027 | M1 does not store chat messages, stages, decisions, or artifacts. | 2026-11-29 | assumed | — |
 | A-028 | Existing login/register limits remain; upload and mentor throttles are omitted in this build. | 2026-11-29 | overridden for this build | User scope |

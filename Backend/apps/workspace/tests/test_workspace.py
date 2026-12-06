@@ -2,6 +2,7 @@
 
 import pytest
 from django.contrib.auth import get_user_model
+
 # pyrefly: ignore[missing-import]
 from rest_framework.test import APIClient
 
@@ -135,9 +136,11 @@ def test_workspace_decision_artifact_and_export_calls_are_port_proxies():
     artifacts = client.get(f"{project_url}/artifacts")
 
     assert workspace.status_code == 200
+    assert workspace.data["mode"] == "learn"
     assert history.status_code == 200
     assert history.data["messages"]
     assert mode.data["mode"] == "pair"
+    assert client.get(f"{project_url}/workspace").data["mode"] == "pair"
     assert decisions.data["decisions"][0]["id"] == decision_id
     assert detail.data["status"] == "open"
     assert rejected.status_code == 200

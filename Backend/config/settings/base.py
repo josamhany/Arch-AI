@@ -97,6 +97,7 @@ INSTALLED_APPS = [
     "apps.progress.apps.ProgressConfig",
     "apps.gamification.apps.GamificationConfig",
     "apps.instructor.apps.InstructorConfig",
+    "apps.engineering.apps.EngineeringConfig",
 ]
 
 MIDDLEWARE = [

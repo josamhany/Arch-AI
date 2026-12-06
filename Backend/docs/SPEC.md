@@ -191,7 +191,7 @@ Plus platform features around them [TEAM]: authentication (register, login, logo
 
 **Not in M1 scope (provided by others):** mentor intelligence, stage engine, decision evaluation, agents (M2); knowledge base, retrieval, rubrics, competency calculation (M3); artifact generation, scaffolds, sandbox, tests, export, GitHub integration, CI/CD and deployment (M4).
 
-**Shared and undecided:** file storage location (A-012), deployment provider [TEAM: undecided], LLM provider (M2/M3), who approves artifacts (INT-004).
+**Shared and undecided:** file storage location beyond the configured `MEDIA_ROOT`, deployment provider [TEAM: undecided], and LLM provider (M2/M3). Artifact approval is project-owner-only (A-025).
 
 **Cut order if time runs out [PROPOSAL]:** keep auth, projects, discovery, workspace and dashboard first. Gamification and instructor dashboard can be simplified (static XP table, one report page). Collaborators/members can be reduced to owner-only. Arabic/RTL is optional.
 <div class="pb"></div>
@@ -250,7 +250,7 @@ Every item below is a choice made in this document because the team's material i
 | A-022 | PostgreSQL connection is configured by a single `DATABASE_URL` (or the discrete `DB_*` variables) in `.env`. Mohamed creates the database; the AI connects to it. | Mohamed's instruction. | None |
 | A-023 | Django 5.2 LTS line, Python 3.12 or newer. Pin exact versions in `requirements/base.txt` on day 1 after checking the latest patch release. | LTS stability. The AI must verify the current LTS on install. | Pin another |
 | A-024 | Gateway endpoints for decisions and artifacts exist in M1 even though the data is M2/M4's (browser talks only to M1). | A-003. | Remove proxies |
-| A-025 | Who approves an artifact (learner, M2 gate, or M4) is undecided; M1 exposes `POST .../artifacts/{id}/approve` and delegates to `EngineeringPort.approve_artifact`. | Doc says artifacts have approval status. | INT-004 |
+| A-025 | The project owner approves artifacts through `EngineeringPort.approve_artifact`. | Matches the existing owner-only API permission and the user's M4 implementation choice. | Confirmed: project owner |
 | A-026 | The `current_stage` field in the team's early DB sketch is replaced by cached fields (A-019). | T-10: only M2 owns stage state. | None |
 | A-027 | M1 does **not** store chat messages, stages, decisions or artifacts. | T-06. | None |
 | A-028 | Rate limits: login 5/min per IP and email, register 10/hour per IP, uploads 20/hour per user, mentor messages 30/min per user. | Basic abuse protection. | Tune |
@@ -424,7 +424,7 @@ archai/                              (monorepo root)
 │   │   ├── models.py  services.py  permissions.py  serializers.py  views.py  urls.py  admin.py
 │   ├── orchestration/               M2 (placeholder README only from M1)
 │   ├── intelligence/                M3 (placeholder README only from M1)
-│   └── engineering/                 M4 (placeholder README only from M1)
+│   └── engineering/                 M4 (persistent artifact and export service)
 ├── templates/
 │   ├── base.html  _nav.html  _footer.html  _toasts.html  403.html  404.html  500.html
 │   ├── accounts/ login.html  register.html
@@ -831,6 +831,7 @@ Python `typing.Protocol` classes. A member's service satisfies a port by providi
 | `send_message(user_id, project_id, text, mode: MentoringMode or None) -> MentorReplyDTO` | One mentor turn. May change stages, may attach a decision card |
 | `list_messages(user_id, project_id, before: UUID or None, limit: int) -> list[MentorMessageDTO]` | History, newest last, paged by `before` |
 | `set_mode(user_id, project_id, mode: MentoringMode) -> MentoringMode` | Change mentoring mode |
+| `get_mode(project_id) -> MentoringMode` | Return the project's current mentoring mode |
 | `get_stage_map(project_id) -> list[StageDTO]` | Ordered stages with statuses |
 | `list_decisions(project_id, stage_key: StageKey or None) -> list[DecisionDTO]` | Decision cards (with justification and feedback) |
 | `get_decision(project_id, decision_id) -> DecisionDTO` | One decision |
@@ -851,7 +852,7 @@ Python `typing.Protocol` classes. A member's service satisfies a port by providi
 |---|---|
 | `list_artifacts(project_id, stage_key: StageKey or None) -> list[ArtifactDTO]` | Artifacts with status |
 | `get_artifact(project_id, artifact_id) -> ArtifactDTO` | One artifact incl. content |
-| `approve_artifact(user_id, project_id, artifact_id) -> ArtifactDTO` | Mark approved (owner of this action is an open decision, A-025) |
+| `approve_artifact(user_id, project_id, artifact_id) -> ArtifactDTO` | Mark approved; only the project owner may approve (A-025) |
 | `request_export(user_id, project_id, kind: ExportKind) -> ExportDTO` | Start ZIP or GitHub export (FR-21, FR-22) |
 | `get_export(project_id, export_id) -> ExportDTO` | Poll export status |
 
@@ -866,7 +867,7 @@ Python `typing.Protocol` classes. A member's service satisfies a port by providi
 | Member | Responsibility |
 |---|---|
 | `mentor() -> MentorPort`, `knowledge() -> KnowledgePort`, `engineering() -> EngineeringPort`, `event_sink() -> EventSink` | Resolve implementation from `settings.SERVICE_BACKENDS` (`mock` or `real`) using dotted paths and cache the instance |
-| `SERVICE_BACKENDS` mapping | `{"mentor": {"mock": "apps.workspace.mocks.mentor.MockMentor", "real": "apps.orchestration.services.MentorService"}, "knowledge": {"mock": "apps.workspace.mocks.knowledge.MockKnowledge", "real": "apps.intelligence.services.KnowledgeService"}, "engineering": {"mock": "apps.workspace.mocks.engineering.MockEngineering", "real": "apps.engineering.services.EngineeringService"}}` (dotted paths for real classes are proposals, TODO(M2/M3/M4): confirm) |
+| `SERVICE_BACKENDS` mapping | `{"mentor": {"mock": "apps.contracts.mocks.mentor.MockMentor", "real": "apps.orchestration.services.MentorService"}, "knowledge": {"mock": "apps.contracts.mocks.knowledge.MockKnowledge", "real": "apps.intelligence.services.KnowledgeService"}, "engineering": {"mock": "apps.contracts.mocks.engineering.MockEngineering", "real": "apps.engineering.services.EngineeringService"}}` (M4 real service is implemented; M2/M3 real services remain pending) |
 
 ## 10.5 Core classes (`apps/core`)
 
@@ -978,7 +979,7 @@ Python `typing.Protocol` classes. A member's service satisfies a port by providi
 | M1 to M2 | `MentorPort` calls | Section 10.4 | `workspace/services.py`, `projects/services.py`, `progress/services.py`, `instructor/services.py` | Implement all 10 methods in `apps/orchestration/services.py` (TODO(M2) INT-001) |
 | M2 to M1 | `EventSink.publish(DomainEvent)` | Section 10.3 and 11.3 | `gamification/sink.py` | Publish events listed in 11.3 |
 | M1 to M3 | `KnowledgePort` calls | Section 10.4 | `instructor/services.py`, optional chat citations | Implement `get_competency` (TODO(M3) INT-003) |
-| M1 to M4 | `EngineeringPort` calls | Section 10.4 | `workspace/services.py` (ArtifactGateway) | Implement artifact list/get/approve/export (TODO(M4) INT-004) |
+| M1 to M4 | `EngineeringPort` calls | Section 10.4 | `workspace/services.py` (ArtifactGateway) | Implemented by `apps.engineering.services.EngineeringService`; GitHub export awaits authorization (INT-004) |
 | M2 to M3 | Their own business | not M1's | none | n/a |
 | M2/M3/M4 to M1 data | FK to `users.id`, `projects.id` only | Section 8.4 | `accounts`, `projects` migrations | Depend on frozen initial migrations (INT-007) |
 | Shared | `SERVICE_BACKENDS` settings and registry | Section 11.6 | `contracts/registry.py` | Register their dotted path (INT-006) |
@@ -1029,6 +1030,8 @@ Rules: `event_id` is a UUID chosen by the publisher, unique per fact (retries re
 **M3:** class implementing `KnowledgePort.get_competency`; area names equal to `CompetencyArea`; how scores update (events or on demand); optional `get_sources_for_message`; shared rubric definitions with M2 (not M1's concern).
 
 **M4:** class implementing `EngineeringPort`; artifact JSON per `ArtifactDTO` incl. `format` (`mermaid` for diagrams, `markdown`, `sql`); approval semantics; export endpoints and `download_url`; decide file storage (A-012) and deployment provider; Docker, `.env.example` completeness, static files and media serving in production (WhiteNoise for static, authenticated download view for media); CI running `makemigrations --check`, `ruff`, `pytest`.
+
+**Current implementation:** `apps.engineering.EngineeringService` persists stage-gated requirements, architecture, and database artifacts; owner approval and ZIP-export events are sent through `EventSink` after commit. ZIPs contain approved text artifacts only and download through an authenticated project-member route. Generated content is static and is never executed. The Dockerfile, local PostgreSQL Compose stack, and CI workflow are in place; provider-specific deployment remains open. GitHub export remains unavailable until GitHub authorization and the user-consent flow are configured. Sandbox execution is intentionally out of scope.
 
 ## 11.5 Message flows
 
@@ -1317,13 +1320,16 @@ Query `stage_key`. **200** `{"artifacts": [<Artifact without content>]}` (list o
 **200** `<Artifact>` with `content`. Content for `format: "markdown"` is rendered client side after sanitising; `mermaid` is rendered with Mermaid in strict security mode.
 
 ### E-39 POST /projects/{id}/artifacts/{artifact_id}/approve
-Owner. **200** `<Artifact>`. TODO(M4/M2): [INT-004] who may approve (A-025). 409 if already approved.
+Owner. **200** `<Artifact>`. 409 if already approved.
 
 ### E-40 POST /projects/{id}/exports
-Owner. Request `{"kind": "zip"}` (`zip` or `github`). **202** `<Export>`. TODO(M4): [INT-004] FR-21, FR-22; for `github` the user consent flow is M4's (the team doc says repo creation only after user approval). 
+Owner. Request `{"kind": "zip"}` (`zip` or `github`). **202** `<Export>`. ZIP exports contain approved artifacts and include an authenticated `download_url`; GitHub export returns 503 until authorization is configured.
 
 ### E-41 GET /projects/{id}/exports/{export_id}
 **200** `<Export>`; the UI polls every 3 s until `ready` or `failed`.
+
+### E-54 GET /projects/{id}/exports/{export_id}/download
+Project member. Streams the ready ZIP as an attachment. Non-members and unknown exports return 404; an export not yet ready returns 409.
 
 ## 12.9 Progress (FR-17) endpoints
 
@@ -1801,7 +1807,7 @@ Slack rule: if a dependency from another member is late, stay on the mock and re
 4. Event contract (`DomainEvent`, event types).
 5. File storage: local `MEDIA_ROOT` in dev; object storage later (A-012).
 6. Can the database user run `CREATE EXTENSION vector`? (M3 needs pgvector.)
-7. Who approves artifacts: owner (A-025) or M4's review step.
+7. Artifact approval is project-owner-only (A-025; confirmed).
 8. Deployment provider.
 
 ## 19.2 Pre-registered integration items (for `INTEGRATION.md`)

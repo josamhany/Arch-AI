@@ -80,6 +80,11 @@ class WorkspaceView(APIView):
         except (PortUnavailable, UpstreamUnavailable):
             artifacts = []
             degraded.append("artifacts")
+        try:
+            mode = WorkspaceService.mode(project)
+        except (PortUnavailable, UpstreamUnavailable):
+            mode = MentoringMode.LEARN
+            degraded.append("mode")
 
         current = next(
             (stage for stage in stages if stage.status.value == "current"),
@@ -97,7 +102,7 @@ class WorkspaceView(APIView):
                 ).data,
                 "stages": [stage.to_dict() for stage in stages],
                 "current_stage": current.to_dict() if current else None,
-                "mode": "learn",
+                "mode": mode.value,
                 "open_decisions": open_decisions,
                 "blockers": len(blockers),
                 "artifact_count": len(artifacts),
