@@ -1,0 +1,287 @@
+{
+  "_metadata": {
+    "status": "draft",
+    "schema_version": "0.1-draft",
+    "created_at": "2026-12-05",
+    "source_workbook": "M3_Knowledge_Base_Preparation.xlsx",
+    "note": "Original question, answer and source proposals are retained in original_* fields; reviewed answer points are limited to existing curated drafts.",
+    "language": "ar",
+    "translation_status": "unverified_translation",
+    "count": 10
+  },
+  "questions": [
+    {
+      "question_id": "Q01-AR",
+      "original_question_id": "Q01",
+      "domain_id": "D01",
+      "question": "ما المعلومات التي ينبغي توضيحها قبل اعتبار فكرة المشروع محددة بما يكفي؟",
+      "expected_answer_points": [
+        "Clarify the problem or opportunity, target stakeholder/user groups, intended outcomes or goals, and constraints before committing to a solution."
+      ],
+      "expected_source_ids": [
+        "S01",
+        "S02"
+      ],
+      "expected_document_ids": [
+        "D01-PILOT-01",
+        "D01-PILOT-02"
+      ],
+      "difficulty": "Easy",
+      "question_type": "Concept",
+      "language": "ar",
+      "answer_key_language": "en",
+      "translation_status": "unverified_translation",
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "translation_note": "Not reviewed by a fluent human; wording and technical equivalence are unverified.",
+      "missing_evidence": [],
+      "dataset_origin": "unverified_translation_subset"
+    },
+    {
+      "question_id": "Q05-AR",
+      "original_question_id": "Q05",
+      "domain_id": "D02",
+      "question": "اذكر على الأقل أربع سمات جودة ينبغي أن تؤثر في اختيار المعمارية، واشرح لماذا قد تتعارض.",
+      "expected_answer_points": [
+        "Relevant attributes include security, reliability, performance efficiency, cost, modifiability, availability and maintainability; qualities can conflict."
+      ],
+      "expected_source_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "expected_document_ids": [
+        "D02-PILOT-01",
+        "D02-PILOT-04"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Concept",
+      "language": "ar",
+      "answer_key_language": "en",
+      "translation_status": "unverified_translation",
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "translation_note": "Not reviewed by a fluent human; wording and technical equivalence are unverified.",
+      "missing_evidence": [],
+      "dataset_origin": "unverified_translation_subset"
+    },
+    {
+      "question_id": "Q08-AR",
+      "original_question_id": "Q08",
+      "domain_id": "D03",
+      "question": "ما الغرض من المفتاح الأساسي والمفتاح الخارجي في قاعدة بيانات علائقية؟",
+      "expected_answer_points": [
+        "A primary key identifies a row uniquely; a foreign key represents a relationship and can enforce referential integrity."
+      ],
+      "expected_source_ids": [
+        "S06"
+      ],
+      "expected_document_ids": [
+        "D03-PILOT-01"
+      ],
+      "difficulty": "Easy",
+      "question_type": "Concept",
+      "language": "ar",
+      "answer_key_language": "en",
+      "translation_status": "unverified_translation",
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "translation_note": "Not reviewed by a fluent human; wording and technical equivalence are unverified.",
+      "missing_evidence": [],
+      "dataset_origin": "unverified_translation_subset"
+    },
+    {
+      "question_id": "Q10-AR",
+      "original_question_id": "Q10",
+      "domain_id": "D03",
+      "question": "ما الفرق بين الفهرس وقيد قاعدة البيانات؟",
+      "expected_answer_points": [
+        "An index supports lookup/order performance; a constraint enforces a data rule."
+      ],
+      "expected_source_ids": [
+        "S06",
+        "S07"
+      ],
+      "expected_document_ids": [
+        "D03-PILOT-01",
+        "D03-PILOT-03"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Concept",
+      "language": "ar",
+      "answer_key_language": "en",
+      "translation_status": "unverified_translation",
+      "answer_support_status": "needs human review",
+      "review_status": "draft",
+      "translation_note": "Not reviewed by a fluent human; wording and technical equivalence are unverified.",
+      "missing_evidence": [
+        {
+          "domain_id": "D03",
+          "missing": "The docs support the core difference between index and constraint purposes but do not establish which constraints are backed by indexes; that scoring detail needs a direct reference."
+        }
+      ],
+      "dataset_origin": "unverified_translation_subset"
+    },
+    {
+      "question_id": "Q13-AR",
+      "original_question_id": "Q13",
+      "domain_id": "D04",
+      "question": "صف المراحل الرئيسية في مسار RAG أساسي، من المستندات حتى الإجابة.",
+      "expected_answer_points": [
+        "Ingest/extract, clean, chunk with metadata, embed/index, retrieve/filter/rerank, assemble context, generate with citations and evaluate."
+      ],
+      "expected_source_ids": [
+        "S15",
+        "S17",
+        "S21",
+        "S22",
+        "S26"
+      ],
+      "expected_document_ids": [
+        "D04-PILOT-01"
+      ],
+      "difficulty": "Easy",
+      "question_type": "Concept",
+      "language": "ar",
+      "answer_key_language": "en",
+      "translation_status": "unverified_translation",
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "translation_note": "Not reviewed by a fluent human; wording and technical equivalence are unverified.",
+      "missing_evidence": [],
+      "dataset_origin": "unverified_translation_subset"
+    },
+    {
+      "question_id": "Q16-AR",
+      "original_question_id": "Q16",
+      "domain_id": "D04",
+      "question": "ما الفرق بين البحث الدلالي باستخدام المتجهات والبحث الهجين؟",
+      "expected_answer_points": [
+        "Vector search ranks semantic similarity; hybrid retrieval combines semantic and lexical retrieval and may fuse/rerank results."
+      ],
+      "expected_source_ids": [
+        "S07",
+        "S21",
+        "S24",
+        "S29"
+      ],
+      "expected_document_ids": [
+        "D04-PILOT-04"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Concept",
+      "language": "ar",
+      "answer_key_language": "en",
+      "translation_status": "unverified_translation",
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "translation_note": "Not reviewed by a fluent human; wording and technical equivalence are unverified.",
+      "missing_evidence": [],
+      "dataset_origin": "unverified_translation_subset"
+    },
+    {
+      "question_id": "Q19-AR",
+      "original_question_id": "Q19",
+      "domain_id": "D05",
+      "question": "ما المسؤوليات التي تنتمي إلى DRF serializer وما المسؤوليات التي تنتمي إلى طبقة الخدمات؟",
+      "expected_answer_points": [
+        "Serializers handle API validation/representation; services own business use cases/orchestration; views should stay thin."
+      ],
+      "expected_source_ids": [
+        "S09"
+      ],
+      "expected_document_ids": [
+        "D05-PILOT-03"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Design",
+      "language": "ar",
+      "answer_key_language": "en",
+      "translation_status": "unverified_translation",
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "translation_note": "Not reviewed by a fluent human; wording and technical equivalence are unverified.",
+      "missing_evidence": [],
+      "dataset_origin": "unverified_translation_subset"
+    },
+    {
+      "question_id": "Q20-AR",
+      "original_question_id": "Q20",
+      "domain_id": "D05",
+      "question": "ما الفرق بين المصادقة والتفويض؟",
+      "expected_answer_points": [
+        "Authentication establishes identity; authorization determines permitted actions or resources."
+      ],
+      "expected_source_ids": [
+        "S08",
+        "S09",
+        "S13"
+      ],
+      "expected_document_ids": [
+        "D05-PILOT-04"
+      ],
+      "difficulty": "Easy",
+      "question_type": "Concept",
+      "language": "ar",
+      "answer_key_language": "en",
+      "translation_status": "unverified_translation",
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "translation_note": "Not reviewed by a fluent human; wording and technical equivalence are unverified.",
+      "missing_evidence": [],
+      "dataset_origin": "unverified_translation_subset"
+    },
+    {
+      "question_id": "Q24-AR",
+      "original_question_id": "Q24",
+      "domain_id": "D07",
+      "question": "لماذا لا يكفي الاعتماد على OWASP Top 10 وحده للتحقق من أمان التطبيق؟",
+      "expected_answer_points": [
+        "OWASP Top 10 is awareness guidance, not complete verification; use control-oriented verification such as ASVS and threat-specific tests."
+      ],
+      "expected_source_ids": [
+        "S12",
+        "S14"
+      ],
+      "expected_document_ids": [
+        "D07-PILOT-01"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Concept",
+      "language": "ar",
+      "answer_key_language": "en",
+      "translation_status": "unverified_translation",
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "translation_note": "Not reviewed by a fluent human; wording and technical equivalence are unverified.",
+      "missing_evidence": [],
+      "dataset_origin": "unverified_translation_subset"
+    },
+    {
+      "question_id": "Q27-AR",
+      "original_question_id": "Q27",
+      "domain_id": "D08",
+      "question": "ما الفرق بين Precision@K وRecall@K في الاسترجاع؟",
+      "expected_answer_points": [
+        "Precision@K is the relevant share among the first K; Recall@K is the share of all judged relevant items retrieved in the first K."
+      ],
+      "expected_source_ids": [
+        "S17",
+        "S24"
+      ],
+      "expected_document_ids": [
+        "D08-PILOT-06"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Metric",
+      "language": "ar",
+      "answer_key_language": "en",
+      "translation_status": "unverified_translation",
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "translation_note": "Not reviewed by a fluent human; wording and technical equivalence are unverified.",
+      "missing_evidence": [],
+      "dataset_origin": "unverified_translation_subset"
+    }
+  ]
+}

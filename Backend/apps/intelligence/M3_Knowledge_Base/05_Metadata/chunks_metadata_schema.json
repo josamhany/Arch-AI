@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archai.local/schemas/chunks_metadata_schema-0.1-draft.json",
+  "title": "ArchAI future chunk metadata (draft)",
+  "description": "Proposed metadata only. No chunk records, embeddings, vector dimensions, provider or model are generated or selected.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "chunk_id",
+    "document_id",
+    "domain_id",
+    "chunk_index",
+    "section_path",
+    "source_ids",
+    "source_locations",
+    "language",
+    "content_hash",
+    "review_status"
+  ],
+  "properties": {
+    "chunk_id": {
+      "type": "string",
+      "description": "Stable chunk identifier within a document version."
+    },
+    "document_id": {
+      "type": "string",
+      "description": "References an existing document_id in documents.json."
+    },
+    "domain_id": {
+      "type": "string",
+      "pattern": "^D0[1-9]$"
+    },
+    "chunk_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "section_path": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ordered headings; preserve hierarchy."
+    },
+    "source_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^S[0-9]{2}$"
+      }
+    },
+    "source_locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "source_url"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^S[0-9]{2}$"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "locator": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Section, page or anchor when available."
+          },
+          "source_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "language": {
+      "type": "string",
+      "description": "BCP-47 language tag when known; translation language is separate from source language."
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "content_hash_algorithm": {
+      "const": "sha256"
+    },
+    "review_status": {
+      "enum": [
+        "draft",
+        "reviewed",
+        "approved",
+        "needs_human_review"
+      ]
+    },
+    "access_scope": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Only populate from an approved project policy; do not infer tenant scope."
+    },
+    "translation_status": {
+      "enum": [
+        "not_translated",
+        "unverified_translation",
+        "human_reviewed_translation"
+      ],
+      "default": "not_translated"
+    },
+    "chunking_method": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Fill only after a team decision; none selected."
+    }
+  }
+}

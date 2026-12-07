@@ -1,0 +1,1073 @@
+{
+  "_metadata": {
+    "status": "draft",
+    "schema_version": "0.1-draft",
+    "created_at": "2026-12-05",
+    "source_workbook": "M3_Knowledge_Base_Preparation.xlsx",
+    "note": "Original question, answer and source proposals are retained in original_* fields; reviewed answer points are limited to existing curated drafts."
+  },
+  "questions": [
+    {
+      "question_id": "Q01",
+      "domain_id": "D01",
+      "question": "What information must be clarified before accepting a project idea as sufficiently defined?",
+      "expected_answer_points": [
+        "Clarify the problem or opportunity, target stakeholder/user groups, intended outcomes or goals, and constraints before committing to a solution."
+      ],
+      "expected_source_ids": [
+        "S01",
+        "S02"
+      ],
+      "expected_document_ids": [
+        "D01-PILOT-01",
+        "D01-PILOT-02"
+      ],
+      "difficulty": "Easy",
+      "question_type": "Concept",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q01",
+      "original_expected_answer_points": "Problem, target users, desired outcome, constraints, assumptions, success criteria, and unresolved questions.",
+      "original_expected_source_ids": [
+        "S01",
+        "S02"
+      ],
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "missing_evidence": [],
+      "evidence_document_ids": [
+        "D01-PILOT-01",
+        "D01-PILOT-02"
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "domain_id": "D01",
+      "question": "How do functional requirements differ from non-functional requirements? Give one example of each for an AI customer-support product.",
+      "expected_answer_points": [
+        "Functional requirements describe behavior or capability; non-functional requirements describe quality characteristics or constraints."
+      ],
+      "expected_source_ids": [
+        "S01",
+        "S02"
+      ],
+      "expected_document_ids": [
+        "D01-PILOT-02"
+      ],
+      "difficulty": "Easy",
+      "question_type": "Concept",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q02",
+      "original_expected_answer_points": "Functional describes behavior/capability; non-functional describes quality/constraint such as latency, availability, privacy or performance.",
+      "original_expected_source_ids": [
+        "S01",
+        "S02"
+      ],
+      "answer_support_status": "needs human review",
+      "review_status": "draft",
+      "missing_evidence": [
+        {
+          "domain_id": "D01",
+          "missing": "A reviewed, source-grounded example applying functional and non-functional requirements to an AI customer-support product."
+        }
+      ],
+      "evidence_document_ids": [
+        "D01-PILOT-02"
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "domain_id": "D01",
+      "question": "A stakeholder requests 'make the system fast'. How should this be converted into a testable requirement?",
+      "expected_answer_points": [
+        "The source-grounded minimum is to replace a vague quality adjective with a requirement that is understandable and verifiable."
+      ],
+      "expected_source_ids": [
+        "S01",
+        "S02"
+      ],
+      "expected_document_ids": [
+        "D01-PILOT-02",
+        "D01-PILOT-03"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Scenario",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q03",
+      "original_expected_answer_points": "Clarify user journey and workload; define measurable threshold, percentile, environment and acceptance test; avoid vague adjective.",
+      "original_expected_source_ids": [
+        "S01",
+        "S02"
+      ],
+      "answer_support_status": "needs human review",
+      "review_status": "draft",
+      "missing_evidence": [
+        {
+          "domain_id": "D01",
+          "missing": "A supported method/example for specifying workload, latency percentile, environment and acceptance threshold for a performance requirement."
+        }
+      ],
+      "evidence_document_ids": [
+        "D01-PILOT-02",
+        "D01-PILOT-03"
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "domain_id": "D02",
+      "question": "When might a modular monolith be more appropriate than microservices for a small graduation team?",
+      "expected_answer_points": [
+        "Compare architecture styles against workload, constraints, deployment and operational trade-offs; do not select a pattern by default."
+      ],
+      "expected_source_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "expected_document_ids": [
+        "D02-PILOT-02",
+        "D02-PILOT-04"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Trade-off",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q04",
+      "original_expected_answer_points": "Small team, bounded scope, simpler deployment/operations, shared transaction needs; preserve modular boundaries and revisit when drivers justify distribution.",
+      "original_expected_source_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "answer_support_status": "needs human review",
+      "review_status": "draft",
+      "missing_evidence": [
+        {
+          "domain_id": "D02",
+          "missing": "Evidence for the small-team/graduation context and actual operational capacity; sources give general trade-offs, not an ArchAI verdict."
+        }
+      ],
+      "evidence_document_ids": [
+        "D02-PILOT-02",
+        "D02-PILOT-04"
+      ]
+    },
+    {
+      "question_id": "Q05",
+      "domain_id": "D02",
+      "question": "Name at least four quality attributes that should influence architecture selection and explain why they can conflict.",
+      "expected_answer_points": [
+        "Relevant attributes include security, reliability, performance efficiency, cost, modifiability, availability and maintainability; qualities can conflict."
+      ],
+      "expected_source_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "expected_document_ids": [
+        "D02-PILOT-01",
+        "D02-PILOT-04"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Concept",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q05",
+      "original_expected_answer_points": "Examples scalability, availability, security, maintainability, performance, cost, modifiability; trade-offs depend on context.",
+      "original_expected_source_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "missing_evidence": [],
+      "evidence_document_ids": [
+        "D02-PILOT-01",
+        "D02-PILOT-04"
+      ]
+    },
+    {
+      "question_id": "Q06",
+      "domain_id": "D02",
+      "question": "What information should an Architecture Decision Record contain?",
+      "expected_answer_points": [
+        "The curated source supports recording context/problem, selected decision, alternatives, rationale, consequences/trade-offs, assumptions and evidence that could prompt review."
+      ],
+      "expected_source_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "expected_document_ids": [
+        "D02-PILOT-05"
+      ],
+      "difficulty": "Easy",
+      "question_type": "Concept",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q06",
+      "original_expected_answer_points": "Context/problem, decision, considered options, rationale, consequences/trade-offs, status/date/owners; link to evidence.",
+      "original_expected_source_ids": [
+        "S05"
+      ],
+      "answer_support_status": "needs human review",
+      "review_status": "draft",
+      "missing_evidence": [
+        {
+          "domain_id": "D02",
+          "missing": "The source-grounded note does not specify all proposed ADR fields such as date and owners; review that part of the original scoring rubric."
+        }
+      ],
+      "evidence_document_ids": [
+        "D02-PILOT-05"
+      ]
+    },
+    {
+      "question_id": "Q07",
+      "domain_id": "D02",
+      "question": "A system has unpredictable traffic spikes but a small operations team. Which architecture concerns and options should be compared before choosing?",
+      "expected_answer_points": [
+        "Compare options against workload goals and constraints, including traffic/scaling, latency/state, reliability, cost and operational burden."
+      ],
+      "expected_source_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "expected_document_ids": [
+        "D02-PILOT-01",
+        "D02-PILOT-02",
+        "D02-PILOT-04"
+      ],
+      "difficulty": "Hard",
+      "question_type": "Scenario",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q07",
+      "original_expected_answer_points": "Traffic profile, latency, state, operational skill, cost, scaling, reliability; compare modular monolith, managed/serverless and services against requirements rather than defaulting.",
+      "original_expected_source_ids": [
+        "S03",
+        "S04"
+      ],
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "missing_evidence": [],
+      "evidence_document_ids": [
+        "D02-PILOT-01",
+        "D02-PILOT-02",
+        "D02-PILOT-04"
+      ]
+    },
+    {
+      "question_id": "Q08",
+      "domain_id": "D03",
+      "question": "What is the purpose of primary keys and foreign keys in a relational database?",
+      "expected_answer_points": [
+        "A primary key identifies a row uniquely; a foreign key represents a relationship and can enforce referential integrity."
+      ],
+      "expected_source_ids": [
+        "S06"
+      ],
+      "expected_document_ids": [
+        "D03-PILOT-01"
+      ],
+      "difficulty": "Easy",
+      "question_type": "Concept",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q08",
+      "original_expected_answer_points": "PK uniquely identifies rows; FK enforces/reference relationships and referential integrity.",
+      "original_expected_source_ids": [
+        "S06"
+      ],
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "missing_evidence": [],
+      "evidence_document_ids": [
+        "D03-PILOT-01"
+      ]
+    },
+    {
+      "question_id": "Q09",
+      "domain_id": "D03",
+      "question": "Explain normalization and give one reason a team might deliberately denormalize a read model.",
+      "expected_answer_points": [
+        "The current D03 source note says it does not establish a complete normalization/modeling method; the specific normalization or denormalization choice needs additional review."
+      ],
+      "expected_source_ids": [
+        "S06"
+      ],
+      "expected_document_ids": [
+        "D03-PILOT-01"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Concept",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q09",
+      "original_expected_answer_points": "Reduce redundancy/update anomalies; denormalize for read performance/reporting with consistency and maintenance trade-offs.",
+      "original_expected_source_ids": [
+        "S06"
+      ],
+      "answer_support_status": "needs human review",
+      "review_status": "draft",
+      "missing_evidence": [
+        {
+          "domain_id": "D03",
+          "missing": "A reviewed source establishing normalization and denormalization methods and trade-offs; the current D03 note explicitly says its source set does not teach a complete modeling method."
+        }
+      ],
+      "evidence_document_ids": [
+        "D03-PILOT-01"
+      ]
+    },
+    {
+      "question_id": "Q10",
+      "domain_id": "D03",
+      "question": "What is the difference between an index and a database constraint?",
+      "expected_answer_points": [
+        "An index supports lookup/order performance; a constraint enforces a data rule."
+      ],
+      "expected_source_ids": [
+        "S06",
+        "S07"
+      ],
+      "expected_document_ids": [
+        "D03-PILOT-01",
+        "D03-PILOT-03"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Concept",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q10",
+      "original_expected_answer_points": "Index improves lookup/order performance; constraint enforces data correctness/integrity (some constraints may be backed by indexes).",
+      "original_expected_source_ids": [
+        "S06"
+      ],
+      "answer_support_status": "needs human review",
+      "review_status": "draft",
+      "missing_evidence": [
+        {
+          "domain_id": "D03",
+          "missing": "The docs support the core difference between index and constraint purposes but do not establish which constraints are backed by indexes; that scoring detail needs a direct reference."
+        }
+      ],
+      "evidence_document_ids": [
+        "D03-PILOT-01",
+        "D03-PILOT-03"
+      ]
+    },
+    {
+      "question_id": "Q11",
+      "domain_id": "D03",
+      "question": "What must be checked before adding pgvector to the team's PostgreSQL database?",
+      "expected_answer_points": [
+        "Confirm that pgvector is installed and available as a PostgreSQL extension. Actual server compatibility, role privileges, extension version, vector dimensions and migration ownership are not established by the curated docs."
+      ],
+      "expected_source_ids": [
+        "S06",
+        "S07"
+      ],
+      "expected_document_ids": [
+        "D03-PILOT-04"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Scenario",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q11",
+      "original_expected_answer_points": "Server compatibility, extension installed/available, database role privileges to CREATE EXTENSION, version and vector dimensions, migration/deployment ownership.",
+      "original_expected_source_ids": [
+        "S06",
+        "S07"
+      ],
+      "answer_support_status": "needs human review",
+      "review_status": "draft",
+      "missing_evidence": [
+        {
+          "domain_id": "D03",
+          "missing": "ArchAI server compatibility, database-role privileges, installed extension/version, vector dimensions and migration ownership must be confirmed; the curated docs do not establish the project state."
+        }
+      ],
+      "evidence_document_ids": [
+        "D03-PILOT-04"
+      ]
+    },
+    {
+      "question_id": "Q12",
+      "domain_id": "D03",
+      "question": "When should a team consider relational storage rather than a document database?",
+      "expected_answer_points": [
+        "Relational modeling supports declared keys, constraints, relationships and transactions; the corpus lacks a full document-database comparison."
+      ],
+      "expected_source_ids": [
+        "S06"
+      ],
+      "expected_document_ids": [
+        "D03-PILOT-01"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Trade-off",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q12",
+      "original_expected_answer_points": "Structured relationships, joins, transactions, constraints, consistency and query patterns favor relational; assess actual data/access needs.",
+      "original_expected_source_ids": [
+        "S06"
+      ],
+      "answer_support_status": "needs human review",
+      "review_status": "draft",
+      "missing_evidence": [
+        {
+          "domain_id": "D03",
+          "missing": "A curated source-grounded relational-versus-document database comparison; current D03 docs do not cover it."
+        }
+      ],
+      "evidence_document_ids": [
+        "D03-PILOT-01"
+      ]
+    },
+    {
+      "question_id": "Q13",
+      "domain_id": "D04",
+      "question": "Describe the main stages of a basic RAG pipeline from documents to an answer.",
+      "expected_answer_points": [
+        "Ingest/extract, clean, chunk with metadata, embed/index, retrieve/filter/rerank, assemble context, generate with citations and evaluate."
+      ],
+      "expected_source_ids": [
+        "S15",
+        "S17",
+        "S21",
+        "S22",
+        "S26"
+      ],
+      "expected_document_ids": [
+        "D04-PILOT-01"
+      ],
+      "difficulty": "Easy",
+      "question_type": "Concept",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q13",
+      "original_expected_answer_points": "Ingest/extract, clean, chunk, metadata, embed/index, query embed, retrieve/filter/rerank, assemble context, generate, cite/evaluate.",
+      "original_expected_source_ids": [
+        "S07",
+        "S15",
+        "S17"
+      ],
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "missing_evidence": [],
+      "evidence_document_ids": [
+        "D04-PILOT-01"
+      ]
+    },
+    {
+      "question_id": "Q14",
+      "domain_id": "D04",
+      "question": "Why is chunking necessary, and what trade-offs arise when chunks are too small or too large?",
+      "expected_answer_points": [
+        "The curated docs establish that chunk size and overlap are configurable choices, but do not establish universal small/large chunk trade-offs; evaluate on representative data."
+      ],
+      "expected_source_ids": [
+        "S21",
+        "S25",
+        "S26"
+      ],
+      "expected_document_ids": [
+        "D04-PILOT-02"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Concept",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q14",
+      "original_expected_answer_points": "Context-window and retrieval granularity; small chunks lose context/raise fragmentation; large chunks dilute relevance and consume context; tune empirically.",
+      "original_expected_source_ids": [
+        "S17"
+      ],
+      "answer_support_status": "needs human review",
+      "review_status": "draft",
+      "missing_evidence": [
+        {
+          "domain_id": "D04",
+          "missing": "A sourced treatment of small-versus-large chunk context/relevance trade-offs; current docs identify chunk size/overlap as tunable but do not establish a universal trade-off."
+        }
+      ],
+      "evidence_document_ids": [
+        "D04-PILOT-02"
+      ]
+    },
+    {
+      "question_id": "Q15",
+      "domain_id": "D04",
+      "question": "What metadata should be stored with a knowledge chunk to support trustworthy retrieval and citations?",
+      "expected_answer_points": [
+        "Keep stable source/document identity, location, section/provenance and version information with chunks."
+      ],
+      "expected_source_ids": [
+        "S15",
+        "S17",
+        "S21",
+        "S22",
+        "S23",
+        "S25",
+        "S26"
+      ],
+      "expected_document_ids": [
+        "D04-PILOT-02",
+        "D04-PILOT-05"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Design",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q15",
+      "original_expected_answer_points": "Stable source/document ID, title, URL, version/date, section/page, chunk index, domain/tags, access scope/tenant, content hash; embedding model/version separately.",
+      "original_expected_source_ids": [
+        "S07",
+        "S17"
+      ],
+      "answer_support_status": "needs human review",
+      "review_status": "draft",
+      "missing_evidence": [
+        {
+          "domain_id": "D04",
+          "missing": "Complete chunk-metadata coverage, especially tenant/access-scope and embedding-model/version fields; project metadata decisions remain open."
+        }
+      ],
+      "evidence_document_ids": [
+        "D04-PILOT-02",
+        "D04-PILOT-05"
+      ]
+    },
+    {
+      "question_id": "Q16",
+      "domain_id": "D04",
+      "question": "What is the difference between semantic vector search and hybrid search?",
+      "expected_answer_points": [
+        "Vector search ranks semantic similarity; hybrid retrieval combines semantic and lexical retrieval and may fuse/rerank results."
+      ],
+      "expected_source_ids": [
+        "S07",
+        "S21",
+        "S24",
+        "S29"
+      ],
+      "expected_document_ids": [
+        "D04-PILOT-04"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Concept",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q16",
+      "original_expected_answer_points": "Vector search uses embedding similarity; hybrid combines semantic and lexical/full-text retrieval, often with fusion/reranking to improve coverage.",
+      "original_expected_source_ids": [
+        "S07",
+        "S17"
+      ],
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "missing_evidence": [],
+      "evidence_document_ids": [
+        "D04-PILOT-04"
+      ]
+    },
+    {
+      "question_id": "Q17",
+      "domain_id": "D04",
+      "question": "How should a RAG system respond when retrieval finds no sufficiently relevant evidence?",
+      "expected_answer_points": [
+        "When evidence is insufficient, avoid unsupported claims and state the gap or ask for clarification; project thresholds/routing are undefined."
+      ],
+      "expected_source_ids": [
+        "S15",
+        "S17",
+        "S21",
+        "S22",
+        "S23",
+        "S26"
+      ],
+      "expected_document_ids": [
+        "D04-PILOT-05"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Safety",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q17",
+      "original_expected_answer_points": "Abstain/ask clarification, state knowledge gap, avoid fabricating, possibly route to approved source/search; define threshold and log case.",
+      "original_expected_source_ids": [
+        "S15",
+        "S17"
+      ],
+      "answer_support_status": "needs human review",
+      "review_status": "draft",
+      "missing_evidence": [
+        {
+          "domain_id": "D04",
+          "missing": "A team-approved evidence threshold, abstention/routing and logging policy; no source or policy is selected here."
+        }
+      ],
+      "evidence_document_ids": [
+        "D04-PILOT-05"
+      ]
+    },
+    {
+      "question_id": "Q18",
+      "domain_id": "D04",
+      "question": "Why must project-specific uploaded files be isolated from general shared knowledge?",
+      "expected_answer_points": [
+        "Treat uploaded/retrieved material as sensitive and untrusted; enforce authorization boundaries to prevent unauthorized cross-project exposure."
+      ],
+      "expected_source_ids": [
+        "S12",
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "expected_document_ids": [
+        "D07-PILOT-02",
+        "D07-PILOT-03"
+      ],
+      "difficulty": "Hard",
+      "question_type": "Security",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q18",
+      "original_expected_answer_points": "Confidentiality and authorization; enforce project/user scope at retrieval and storage, avoid cross-tenant leakage, audit access and deletion lifecycle.",
+      "original_expected_source_ids": [
+        "S15"
+      ],
+      "answer_support_status": "needs human review",
+      "review_status": "draft",
+      "missing_evidence": [
+        {
+          "domain_id": "D07",
+          "missing": "Verified ArchAI project-file isolation and deletion/access-lifecycle controls; current guidance is generic."
+        }
+      ],
+      "evidence_document_ids": [
+        "D07-PILOT-02",
+        "D07-PILOT-03"
+      ]
+    },
+    {
+      "question_id": "Q19",
+      "domain_id": "D05",
+      "question": "What responsibilities belong in a Django REST Framework serializer versus a service layer?",
+      "expected_answer_points": [
+        "Serializers handle API validation/representation; services own business use cases/orchestration; views should stay thin."
+      ],
+      "expected_source_ids": [
+        "S09"
+      ],
+      "expected_document_ids": [
+        "D05-PILOT-03"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Design",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q19",
+      "original_expected_answer_points": "Serializer handles input/output validation/representation; service layer owns business use cases and orchestration; views remain thin.",
+      "original_expected_source_ids": [
+        "S08",
+        "S09"
+      ],
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "missing_evidence": [],
+      "evidence_document_ids": [
+        "D05-PILOT-03"
+      ]
+    },
+    {
+      "question_id": "Q20",
+      "domain_id": "D05",
+      "question": "What is the difference between authentication and authorization?",
+      "expected_answer_points": [
+        "Authentication establishes identity; authorization determines permitted actions or resources."
+      ],
+      "expected_source_ids": [
+        "S08",
+        "S09",
+        "S13"
+      ],
+      "expected_document_ids": [
+        "D05-PILOT-04"
+      ],
+      "difficulty": "Easy",
+      "question_type": "Concept",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q20",
+      "original_expected_answer_points": "Authentication establishes identity; authorization determines permitted actions/resources; both must be enforced server-side.",
+      "original_expected_source_ids": [
+        "S08",
+        "S09",
+        "S13"
+      ],
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "missing_evidence": [],
+      "evidence_document_ids": [
+        "D05-PILOT-04"
+      ]
+    },
+    {
+      "question_id": "Q21",
+      "domain_id": "D05",
+      "question": "Why should an API use pagination and consistent error responses?",
+      "expected_answer_points": [
+        "Pagination bounds response size/resource use; consistent errors make client handling and diagnostics predictable."
+      ],
+      "expected_source_ids": [
+        "S09",
+        "S10",
+        "S13"
+      ],
+      "expected_document_ids": [
+        "D05-PILOT-02",
+        "D05-PILOT-05"
+      ],
+      "difficulty": "Easy",
+      "question_type": "Design",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q21",
+      "original_expected_answer_points": "Bound response size/latency/resource use; predictable client handling, diagnostics, and contract stability.",
+      "original_expected_source_ids": [
+        "S09",
+        "S10"
+      ],
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "missing_evidence": [],
+      "evidence_document_ids": [
+        "D05-PILOT-02",
+        "D05-PILOT-05"
+      ]
+    },
+    {
+      "question_id": "Q22",
+      "domain_id": "D06",
+      "question": "What UI states should a knowledge search or mentor response component handle?",
+      "expected_answer_points": [
+        "Fetch HTTP responses must be checked through Response.ok/status because an HTTP error can still fulfill the promise; a request can also be aborted. Non-focus-changing status updates should be exposed as accessible status messages. The exact ArchAI UI-state list and transitions remain for human review."
+      ],
+      "expected_source_ids": [
+        "S10",
+        "S11"
+      ],
+      "expected_document_ids": [
+        "D06-PILOT-02",
+        "D06-PILOT-03"
+      ],
+      "difficulty": "Easy",
+      "question_type": "Scenario",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q22",
+      "original_expected_answer_points": "Loading, success, empty/no evidence, validation, permission denied, timeout/server error, retry; accessible status announcements.",
+      "original_expected_source_ids": [
+        "S10",
+        "S11"
+      ],
+      "answer_support_status": "partially_supported_needs_human_review",
+      "review_status": "draft",
+      "missing_evidence": [
+        {
+          "domain_id": "D06",
+          "missing": "Drafts ground HTTP-error/cancellation distinctions and accessible status messages. Product review is still needed for the exact ArchAI states, permission semantics, timeout/retry policy and transitions; sources do not prescribe this product-specific list."
+        }
+      ],
+      "evidence_document_ids": [
+        "D06-PILOT-02",
+        "D06-PILOT-03"
+      ]
+    },
+    {
+      "question_id": "Q23",
+      "domain_id": "D06",
+      "question": "What does WCAG accessibility guidance imply for form controls and validation messages?",
+      "expected_answer_points": [
+        "Associate a meaningful label with each control (for example, match label for to control id); provide labels/instructions for input; ensure keyboard operability; identify input errors in text and provide a correction suggestion when known and safe."
+      ],
+      "expected_source_ids": [
+        "S10",
+        "S11"
+      ],
+      "expected_document_ids": [
+        "D06-PILOT-01",
+        "D06-PILOT-02"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Concept",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q23",
+      "original_expected_answer_points": "Programmatic labels, keyboard access, visible focus, clear error identification/instructions, semantic structure and assistive technology support.",
+      "original_expected_source_ids": [
+        "S11"
+      ],
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "missing_evidence": [],
+      "evidence_document_ids": [
+        "D06-PILOT-01",
+        "D06-PILOT-02"
+      ]
+    },
+    {
+      "question_id": "Q24",
+      "domain_id": "D07",
+      "question": "Why is relying only on the OWASP Top 10 insufficient to verify an application's security?",
+      "expected_answer_points": [
+        "OWASP Top 10 is awareness guidance, not complete verification; use control-oriented verification such as ASVS and threat-specific tests."
+      ],
+      "expected_source_ids": [
+        "S12",
+        "S14"
+      ],
+      "expected_document_ids": [
+        "D07-PILOT-01"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Concept",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q24",
+      "original_expected_answer_points": "Top 10 is awareness/risk list, not comprehensive control checklist; use ASVS and threat-specific tests for verifiable coverage.",
+      "original_expected_source_ids": [
+        "S12",
+        "S14"
+      ],
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "missing_evidence": [],
+      "evidence_document_ids": [
+        "D07-PILOT-01"
+      ]
+    },
+    {
+      "question_id": "Q25",
+      "domain_id": "D07",
+      "question": "Give two controls that reduce the risk of a learner seeing another learner's uploaded project documents through RAG.",
+      "expected_answer_points": [
+        "Apply authorization at project/data boundaries and validate access server-side; exact ArchAI RAG controls and tests remain unverified."
+      ],
+      "expected_source_ids": [
+        "S08",
+        "S09",
+        "S12",
+        "S13",
+        "S14"
+      ],
+      "expected_document_ids": [
+        "D07-PILOT-02",
+        "D05-PILOT-04"
+      ],
+      "difficulty": "Hard",
+      "question_type": "Security",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q25",
+      "original_expected_answer_points": "Enforce tenant/project authorization in retrieval query and storage; validate ownership server-side; tests for cross-project access; audit and secure file handling.",
+      "original_expected_source_ids": [
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "answer_support_status": "needs human review",
+      "review_status": "draft",
+      "missing_evidence": [
+        {
+          "domain_id": "D07",
+          "missing": "Verified project-file isolation controls/tests. Current docs do not confirm implemented RAG enforcement."
+        }
+      ],
+      "evidence_document_ids": [
+        "D07-PILOT-02",
+        "D05-PILOT-04"
+      ]
+    },
+    {
+      "question_id": "Q26",
+      "domain_id": "D07",
+      "question": "What is prompt injection in a RAG application, and why should retrieved documents be treated as untrusted input?",
+      "expected_answer_points": [
+        "Prompt injection is malicious instruction content; retrieved documents are untrusted input and must not override policy or bypass constrained actions."
+      ],
+      "expected_source_ids": [
+        "S14",
+        "S15"
+      ],
+      "expected_document_ids": [
+        "D07-PILOT-03"
+      ],
+      "difficulty": "Hard",
+      "question_type": "Safety",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q26",
+      "original_expected_answer_points": "Malicious instructions embedded in user input/retrieved content attempt to override system policy or cause data exfiltration/tool misuse; delimit/label content, least privilege, validate actions.",
+      "original_expected_source_ids": [
+        "S15"
+      ],
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "missing_evidence": [],
+      "evidence_document_ids": [
+        "D07-PILOT-03"
+      ]
+    },
+    {
+      "question_id": "Q27",
+      "domain_id": "D08",
+      "question": "What is the difference between Precision@K and Recall@K for retrieval?",
+      "expected_answer_points": [
+        "Precision@K is the relevant share among the first K; Recall@K is the share of all judged relevant items retrieved in the first K."
+      ],
+      "expected_source_ids": [
+        "S17",
+        "S24"
+      ],
+      "expected_document_ids": [
+        "D08-PILOT-06"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Metric",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q27",
+      "original_expected_answer_points": "Precision@K measures relevant items among top K; Recall@K measures fraction of all known relevant items found in top K.",
+      "original_expected_source_ids": [
+        "S17"
+      ],
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "missing_evidence": [],
+      "evidence_document_ids": [
+        "D08-PILOT-06"
+      ]
+    },
+    {
+      "question_id": "Q28",
+      "domain_id": "D08",
+      "question": "Why should retrieval evaluation and answer-generation evaluation be measured separately?",
+      "expected_answer_points": [
+        "Report retrieval/context quality separately from generated-answer quality to distinguish evidence retrieval from answer behavior."
+      ],
+      "expected_source_ids": [
+        "S16",
+        "S17",
+        "S24",
+        "S27"
+      ],
+      "expected_document_ids": [
+        "D08-PILOT-02",
+        "D08-PILOT-05"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Metric",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q28",
+      "original_expected_answer_points": "Retrieval can fail even if generation appears plausible; generation can hallucinate despite relevant context; separate metrics locate failure stage.",
+      "original_expected_source_ids": [
+        "S17"
+      ],
+      "answer_support_status": "supported_by_curated_docs",
+      "review_status": "draft",
+      "missing_evidence": [],
+      "evidence_document_ids": [
+        "D08-PILOT-02",
+        "D08-PILOT-05"
+      ]
+    },
+    {
+      "question_id": "Q29",
+      "domain_id": "D08",
+      "question": "What is the purpose of a regression test set for a RAG pipeline?",
+      "expected_answer_points": [
+        "Keep tests, inputs and versions traceable for comparisons; ArchAI regression set and thresholds are not defined by the curated docs."
+      ],
+      "expected_source_ids": [
+        "S16",
+        "S17",
+        "S24",
+        "S27"
+      ],
+      "expected_document_ids": [
+        "D08-PILOT-01",
+        "D08-PILOT-05"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Testing",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q29",
+      "original_expected_answer_points": "Detect quality regressions after changes to corpus, chunking, embeddings, filters, prompt/model or retrieval configuration using stable cases and tracked metrics.",
+      "original_expected_source_ids": [
+        "S16",
+        "S17"
+      ],
+      "answer_support_status": "needs human review",
+      "review_status": "draft",
+      "missing_evidence": [
+        {
+          "domain_id": "D08",
+          "missing": "A curated regression protocol for stable cases, corpus/config revisions, thresholds and rerun policy."
+        }
+      ],
+      "evidence_document_ids": [
+        "D08-PILOT-01",
+        "D08-PILOT-05"
+      ]
+    },
+    {
+      "question_id": "Q30",
+      "domain_id": "D09",
+      "question": "What should a minimal CI pipeline run before accepting a backend change?",
+      "expected_answer_points": [
+        "A GitHub Actions workflow can trigger on repository events and contain jobs with ordered steps; a Python CI example configures Python, installs dependencies and runs tests. This supports a general build/test workflow shape, not ArchAI’s exact acceptance gates."
+      ],
+      "expected_source_ids": [
+        "S19"
+      ],
+      "expected_document_ids": [
+        "D09-PILOT-02",
+        "D09-PILOT-03"
+      ],
+      "difficulty": "Medium",
+      "question_type": "Operations",
+      "language": "en",
+      "dataset_origin": "original_workbook",
+      "original_question_id": "Q30",
+      "original_expected_answer_points": "Install pinned dependencies, lint/format checks, Django system checks, unit/integration tests, migration checks; optionally security/dependency scans and build.",
+      "original_expected_source_ids": [
+        "S08",
+        "S16",
+        "S19"
+      ],
+      "answer_support_status": "partially_supported_needs_human_review",
+      "review_status": "draft",
+      "missing_evidence": [
+        {
+          "domain_id": "D09",
+          "missing": "Drafts document Compose and GitHub Actions mechanics. Team confirmation is still required for ArchAI mandatory gates: pinned dependencies, lint/format, Django checks, tests, migration checks, optional security/dependency scans/build, and branch/approval policy."
+        }
+      ],
+      "evidence_document_ids": [
+        "D09-PILOT-02",
+        "D09-PILOT-03"
+      ]
+    }
+  ]
+}

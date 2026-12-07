@@ -1,0 +1,386 @@
+{
+  "status": "draft",
+  "schema_version": "0.1-draft",
+  "created_at": "2026-12-05",
+  "source_workbook": "M3_Knowledge_Base_Preparation.xlsx",
+  "source_catalog_records": 29,
+  "curated_documents": 42,
+  "original_questions": 30,
+  "expanded_additions": 73,
+  "english_cases": 103,
+  "arabic_unverified_translations": 10,
+  "human_review_original_question_ids": [
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q06",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q14",
+    "Q15",
+    "Q17",
+    "Q18",
+    "Q22",
+    "Q25",
+    "Q29",
+    "Q30"
+  ],
+  "embedding_generation": "not_performed",
+  "model_selection": "not_performed",
+  "application_code": "not_modified",
+  "d06_d09_curation": "3 draft documents each; ArchAI details remain needs verification",
+  "artifacts": [
+    {
+      "path": "04_Evaluation/arabic_question_subset.csv",
+      "sha256": "bf53aa77ebd0c4fff27a26c28d40eeca6899485bc87656561175e8830ecb1f57",
+      "bytes": 5588
+    },
+    {
+      "path": "04_Evaluation/arabic_question_subset.json",
+      "sha256": "5e3eb809f99e6a05e9ef2c24c26b3b2b202ad927838581dc5ece1e048ad42b76",
+      "bytes": 11010
+    },
+    {
+      "path": "04_Evaluation/evaluation_dataset.csv",
+      "sha256": "f3d51feef2a448a671d73335931b1e95a13b6fbcaae55d94b00608629b5d0f5f",
+      "bytes": 42700
+    },
+    {
+      "path": "04_Evaluation/evaluation_dataset.json",
+      "sha256": "6f6a954e62b9c0a2f438cc99f5f41b885e4189b75c23f2a5d43eb385cf61481e",
+      "bytes": 95802
+    },
+    {
+      "path": "04_Evaluation/evaluation_methodology.md",
+      "sha256": "9b6faa5b297099fa1a17f72a19c4beafcfc29e9bec08a08fcd0a9c11e27ddb2e",
+      "bytes": 1587
+    },
+    {
+      "path": "04_Evaluation/initial_30_questions.csv",
+      "sha256": "b82fe04e4f416372bb9579f2c5893f999318d2ce4410a9a0a707c7f5dbe0a5f5",
+      "bytes": 20104
+    },
+    {
+      "path": "04_Evaluation/initial_30_questions.json",
+      "sha256": "0bc8f7abdead619d7028ee4b4cec27ac5e3c2ba81c1941b6fa6d2768d2301028",
+      "bytes": 39142
+    },
+    {
+      "path": "04_Evaluation/PHASE_6_EVALUATION_PREPARATION_REPORT.md",
+      "sha256": "8f8d3bd0eff1c40509ad481cdd3ce451be8fd603cc3fcee592564714f4e129b1",
+      "bytes": 7382
+    },
+    {
+      "path": "04_Evaluation/README.md",
+      "sha256": "b409ebb70c63df8929e2db6851dac119b0f36b199499ea51733e73a19d3f97b1",
+      "bytes": 812
+    },
+    {
+      "path": "05_Metadata/chunks_metadata_schema.json",
+      "sha256": "aa03ffcfe82d22bace295fb35d8f6a4a3802cd375d9019728304ecdbf18ddc89",
+      "bytes": 3108
+    },
+    {
+      "path": "05_Metadata/documents.json",
+      "sha256": "097b473139a58a1db087e3aef2cfc5a7de8baf58a7dd34ef3065ae674be224de",
+      "bytes": 72054
+    },
+    {
+      "path": "05_Metadata/domains.json",
+      "sha256": "2c0c59746e7b7631fd0cfde60257c78869918316f561e4e3caffc095b1c4b100",
+      "bytes": 8785
+    },
+    {
+      "path": "05_Metadata/sources.json",
+      "sha256": "a711f602eea76d055dee85426dc0f83a38ce85b098dca9484bb61a49956f5724",
+      "bytes": 27973
+    },
+    {
+      "path": "03_Curated_Knowledge/D06_Frontend_UX/D06-PILOT-01_ACCESSIBLE_FORMS_AND_LABELS.md",
+      "sha256": "d44f1e7f73a575943b8139e665f2008580a1de21771d71fb3ff5b03bc48c2032",
+      "bytes": 2520
+    },
+    {
+      "path": "03_Curated_Knowledge/D06_Frontend_UX/D06-PILOT-02_VALIDATION_ERRORS_AND_STATUS_MESSAGES.md",
+      "sha256": "cc21855f5e00ac52583518e487b4bde9bceb96bd27b2f49b60f9234292f306d0",
+      "bytes": 3158
+    },
+    {
+      "path": "03_Curated_Knowledge/D06_Frontend_UX/D06-PILOT-03_ASYNC_UI_STATES_AND_FETCH_FAILURES.md",
+      "sha256": "a32183dd7119d9358cf1806335e8e28d946a32f9b34d28c916cf9d86e251de05",
+      "bytes": 3124
+    },
+    {
+      "path": "03_Curated_Knowledge/D09_DevOps_Cloud_Operations/D09-PILOT-01_COMPOSE_LOCAL_SERVICES_AND_CONFIG.md",
+      "sha256": "521e223b310b0c141bf3f0d56e42e4aab9aebfbb8295e9de8eeabdbccefcbe75",
+      "bytes": 2695
+    },
+    {
+      "path": "03_Curated_Knowledge/D09_DevOps_Cloud_Operations/D09-PILOT-02_GITHUB_ACTIONS_WORKFLOW_AND_TEST_JOBS.md",
+      "sha256": "72970bcf6efe72cfed563b4cf5217150563e8eceb5bc8be8fe709a41704c6842",
+      "bytes": 2630
+    },
+    {
+      "path": "03_Curated_Knowledge/D09_DevOps_Cloud_Operations/D09-PILOT-03_GITHUB_ACTIONS_SECURITY_AND_GATES.md",
+      "sha256": "e925e98b8d42b757d49dd8769836ba0f23921fa99cd8c89fa97c248bb20a8f5f",
+      "bytes": 2957
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "a17d7a973fbb2c016a1e59bf3498cab26a6d6e6df8f3c853dee44a542952d110",
+      "bytes": 93
+    },
+    {
+      "path": "06_Reports/KNOWLEDGE_COVERAGE_REPORT.md",
+      "sha256": "a27c46ddcff7a78231034f7e3771a5eb9471b0db636271e187d521a14fb1d6c2",
+      "bytes": 12518
+    },
+    {
+      "path": "06_Reports/MISSING_KNOWLEDGE_REPORT.md",
+      "sha256": "049df158aa5a017050589028fcc8b98f9ce76b5237f6bf92587b28d4426530fa",
+      "bytes": 6318
+    },
+    {
+      "path": "00_Project_Context/FINAL_HANDOFF.md",
+      "sha256": "ad49cbf935c33e71e3072609fdfb0492cc1121797172d02cf02d7e6261571d67",
+      "bytes": 7842
+    },
+    {
+      "path": "06_Reports/COLLECTION_PROGRESS.md",
+      "sha256": "603b51219480d617233571c4bb160fbfd594dc646a5125d445e9a7c4b0699f07",
+      "bytes": 13799
+    },
+    {
+      "path": "README.md",
+      "sha256": "e75c0e514219b236ae097a8d4f8d5d9f15a5b100a289438b378d1efd412174e8",
+      "bytes": 3551
+    },
+    {
+      "path": "03_Curated_Knowledge/D01_Project_Discovery/D01-PILOT-01_PROBLEM_FRAMING_AND_STAKEHOLDERS.md",
+      "sha256": "694e6f760fa1f77969bfbc5f22c1a1aa82e6f4255f6fb94a023ed6d37d1d4dea",
+      "bytes": 3447
+    },
+    {
+      "path": "03_Curated_Knowledge/D01_Project_Discovery/D01-PILOT-02_REQUIREMENT_ELICITATION_AND_QUALITY.md",
+      "sha256": "4bf286c5c2ca1a258851b8be10c98f14e852f6bbb1b32e5c89aeb626583b90ab",
+      "bytes": 3360
+    },
+    {
+      "path": "03_Curated_Knowledge/D01_Project_Discovery/D01-PILOT-03_VALIDATION_AND_ACCEPTANCE.md",
+      "sha256": "3a806a693257a33326aa6de9b10db500e5b6442ae6a0cc86e29bf54f01747c83",
+      "bytes": 3473
+    },
+    {
+      "path": "03_Curated_Knowledge/D01_Project_Discovery/D01-PILOT-04_SCOPE_PRIORITIZATION_AND_CHANGE.md",
+      "sha256": "a450efe528a8a3523f131fe9d5ccf6f0a837a3e1e088ba4aadb4030a618c7559",
+      "bytes": 3780
+    },
+    {
+      "path": "03_Curated_Knowledge/D02_Software_Architecture/D02-PILOT-01_ARCHITECTURE_DRIVERS.md",
+      "sha256": "210080fe957383f9354e1da3880effb1f062d96a7d22a70a3543eda5e00c743b",
+      "bytes": 5427
+    },
+    {
+      "path": "03_Curated_Knowledge/D02_Software_Architecture/D02-PILOT-02_ARCHITECTURE_STYLES.md",
+      "sha256": "adc1b3e85683aacea193774a2fef7945eea96a7a6ff8c9f01c6b0f491a33383d",
+      "bytes": 5798
+    },
+    {
+      "path": "03_Curated_Knowledge/D02_Software_Architecture/D02-PILOT-03_BOUNDARIES_AND_DEPENDENCIES.md",
+      "sha256": "fbe4b09d22448c16cdb3d8a56bf80fca58ca21b6029299a07ff66fbd83b1c499",
+      "bytes": 6076
+    },
+    {
+      "path": "03_Curated_Knowledge/D02_Software_Architecture/D02-PILOT-04_QUALITY_TRADEOFFS.md",
+      "sha256": "e1d62ee267db9a154ba19b7d1e4f86a563fc00803c0da5e89fb1fe19f3e2be26",
+      "bytes": 5406
+    },
+    {
+      "path": "03_Curated_Knowledge/D02_Software_Architecture/D02-PILOT-05_DECISIONS_AND_EVOLUTION.md",
+      "sha256": "92f9aeae220c234322b4bd8a455d9629b6c08f804cbe37ae3787fc3bfa3f1a86",
+      "bytes": 5299
+    },
+    {
+      "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-01_RELATIONAL_MODELING.md",
+      "sha256": "1f57a70cfb6250072604d546c2bb9c1ae48631473809e7ebc2d8eca1ec8dbfc8",
+      "bytes": 4101
+    },
+    {
+      "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-02_TRANSACTIONS_AND_CONCURRENCY.md",
+      "sha256": "e72896f4354ba1f0d13fe95fa3a00d68930fb1944a77d75744bf42f7db8cb410",
+      "bytes": 4008
+    },
+    {
+      "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-03_INDEXES_AND_QUERY_PLANS.md",
+      "sha256": "311fcd301da50f99700ee7479d8354267377dc60bbefebccd9efc31c546e1fa9",
+      "bytes": 4179
+    },
+    {
+      "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-04_JSONB_AND_VECTOR_DATA.md",
+      "sha256": "d8bf12f972fe34168d8346768a02c8110c31d06b1edf8ddaca92692792b53f9f",
+      "bytes": 3774
+    },
+    {
+      "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-05_BACKUPS_MIGRATIONS_LIFECYCLE.md",
+      "sha256": "3604d43c27ddc18a43db60b042c9f282b1de37964cca4db1680a9c08611a68aa",
+      "bytes": 3906
+    },
+    {
+      "path": "03_Curated_Knowledge/D04_AI_ML_RAG/D04-PILOT-01_RAG_BASICS.md",
+      "sha256": "bcc2b1a2438dca99333f9c1d7a65bec54992c145fd58910da42376877df20eb1",
+      "bytes": 5722
+    },
+    {
+      "path": "03_Curated_Knowledge/D04_AI_ML_RAG/D04-PILOT-02_CHUNKING.md",
+      "sha256": "43414018e9a4bd8b4a47c0aaf00aa987b2aff41b6f0a4b523aac2c5997f6833a",
+      "bytes": 4945
+    },
+    {
+      "path": "03_Curated_Knowledge/D04_AI_ML_RAG/D04-PILOT-03_EMBEDDINGS.md",
+      "sha256": "70adb44177da1a8fa5dd6273976f17a33eee3047866abf2f6826373e3410da1d",
+      "bytes": 5340
+    },
+    {
+      "path": "03_Curated_Knowledge/D04_AI_ML_RAG/D04-PILOT-04_HYBRID_RETRIEVAL.md",
+      "sha256": "2244b65149bc9f0e0598f3654fbc50b44096ef1f8a9249c365f30b239603dc0b",
+      "bytes": 5576
+    },
+    {
+      "path": "03_Curated_Knowledge/D04_AI_ML_RAG/D04-PILOT-05_CITATIONS_AND_GROUNDING.md",
+      "sha256": "16d93ebd4a37666d813ca6bd4f09c862489929167060a96eaa4993c7dbca88e9",
+      "bytes": 6468
+    },
+    {
+      "path": "03_Curated_Knowledge/D05_Backend_API/D05-PILOT-01_DJANGO_MODELS_AND_MIGRATIONS.md",
+      "sha256": "94a9e8e1bdbff25a4470c2dbd82b1e70b7b9e7bf82ec5b96be16550aadb93dd2",
+      "bytes": 4421
+    },
+    {
+      "path": "03_Curated_Knowledge/D05_Backend_API/D05-PILOT-02_HTTP_AND_API_SEMANTICS.md",
+      "sha256": "34fecf98d5a119b4f16b6162652d0dad0e21e10fc04da3176b871b2a36b10439",
+      "bytes": 3298
+    },
+    {
+      "path": "03_Curated_Knowledge/D05_Backend_API/D05-PILOT-03_SERIALIZATION_VALIDATION_ERRORS.md",
+      "sha256": "3317f062028ad65c5d49f0bf637b37307882a3c64da8444057353fd1f0ccca94",
+      "bytes": 3757
+    },
+    {
+      "path": "03_Curated_Knowledge/D05_Backend_API/D05-PILOT-04_AUTHORIZATION_CSRF_API_SECURITY.md",
+      "sha256": "727ac03721174f36d8da8c90690eb745f4212118240ceb695e70b0a066001c12",
+      "bytes": 5850
+    },
+    {
+      "path": "03_Curated_Knowledge/D05_Backend_API/D05-PILOT-05_PAGINATION_FILTERING_VERSIONING.md",
+      "sha256": "7bea4fe473af690e7ae8e4cf739e6f726657dd23e7de5dca1423de5c7ec3db58",
+      "bytes": 5257
+    },
+    {
+      "path": "03_Curated_Knowledge/D07_Security_Privacy_Responsible_AI/D07-PILOT-01_THREAT_MODELING_AND_VERIFICATION.md",
+      "sha256": "b6dc00fa32bb8f988082af1c307856fc86b0cf6e358a440b0cab64e219f5b17c",
+      "bytes": 2622
+    },
+    {
+      "path": "03_Curated_Knowledge/D07_Security_Privacy_Responsible_AI/D07-PILOT-02_API_AUTHORIZATION_AND_DATA_BOUNDARIES.md",
+      "sha256": "7c36140af06e8ef178f4efedc64351f31f31d38cbe45aa11260796691f0bb19b",
+      "bytes": 3078
+    },
+    {
+      "path": "03_Curated_Knowledge/D07_Security_Privacy_Responsible_AI/D07-PILOT-03_PROMPT_INJECTION_AND_RAG_SECURITY.md",
+      "sha256": "efe46dcf1ac9dcb7ab84395db8c0fb297f16b502344c908860937594f746ba43",
+      "bytes": 3852
+    },
+    {
+      "path": "03_Curated_Knowledge/D07_Security_Privacy_Responsible_AI/D07-PILOT-04_INPUT_DATA_LOGGING_CONTROLS.md",
+      "sha256": "16eb3fa3493326d7a067e9d079c1ab7d6e82e7032e7b94dd6ac8b669624c30f8",
+      "bytes": 3638
+    },
+    {
+      "path": "03_Curated_Knowledge/D07_Security_Privacy_Responsible_AI/D07-PILOT-05_SUPPLY_CHAIN_LIMITS_AND_FAILURES.md",
+      "sha256": "cd5ee00e38021e55cb2d3dc42336621522633793a7677773afea671cfb169b27",
+      "bytes": 3908
+    },
+    {
+      "path": "03_Curated_Knowledge/D08_Testing_QA_Evaluation/D08-PILOT-01_PYTEST_FIXTURES_AND_PARAMETRIZATION.md",
+      "sha256": "44a0b6b5df72e519e94d900429c956711a9a586fbe45cf059fe4545eb47b9cc2",
+      "bytes": 2763
+    },
+    {
+      "path": "03_Curated_Knowledge/D08_Testing_QA_Evaluation/D08-PILOT-02_RAGAS_METRIC_GROUPS.md",
+      "sha256": "0f108e9a23a2caae0a9056d5da07189af4dba929db60966f06732ea4ec17e4aa",
+      "bytes": 4275
+    },
+    {
+      "path": "03_Curated_Knowledge/D08_Testing_QA_Evaluation/D08-PILOT-03_BEIR_RETRIEVAL_BENCHMARKS.md",
+      "sha256": "671188f3ac85e4e8c9fd5295d738307dff4bc10f5752fb9a3eb3d5b88ed0fdbf",
+      "bytes": 3033
+    },
+    {
+      "path": "03_Curated_Knowledge/D08_Testing_QA_Evaluation/D08-PILOT-04_MTEB_EMBEDDING_EVALUATION.md",
+      "sha256": "d78703dc144835f0f3f85c27cf8adad40abe10ffc1c7854333d56d6b12701d76",
+      "bytes": 2988
+    },
+    {
+      "path": "03_Curated_Knowledge/D08_Testing_QA_Evaluation/D08-PILOT-05_EVALUATION_LAYERS_AND_OPEN_DECISIONS.md",
+      "sha256": "856e4cdeb5b321a4b198f04a51a3cd90226759cb8554115ba84f148bb3550398",
+      "bytes": 3978
+    },
+    {
+      "path": "03_Curated_Knowledge/D08_Testing_QA_Evaluation/D08-PILOT-06_RETRIEVAL_METRIC_DEFINITIONS_AND_EXAMPLE.md",
+      "sha256": "9794c36882f6b4e15cbd42d5b0da43ea39f3bde2081f44567537a5ee6e45b637",
+      "bytes": 5196
+    },
+    {
+      "path": "03_Curated_Knowledge/D08_Testing_QA_Evaluation/D08-PILOT-07_DJANGO_DRF_TESTING_LAYERS.md",
+      "sha256": "00bd3659e6a27c20a9533af3bf8a3aca1b0337700e5b1cd0bbb3d8ce93a5439a",
+      "bytes": 4481
+    },
+    {
+      "path": "01_Source_Catalog/MASTER_SOURCE_CATALOG.csv",
+      "sha256": "bbbfb045dec2507e80ce5a64ce61e64cfc8ae81a40006575e56bbdd83d8dc1e4",
+      "bytes": 27588
+    },
+    {
+      "path": "01_Source_Catalog/SOURCE_SELECTION_CRITERIA.md",
+      "sha256": "e255194324941fd070623e1a858aabc6c31e543aa41a142912a962fa32a6ad22",
+      "bytes": 774
+    },
+    {
+      "path": "01_Source_Catalog/SOURCE_QUALITY_REVIEW.md",
+      "sha256": "4a4bfd5b492bff16da0f43af8359f76cf75e3b2b81125950b8a2818c5003b438",
+      "bytes": 25121
+    },
+    {
+      "path": "01_Source_Catalog/SOURCE_CHANGELOG.md",
+      "sha256": "eb69085f50a85aac7e4a714d5779d9bf8f1beed5c83895577ed32cd51fa94f45",
+      "bytes": 11072
+    },
+    {
+      "path": "05_Metadata/README.md",
+      "sha256": "c23c8d65cf4f53dcd6d0f05551f7219d4b3588c175288dd348e970635bf0bdf8",
+      "bytes": 1121
+    }
+  ],
+  "updated_at": "2026-12-07",
+  "phase8_coverage_analysis": "complete",
+  "phase9_final_handoff": "complete",
+  "ingestion_ready": false,
+  "manifest_scope": {
+    "purpose": "Integrity hashes for ingestion-preparation content and its source, evaluation, and schema metadata; this is not a hash inventory of every repository file.",
+    "included": [
+      "All 42 curated knowledge Markdown documents listed in documents.json",
+      "Master source catalog and source selection/quality/changelog records",
+      "Original, expanded, and Arabic evaluation datasets in JSON and CSV, plus evaluation methodology/report",
+      "sources.json, documents.json, domains.json, chunks_metadata_schema.json",
+      "Selected coverage, progress, and handoff reports already listed in artifacts"
+    ],
+    "excluded": [
+      "Raw-source research notes and unchanged downloaded originals; retained as provenance/reference material, not curated ingestion payload",
+      "Domain index READMEs and other project-context/proposal files not explicitly listed; navigation/governance material, not ingestion payload",
+      "manifest.json itself; a self-referential hash is omitted"
+    ]
+  },
+  "manifest_artifact_count": 66
+}
