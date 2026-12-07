@@ -6,7 +6,7 @@ from uuid import UUID
 
 from apps.core.exceptions import NotFound
 
-from ..dtos import CompetencyDTO, SourceRefDTO
+from ..dtos import CompetencyDTO, RetrievalHitDTO, SearchFiltersDTO, SourceRefDTO
 from ..enums import CompetencyArea
 from ..ports import PortUnavailable, PortValidationError
 
@@ -25,6 +25,29 @@ class MockKnowledge:
         """Supply profile scores to the in-memory mock in isolated contract tests."""
         self._validate_scores(scores)
         self._test_profiles[user_id] = dict(scores)
+
+    def search(
+        self,
+        query: str,
+        project_id: UUID,
+        user_id: UUID,
+        filters: SearchFiltersDTO | None = None,
+        top_k: int = 5,
+    ) -> list[RetrievalHitDTO]:
+        if not isinstance(query, str) or not query.strip():
+            raise PortValidationError("Expected a nonblank query.")
+        if not isinstance(project_id, UUID) or not isinstance(user_id, UUID):
+            raise PortValidationError("Expected project and user UUIDs.")
+        if type(top_k) is not int or not 1 <= top_k <= 10:
+            raise PortValidationError("Expected top_k between 1 and 10.")
+        if filters is not None:
+            if not isinstance(filters, SearchFiltersDTO):
+                raise PortValidationError("Expected SearchFiltersDTO.")
+            try:
+                filters.validate()
+            except ValueError as exc:
+                raise PortValidationError(str(exc)) from exc
+        return []
 
     def get_competency(
         self,
