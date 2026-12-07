@@ -46,6 +46,8 @@ class KnowledgeService:
     ) -> list[RetrievalHitDTO]:
         """Return the top keyword matches with citation-safe content."""
         self._validate_search(query, project_id, user_id, filters, top_k)
+        # DEC-07 leaves shared/private user-level visibility unresolved.
+        queryset = KnowledgeChunk.objects.filter(project_id=project_id)
         assert isinstance(query, str)
         normalized_query = query.strip()
         terms = list(
@@ -56,7 +58,6 @@ class KnowledgeService:
         if not terms:
             terms = [normalized_query]
 
-        queryset = KnowledgeChunk.objects.all()
         if filters is not None:
             if filters.stage_key is not None:
                 queryset = queryset.filter(stage_key=filters.stage_key.value)

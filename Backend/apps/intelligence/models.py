@@ -19,6 +19,7 @@ class KnowledgeChunk(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
     document_id = models.CharField(max_length=100)
+    project_id = models.UUIDField(db_index=True)
     source_id = models.CharField(max_length=50)
     domain = models.CharField(
         max_length=3,
@@ -53,8 +54,20 @@ class KnowledgeChunk(models.Model):
     class Meta:
         app_label = "intelligence"
         indexes = [
-            models.Index(fields=["source_id"], name="knowledge_source_idx"),
-            models.Index(fields=["document_id"], name="knowledge_document_idx"),
+            models.Index(
+                fields=["project_id", "source_id"],
+                name="knowledge_project_source_idx",
+            ),
+            models.Index(
+                fields=["project_id", "document_id"],
+                name="knowledge_project_document_idx",
+            ),
+        ]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["document_id", "ordinal"],
+                name="knowledge_document_ordinal_uniq",
+            ),
         ]
 
     def __str__(self) -> str:
