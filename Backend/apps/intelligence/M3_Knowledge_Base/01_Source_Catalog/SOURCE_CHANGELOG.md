@@ -95,3 +95,9 @@ Other sources remain web-only notes because full-page reuse terms were unclear o
 ## D08 cross-list correction — 2026-12-07
 
 S08 (Django) and S09 (Django REST Framework) are now cross-listed under D08 because D08-PILOT-07 uses both official testing guides. Their D05 mappings and curated-document mappings are preserved; no new sources were added.
+
+## S06 PostgreSQL 16 baseline update
+
+| Date | Source ID | Change | Evidence / notes |
+|---|---|---|---|
+| 2026-12-07 | S06 | Updated the baseline to the PostgreSQL 16 manual | Project runtime is confirmed as PostgreSQL 16 (`postgres:16-alpine`); official PostgreSQL 16.16 manual linked. |

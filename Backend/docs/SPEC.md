@@ -151,7 +151,7 @@ Sara, a third-year student, wants to build "an AI customer support assistant for
 
 1. **Register.** She signs up as a Learner. (M1: accounts)
 2. **Onboarding.** She states her level and goals and takes a 12-question skills quiz. She scores well on backend, poorly on databases. Her profile saves `level=intermediate` and scores per area. She gets her first XP. (M1: onboarding, FR-01)
-3. **Create project and discovery.** She creates "Shop Support Bot", writes the idea in a paragraph and uploads her proposal PDF. The platform extracts the text and sends idea plus text to the mentor. The mentor asks clarifying questions and returns a **Project Brief** (problem, users, scope, assumptions, open questions). Sara reads and confirms it. (M1: projects, FR-03; M2 mentor)
+3. **Create project and discovery.** She creates "Shop Support Bot", writes the idea in a paragraph and uploads her proposal PDF. M3 extracts the text; it reaches MentorPort without direct access to M1's database tables. The mentor asks clarifying questions and returns a **Project Brief** (problem, users, scope, assumptions, open questions). Sara reads and confirms it. (M1: upload and discovery UI, FR-03; M3: extraction; M2: mentor)
 4. **Workspace.** She enters the workspace: **Stage Map** (left) shows Discovery done, Requirements current, the rest locked; **Mentor chat** (center); **Decision cards and Artifact viewer** (right). (M1: UI; M2 data)
 5. **Decision.** The mentor presents "Which database?" with options PostgreSQL and MongoDB, each with pros and cons. Sara picks PostgreSQL and writes a justification. The first attempt is weak, so the mentor returns feedback and she retries. It passes. M2 approves the stage; the next stage unlocks. (M1: UI only; M2/M3 decide)
 6. **Artifacts.** After approval the requirements document and ERD appear in the Artifact viewer (markdown, Mermaid diagram). (M1: viewer; M4 artifacts)
@@ -176,7 +176,7 @@ The chat said the split was not final and asked about each member's skills; this
 | FR | Name | M1 deliverable |
 |---|---|---|
 | FR-01 | Profile and Skill Assessment | Onboarding wizard, skills quiz, profile storing level and scores |
-| FR-03 | File Upload and Context Extraction | Upload UI, validation, text extraction, send to mentor, Project Brief view |
+| FR-03 | File Upload and Context Handoff | Upload UI, validation, original-file storage/download; M3 owns text extraction and the MentorPort handoff; Project Brief view |
 | FR-17 | Progress Dashboard | Dashboard page and read API aggregating stages, decisions, blockers, XP |
 | FR-18 | Gamification | XP ledger, badges, milestones, UI |
 | FR-20 | Instructor Dashboard | Instructor role, assignments, learner list, project report |
@@ -238,7 +238,7 @@ Every item below is a choice made in this document because the team's material i
 | A-010 | Stage keys (10): `discovery, requirements, architecture, database, ai_integration, backend_api, frontend_ux, qa_security, devops, final_review`. Stage statuses: `locked, current, in_review, completed`. Decision statuses: `open, submitted, needs_revision, approved`. | Derived from team docs (stages Discovery to Final Review; 8 agents). Definitions must be frozen by the team. | Replace enums; UI reads them dynamically |
 | A-011 | Mentoring modes use the team's names lowercased: `learn, pair, assist, review, recovery`. | [TEAM] names. | None |
 | A-012 | **M1 stores uploaded files** locally in `MEDIA_ROOT` (outside static) and serves them only through an authenticated download view. M4 may later move storage to object storage behind `FileService`. | Needed for FR-03; storage not decided. | Swap storage backend |
-| A-013 | M1 extracts text from uploads (`pypdf`, `python-docx`, plain text) and passes idea plus extracted text to M2. | FR-03 "context extraction" is in M1's FR list. | M2 does extraction |
+| A-013 | M3 extracts text from original uploads and supplies it to M2's MentorPort; M1 stores and serves original uploads only. | M3 owns extraction; M1 owns original-upload storage and download. | M2 does extraction |
 | A-014 | Allowed uploads: PDF, DOCX, TXT, MD; max 10 MB each; max 10 files per project. | Reasonable defaults. | Config constants |
 | A-015 | Mentor replies are plain request/response (no streaming) in v1. The `send_message` port returns a full `MentorReplyDTO`. Streaming (SSE) can be added later behind `?stream=1`. | Simplicity. | Add SSE |
 | A-016 | The mentor message list is **owned by M2** (`list_messages`). M1 caches nothing. | One source of truth. | M1 stores messages |
@@ -258,7 +258,7 @@ Every item below is a choice made in this document because the team's material i
 | A-030 | Password policy: Django validators (min length 10, not common, not numeric only, not similar to email). | Standard. | None |
 | A-031 | Onboarding can be retaken; every attempt is kept; the profile reflects the latest completed attempt; XP is awarded only for the first completion. | Simple, auditable. | None |
 | A-032 | Project collaborators and reviewers must already be registered users (added by email). No email invitations are sent. | No email service decided. | Add invites |
-| A-033 | Text extraction runs synchronously in the upload request (files are at most 10 MB). | Simplest. | Move to a background task |
+| A-033 | M3 performs text extraction for this build; M1 stores uploads without extracting them. | Keeps extraction out of M1's upload request. | Run M3 extraction in a background task |
 | A-034 | Discovery is started by the project owner only; collaborators can chat in the workspace once the project is active. | Avoids conflicting briefs. | Allow collaborators |
 | A-035 | `GET /projects` for instructors returns nothing; instructors use the `/instructor/` endpoints. | Privacy by default. | None |
 | A-036 | The workspace requires `project.status == active` (brief confirmed). | Matches the Discovery stage coming first. | Allow earlier |
@@ -305,8 +305,8 @@ Domain events: M2/M3/M4 -> EventSink (M1 PlatformEventSink) -> GamificationServi
 | django-environ | Read `.env` and `DATABASE_URL` |
 | whitenoise | Serve static files in production |
 | gunicorn | WSGI server |
-| pypdf | PDF text extraction |
-| python-docx | DOCX text extraction |
+| pypdf | M3-owned PDF text extraction |
+| python-docx | M3-owned DOCX text extraction |
 | django-filter | Query filters on list endpoints |
 | django-cors-headers | Only if a separate frontend origin is used later (disabled by default) |
 
@@ -411,7 +411,7 @@ archai/                              (monorepo root)
 │   ├── onboarding/                  M1: questions, attempts, scoring
 │   │   ├── models.py  services.py  scoring.py  serializers.py  views.py  urls.py  admin.py  fixtures/onboarding_questions.json
 │   ├── projects/                    M1: projects, members, files, discovery, brief
-│   │   ├── models.py  services.py  selectors.py  extractors.py  serializers.py  views.py  urls.py  permissions.py  admin.py
+│   │   ├── models.py  services.py  selectors.py  serializers.py  views.py  urls.py  permissions.py  admin.py
 │   ├── workspace/                   M1: gateways + mocks (the integration layer)
 │   │   ├── services.py              WorkspaceService, MentorGateway, DecisionGateway, ArtifactGateway
 │   │   ├── serializers.py  views.py  urls.py
@@ -423,7 +423,7 @@ archai/                              (monorepo root)
 │   ├── instructor/                  M1: assignments, reports
 │   │   ├── models.py  services.py  permissions.py  serializers.py  views.py  urls.py  admin.py
 │   ├── orchestration/               M2 (real MentorPort and workflow)
-│   ├── intelligence/                M3 (README-only; real port not delivered)
+│   ├── intelligence/                M3 knowledge-base materials; real service implementation not delivered
 │   └── engineering/                 M4 (persistent artifact and export service)
 ├── templates/
 │   ├── base.html  _nav.html  _footer.html  _toasts.html  403.html  404.html  500.html
@@ -632,7 +632,7 @@ Constraints: UNIQUE `(project_id, user_id)`. Rule: every project has exactly one
 
 ## 9.7 `project_files` [ASSUMPTION]
 
-| Column | Type | Constraints |
+| M1 column / M3 handoff item | Type | Constraints / owner |
 |---|---|---|
 | id | uuid | PK |
 | project_id | uuid | NOT NULL, FK projects CASCADE |
@@ -642,8 +642,8 @@ Constraints: UNIQUE `(project_id, user_id)`. Rule: every project has exactly one
 | mime_type | varchar(100) | NOT NULL |
 | size_bytes | integer | NOT NULL, CHECK > 0 |
 | sha256 | char(64) | NOT NULL |
-| extracted_text | text | NOT NULL default '' |
-| extraction_status | varchar(12) | NOT NULL default 'pending', CHECK in (pending, ok, failed, unsupported) |
+| M3 extraction output (`extracted_text`) | text | M3-owned; not stored in M1's `project_files` table; supplied to MentorPort through INT-011 handoff |
+| M3 extraction status (`extraction_status`) | varchar(12) | M3-owned; not stored in M1's `project_files` table |
 | created_at | timestamptz | NOT NULL |
 
 Constraints: UNIQUE `(project_id, sha256)` (reject duplicate content). Index: `(project_id, created_at)`.
@@ -918,12 +918,12 @@ Python `typing.Protocol` classes. A member's service satisfies a port by providi
 
 - **`Project(BaseModel)`** (table `projects`): attributes in 9.5. Methods: `is_member(user) -> bool`, `role_of(user) -> str or None`, `archive() -> None` (sets status archived and `archived_at`), `__str__`.
 - **`ProjectMember(BaseModel)`** (table `project_members`): attributes in 9.6.
-- **`ProjectFile(BaseModel)`** (table `project_files`): attributes in 9.7. Method `delete_file() -> None` removes the stored file; `text_preview(n=300) -> str`.
+- **`ProjectFile(BaseModel)`** (table `project_files`): original-upload metadata in 9.7. Method `delete_file() -> None` removes the stored file; M3 owns any extracted-text preview.
 - **`ProjectService`** (`projects/services.py`): `create(user, title, idea_text="") -> Project` (atomic: project + owner member; emits local `project.created` XP event), `update(project, user, **fields) -> Project` (owner only), `archive(project, user) -> None`, `add_member(project, user, email, role) -> ProjectMember` (owner only; target must exist, A-032: collaborators must already be registered), `remove_member(project, user, member_user_id) -> None` (owner cannot remove self), `apply_stage_cache(project_id, stage_key, pct) -> None` (called by `PlatformEventSink` only).
 - **`selectors.py`**: `projects_for_user(user, status=None) -> QuerySet[Project]`, `get_project_for_user(user, project_id) -> Project` (raises `NotFound` when user is not a member, including instructors who are not assigned), `get_project_for_instructor(instructor, project_id) -> Project`.
-- **`FileService`**: constants `ALLOWED_MIME_TYPES = {"application/pdf", DOCX mime, "text/plain", "text/markdown"}`, `ALLOWED_EXTENSIONS = {".pdf", ".docx", ".txt", ".md"}`, `MAX_BYTES`, `MAX_FILES_PER_PROJECT`; methods `validate(upload) -> None` (checks extension, size, magic bytes for PDF and DOCX zip signature, filename sanitising), `save(project, user, upload) -> ProjectFile` (hash, dedupe, store under `projects/<project_id>/<uuid>_<safe_name>`), `extract(file) -> str` (delegates to `TextExtractor` by extension; truncates stored text at 200,000 characters; sets `extraction_status`), `delete(file, user) -> None`, `open_for_download(file, user)`.
-- **`TextExtractor`** (abstract strategy): `supports(extension: str) -> bool`, `extract(path) -> str`. Concrete: `PdfExtractor` (pypdf), `DocxExtractor` (python-docx), `TextFileExtractor` (utf-8 with errors replaced). A factory `get_extractor(ext)`.
-- **`DiscoveryService`**: `start(project, user, idea_text, file_ids) -> DiscoveryResultDTO` (collects `FileInput` list from the chosen files, calls `registry.mentor().start_discovery(...)`, stores brief via `BriefService`, sets `status="discovery"`); `refresh(project, user) -> DiscoveryResultDTO` (re-run with updated files).
+- **`FileService`**: constants `ALLOWED_MIME_TYPES = {"application/pdf", DOCX mime, "text/plain", "text/markdown"}`, `ALLOWED_EXTENSIONS = {".pdf", ".docx", ".txt", ".md"}`, `MAX_BYTES`, `MAX_FILES_PER_PROJECT`; methods `validate(upload) -> None` (checks extension, size, magic bytes for PDF and DOCX zip signature, filename sanitising), `save(project, user, upload) -> ProjectFile` (hash, dedupe, store under `projects/<project_id>/<uuid>_<safe_name>`), `delete(file, user) -> None`, `open_for_download(file, user)`. M3 owns extraction and supplies extracted text to MentorPort without direct access to M1's database tables (INT-011).
+- **M3-owned `TextExtractor`** (in `apps.intelligence`, abstract strategy): `supports(extension: str) -> bool`, `extract(path) -> str`. Concrete: `PdfExtractor` (pypdf), `DocxExtractor` (python-docx), `TextFileExtractor` (utf-8 with errors replaced). A factory `get_extractor(ext)`.
+- **`DiscoveryService`**: `start(project, user, idea_text, file_ids) -> DiscoveryResultDTO` (passes M3-supplied `FileInput.text` to `registry.mentor().start_discovery(...)`; M1 does not extract text or read it from its database tables; stores brief via `BriefService`, sets `status="discovery"`); `refresh(project, user) -> DiscoveryResultDTO` (re-run with updated files).
 - **`BriefService`**: `get(project) -> ProjectBriefDTO or None`, `save_from_mentor(project, brief: ProjectBriefDTO) -> None`, `update(project, user, brief_fields) -> ProjectBriefDTO` (learner edits before confirming), `confirm(project, user) -> Project` (requires non-empty brief; sets `brief_confirmed=True`, `status="active"`; awards XP `brief.confirmed`; publishes a local `brief.confirmed` event to the sink).
 - **Permissions:** `IsProjectMember` (object permission: user is a member), `IsProjectOwner`.
 - **Views:** `ProjectListCreateView`, `ProjectDetailView`, `MemberListCreateView`, `MemberDeleteView`, `FileListCreateView`, `FileDeleteView`, `FileDownloadView`, `DiscoveryStartView`, `BriefView` (GET, PATCH), `BriefConfirmView`.
@@ -983,7 +983,7 @@ Python `typing.Protocol` classes. A member's service satisfies a port by providi
 | M2 to M3 | Their own business | not M1's | none | n/a |
 | M2/M3/M4 to M1 data | FK to `users.id`, `projects.id` only | Section 8.4 | `accounts`, `projects` migrations | Depend on frozen initial migrations (INT-007) |
 | Shared | `SERVICE_BACKENDS` settings and registry | Section 11.6 | `contracts/registry.py` | Register their dotted path (INT-006) |
-| Shared | Uploaded file content | `FileInput.text` in `start_discovery` | `projects/services.py` | Accept text; if M2 needs the original bytes, agree storage (INT-011) |
+| M3 to M2 | M3-owned extraction handoff | `FileInput.text` in `MentorPort.start_discovery` | N/A (M3 provides) | Supply extracted text without direct access to M1 database tables (INT-011) |
 
 ## 11.2 Identity and auth across members [ASSUMPTION A-004, A-005]
 
@@ -1133,7 +1133,7 @@ Base URL `/api/v1/`. All endpoints are JSON unless noted. All endpoint definitio
 ```
 **File**
 ```json
-{"id": "uuid", "original_name": "proposal.pdf", "mime_type": "application/pdf", "size_bytes": 182233, "extraction_status": "ok", "text_preview": "First 300 chars...", "created_at": "...", "download_url": "/api/v1/projects/<id>/files/<fid>/download"}
+{"id": "uuid", "original_name": "proposal.pdf", "mime_type": "application/pdf", "size_bytes": 182233, "created_at": "...", "download_url": "/api/v1/projects/<id>/files/<fid>/download"}
 ```
 **Stage** (`StageDTO`)
 ```json
@@ -1249,7 +1249,7 @@ Owner. **204**. 400 if removing the owner.
 Member. **200** `[<File>]`.
 
 ### E-22 POST /projects/{id}/files
-Member (owner or collaborator). `multipart/form-data` field `file`. Validation: extension in `.pdf .docx .txt .md`, size at most `MAX_UPLOAD_BYTES`, content signature matches extension, at most 10 files per project, unique content hash per project. Throttle: 20/hour per user. **201** `<File>` (text extracted synchronously; large files may return `extraction_status: "pending"` in a later version, A-033). Errors: 400; 409 duplicate; 413 `file_too_large`; 415 `unsupported_file_type`.
+Member (owner or collaborator). `multipart/form-data` field `file`. Validation: extension in `.pdf .docx .txt .md`, size at most `MAX_UPLOAD_BYTES`, content signature matches extension, at most 10 files per project, unique content hash per project. Throttle: 20/hour per user. **201** `<File>` (original-upload metadata only; M3 owns text extraction under A-013 and A-033). Errors: 400; 409 duplicate; 413 `file_too_large`; 415 `unsupported_file_type`.
 
 ### E-23 DELETE /projects/{id}/files/{file_id}
 Owner or uploader. **204**.
@@ -1643,7 +1643,7 @@ State per project lives in `mock_mentor_state`. `stage_index` points into the 10
 | `accounts/tests/test_profile.py` | Update profile; cannot change role or email; change password |
 | `projects/tests/test_projects.py` | Create; list only mine plus shared; archive; non-member 404; instructor cannot list; cached stage fields |
 | `projects/tests/test_members.py` | Owner adds registered email; unknown email 404; duplicate 409; cannot remove owner; non-owner 403 |
-| `projects/tests/test_files.py` | Allowed types; size limit; MIME sniff; path traversal names; text extraction; delete rules; storage path under `MEDIA_ROOT` |
+| `projects/tests/test_files.py` | Allowed types; size limit; MIME sniff; path traversal names; original-file storage/download; delete rules; storage path under `MEDIA_ROOT` |
 | `projects/tests/test_discovery.py` | Start (mock) returns questions; answers; brief edit; confirm sets `active` and emits `brief.confirmed`; double confirm 409; port failure gives 503 and project stays `discovery` |
 | `workspace/tests/test_gateway.py` | Every endpoint validates membership before calling a port; port exceptions map to 503; `degraded` list; message length limit; throttle |
 | `workspace/tests/test_decisions.py` | Justification under 40 characters 400; closed decision 409; approval returns XP and badges; needs_revision flow |
@@ -1683,7 +1683,7 @@ Before the end of D8 each member runs M1's journey on their own machine from the
 | **D1** | Team call: settle 19.1 items (Django, auth, enums). Create repo layout (Section 7), virtualenv, settings, `.env.example`, `custom User`, base template and CSS tokens, `contracts` app with enums, DTOs, ports; mock registry skeleton; write `README.md`, `INTEGRATION.md`, `CONVENTIONS.md` | `runserver` works; migrations apply; INT-001..INT-009 registered |
 | **D2** | Register, login, logout, `me`; profile; mock mentor, mock knowledge, mock engineering; `EventSink`; design system components; **freeze contracts v1.0.0 and initial migrations** | Contracts frozen, other members notified; mocks running |
 | **D3** | Onboarding questions seed and quiz endpoints, onboarding page; projects CRUD and members; projects page | Learner can register, onboard, create a project |
-| **D4** | File upload and extraction; discovery endpoints and page; brief confirm; workspace shell with stage map and chat using mock | First journey works with test data |
+| **D4** | File upload and M3-owned extraction handoff; discovery endpoints and page; brief confirm; workspace shell with stage map and chat using mock | First journey works with test data |
 | **D5** | Decisions gateway and card UI; artifacts list and viewer; mentor mode; exports stub | Decision approval advances the stage |
 | **D6** | Gamification engine, XP, badges, achievements pages; progress and dashboard endpoints and page | XP toasts and badges appear |
 | **D7** | Instructor endpoints and pages; switch registry to real M2/M3/M4 classes where ready; contract tests on real | Real backends pass contract tests (or listed blockers) |
@@ -1734,7 +1734,7 @@ Slack rule: if a dependency from another member is late, stay on the mock and re
 - [ ] E4 Tests
 
 **F. Files and discovery (FR-03)**
-- [ ] F1 Upload, list, delete with validation and extraction
+- [ ] F1 Upload, list, delete with validation (M1); text extraction is M3-owned
 - [ ] F2 Discovery start, answers, brief edit and confirm
 - [ ] F3 Discovery page
 - [ ] F4 Tests
@@ -1824,7 +1824,7 @@ Slack rule: if a dependency from another member is late, stay on the mock and re
 | INT-008 | Auth and identity (user id, session, service token) | M1 provides | all use |
 | INT-009 | API contract freeze (`/api/v1`) | M1 provides | all review |
 | INT-010 | Shared settings and `.env` variable names | M1 provides | all approve |
-| INT-011 | File storage location and extracted text | M1 provides, M3 reads | M3 |
+| INT-011 | Original-file storage and M3-owned extraction handoff | M1 stores/serves original uploads; M3 extracts and supplies text to MentorPort | M3 |
 | INT-012 | pgvector extension privileges and DB roles | database owner | M3 |
 
 ## 19.3 What the team must read first
