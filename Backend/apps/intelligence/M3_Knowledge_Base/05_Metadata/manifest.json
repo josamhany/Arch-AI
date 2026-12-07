@@ -339,8 +339,8 @@
     },
     {
       "path": "01_Source_Catalog/MASTER_SOURCE_CATALOG.csv",
-      "sha256": "bbbfb045dec2507e80ce5a64ce61e64cfc8ae81a40006575e56bbdd83d8dc1e4",
-      "bytes": 27588
+      "sha256": "24e3fcffbad57ef522f887438b30dd8e5811e2a03a8ebd47990ce482c8b4c8ca",
+      "bytes": 27593
     },
     {
       "path": "01_Source_Catalog/SOURCE_SELECTION_CRITERIA.md",
@@ -354,8 +354,8 @@
     },
     {
       "path": "01_Source_Catalog/SOURCE_CHANGELOG.md",
-      "sha256": "eb69085f50a85aac7e4a714d5779d9bf8f1beed5c83895577ed32cd51fa94f45",
-      "bytes": 11072
+      "sha256": "76387bd96278a0198e405a73a12f3d18ba5bf18ac278ca6e669e5ce6175e9d6b",
+      "bytes": 11363
     },
     {
       "path": "05_Metadata/README.md",
