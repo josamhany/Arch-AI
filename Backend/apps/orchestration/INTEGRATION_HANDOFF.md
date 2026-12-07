@@ -4,12 +4,12 @@ Paths below start at Backend. M2 owns the seven orchestration tables, workflow t
 
 ## M1 — platform wiring
 
-**Implemented and tested.** ServiceRegistry resolves the zero-argument apps.orchestration.services.MentorService. It implements all ten MentorPort methods. M1 authenticates the actor, checks access to the project and validates uploaded file ownership before calling the port. M2 scopes decisions, option lookups and message cursors to the project. list_messages returns oldest-first within each page and supports M1's 101-row lookahead.
+**Implemented and tested.** ServiceRegistry resolves the zero-argument `apps.orchestration.services.MentorService`, which implements all 11 MentorPort methods. M1 authenticates the actor, checks access to the project and validates uploaded file ownership before calling the port. M2 scopes decisions, option lookups and message cursors to the project. `list_messages` returns oldest-first within each page and supports M1's 101-row lookahead.
 
-**Required M1 changes.**
+**M1 integration status.**
 
-1. Add `apps.orchestration.apps.OrchestrationConfig` to `INSTALLED_APPS`, deploy the existing orchestration migration, and select `mentor=real` in `SERVICE_BACKENDS`. For example, an isolated M1 development environment may use `mentor=real,knowledge=mock,engineering=mock`. For deployment, select the actual approved adapters. If using the three `SERVICE_BACKENDS_*` environment variables, set all three together. The registry already contains the correct class path.
-2. Provide a separate confirmed-brief receiver accessor. Its real target is `apps.orchestration.services.ConfirmedBriefReceiver`. In `apps/projects/services.py`, lock and reload the project inside `BriefService.confirm`, authenticate the owner and use the final saved brief. After constructing the existing confirmation event, call the receiver **inside the activation transaction**. Register M1's event publication on commit. Use one confirmation ID for replays of the same confirmation.
+1. `OrchestrationConfig` is registered, the migration is applied, and the development backend can select `mentor=real`. The registry already contains the correct class path.
+2. The separate confirmed-brief receiver is wired in `BriefService.confirm`: it locks and reloads the project, validates its owner, and calls M2 inside the activation transaction. M1 event publication is registered after commit.
 
 ```python
 receiver.accept_confirmed_brief(
@@ -20,8 +20,8 @@ receiver.accept_confirmed_brief(
 )
 ```
 
-3. Replace the literal `"learn"` in `apps/workspace/views.py::WorkspaceView` with a dedicated mode-reader accessor calling `MentorService.get_mode(project_id: UUID) -> MentoringMode`. Keep the ten shared MentorPort signatures intact. Decide the completed-project read policy in M1. Its active-project guard currently restricts workspace calls after completion.
-4. Update the missing-real-service registry test to select a deliberately missing target when M2 is registered. Shared real-backend fixtures must create real users and projects, confirm the edited brief and select deterministic test adapters. The historical mock scenario skips confirmation and expects fewer events.
+3. Workspace mode reads `MentorPort.get_mode(project_id: UUID) -> MentoringMode`; the shared port signatures remain unchanged. The active-project guard continues to restrict workspace calls after completion.
+4. The registry test now checks the absent M3 real service and resolves real M2. Real port contract fixtures must use persisted users/projects and deterministic generation/evaluation providers; the default contract mentor test must not make live Gemini calls.
 
 **Acceptance at the gateway.** Confirm an edited brief and inspect Requirements. Force activation rollback and verify both M1 activation and M2 stage creation roll back. Replay confirmation and verify no duplicate events. Send a message, set Pair, reload the workspace and read that mode. Page more than 100 messages, try a cursor and decision ID from another project, and check contribution counts and revision blockers. After final approval, consume decision.approved, stage.completed, project.completed in order. Verify 100% progress, completed project status and a single XP award after replay.
 
@@ -29,7 +29,7 @@ receiver.accept_confirmed_brief(
 
 **Confirmed contract.** KnowledgePort has `get_competency(user_id, project_id | None)` and `get_sources_for_message(project_id, message_id) -> list[SourceRefDTO]`. The latter addresses an existing message. It supplies references, not source document contents or rubric assessments.
 
-**Implemented.** Inject `knowledge=` into MentorService for tests or select the real knowledge registry backend. `MentorService.refresh_message_sources(project_id, message_id) -> MentorMessageDTO` validates project and mentor-message identity before lookup, validates the returned DTOs and persists the references. A subsequent specialist turn refreshes the most recent mentor message in context when knowledge is enabled. Earlier source snapshots survive retrieval failure. Generation receives the recorded references. Competency lookup remains available through the existing port to its consumers.
+**M2-side hooks implemented; M3 is blocked.** Inject `knowledge=` into MentorService for tests or select the real knowledge registry backend. `MentorService.refresh_message_sources(project_id, message_id) -> MentorMessageDTO` validates project and mentor-message identity before lookup, validates the returned DTOs and persists the references. A subsequent specialist turn refreshes the most recent mentor message in context when knowledge is enabled. Earlier source snapshots survive retrieval failure. Generation receives the recorded references. However, `apps.intelligence` currently contains only its README, so there is no real knowledge backend or evaluator to select.
 
 **Proposed shared operation.** Add a separate evaluation capability matching `apps/orchestration/providers.py::EvaluationProvider.evaluate(request: EvaluationRequest) -> Assessment`. An adapter is sufficient until shared types are approved. Configure `M2_EVALUATION_PROVIDER` as a dotted zero-argument factory, in Django settings or environment. M2 owns the attempt ID, actor, confirmed brief, submitted DecisionDTO, rubric version and optional verified release snapshot. M3 owns the rubric and returns the matching attempt ID, assessment UUID, rubric version, strict boolean verdict, learner feedback and optional SourceRefDTO list. Return the same assessment for repeated calls with the same attempt ID, including concurrent calls. Raise PortUnavailable when grading or its evidence is unavailable. An unconfigured evaluator leaves the decision submitted.
 
@@ -51,4 +51,4 @@ M4 or a trusted platform callback calls `FinalReview().open(project_id) -> Decis
 
 ## Verification and operations
 
-Run `python manage.py check`, `python manage.py makemigrations orchestration --check --dry-run` and `python manage.py test apps.orchestration.tests` from Backend with `DJANGO_SETTINGS_MODULE=apps.orchestration.tests.settings` and an isolated PostgreSQL database. Real generation uses `GEMINI_API_KEY`, optional `M2_GEMINI_MODEL` and `M2_GEMINI_MAX_OUTPUT_TOKENS`. Automated tests inject providers or mock SDK transport. Use the recovery command after evaluator or event-sink outages. Terminal events and their delivery offsets are stored in existing workflow checkpoints.
+Run `python manage.py check`, `python manage.py makemigrations orchestration --check --dry-run` and `python manage.py test apps.orchestration.tests` from Backend with `DJANGO_SETTINGS_MODULE=apps.orchestration.tests.settings` and an isolated PostgreSQL database. Real generation uses `GEMINI_API_KEY`, optional `M2_GEMINI_MODEL` and `M2_GEMINI_MAX_OUTPUT_TOKENS`, a 60-second timeout, and one SDK retry. Automated tests inject providers or mock SDK transport. Use the recovery command after evaluator or event-sink outages. Terminal events and their delivery offsets are stored in existing workflow checkpoints; event counting uses PostgreSQL `JSONB_ARRAY_LENGTH`.

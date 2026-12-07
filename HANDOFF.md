@@ -5,8 +5,13 @@
 ArchAI is a stage-gated AI tech-lead mentoring platform (DEPI graduation project, 4-member team).
 This repository implements **Member 1 (M1): Platform and Learner Experience** using Django, Django REST Framework, PostgreSQL, and vanilla ES-module JavaScript served by Django templates.
 Instead of letting learners jump straight to code, ArchAI guides them from an initial idea and proposal upload through a confirmed Project Brief into a 10-stage workspace with justified architectural decisions, artifacts, XP/badges, and instructor oversight.
-All AI mentoring, RAG/knowledge, and engineering artifact generation belong to Members 2, 3, and 4 and are consumed strictly through typed Python Protocols (`apps/contracts/ports.py`) backed by local mocks.
-Steps 0–16 are complete and verified; Step 17 (switching `SERVICE_BACKENDS` from `mock` to `real`) is ready for team integration.
+All AI mentoring, RAG/knowledge, and engineering artifact generation belong to Members 2, 3, and 4 and are consumed through typed Python Protocols (`apps/contracts/ports.py`), with each service selecting its registered real or mock backend.
+M2 (`orchestration`) and M4 (`engineering`) have real registered port
+implementations. M3 (`intelligence`) is still README-only in this checkout;
+its KnowledgePort and evaluation adapter are required before all-real mode.
+Switch only implemented backends to `real`, and restart the process after
+changing `SERVICE_BACKENDS` because the registry caches services for its
+process lifetime.
 
 ---
 
@@ -21,6 +26,9 @@ source .venv/bin/activate
 pip install -r requirements/dev.txt
 cp .env.example .env   # Configure DATABASE_URL, SECRET_KEY, DEMO_PASSWORD
 ```
+
+Set `GEMINI_API_KEY` in `.env` to enable real M2 generation. Keep the key
+private and never commit `.env`. `seed_demo` requires `mentor=mock`.
 
 Ensure PostgreSQL is running and the database in `DATABASE_URL` exists (`createdb archai` or `depiproject`), then:
 
@@ -45,7 +53,7 @@ Demo accounts created by `seed_demo` (password = `DEMO_PASSWORD`):
 Verification commands:
 
 ```bash
-pytest                                      # Full suite (168 tests against PostgreSQL)
+pytest                                      # Full suite (215 passed)
 python manage.py check                      # Django system check
 python manage.py makemigrations --check --dry-run
 ruff check .                                # Linter
@@ -76,8 +84,8 @@ Backend/
 │   ├── progress/           # Live project progress (ports) & DB-only learner dashboard (/me/dashboard)
 │   ├── gamification/       # XP ledger, levels, 12 badges, PlatformEventSink, /internal/events
 │   ├── instructor/         # InstructorAssignment, learner list, project report (graceful port degradation)
-│   ├── orchestration/      # Placeholder README only (owned by M2)
-│   ├── intelligence/       # Placeholder README only (owned by M3)
+│   ├── orchestration/      # Real MentorPort and ten-stage workflow (M2)
+│   ├── intelligence/       # README-only placeholder; real port not delivered (M3)
 │   └── engineering/        # Persistent artifacts and ZIP exports (M4)
 ├── templates/              # Django HTML shells (landing, auth, onboarding, projects, discovery, workspace, dashboard, me, instructor, 403/404/500)
 ├── static/
@@ -97,14 +105,14 @@ Backend/
 | Auth, sessions, CSRF, login/register throttles, profile | **Built** | `apps/accounts` (M1) |
 | Onboarding 12-question quiz, scoring, retakes | **Built** | `apps/onboarding` (M1) |
 | Projects CRUD, members, soft-archive, private file upload/download | **Built** | `apps/projects` (M1); text extraction deferred per A-013/A-033 |
-| Discovery & Project Brief edit/confirm | **Mock / Pass-through** | M1 calls `MentorPort.start_discovery` (`MockMentor` active) |
-| Workspace (Stage Map, Mentor Chat, Decisions, Artifacts, Exports) | **Mock / Pass-through** | M1 gateways + UI; `MockMentor` & `MockEngineering` active |
+| Discovery & Project Brief edit/confirm | **Real M2 / Mock selectable** | `MentorService` starts discovery; confirmation opens the ten-stage workflow |
+| Workspace (Stage Map, Mentor Chat, Decisions, Artifacts, Exports) | **Real M2/M4 / Mock selectable** | M2 provides workflow and decisions; M4 provides persistent artifacts and ZIP export |
 | Progress & Learner Dashboard (`/me/dashboard`, `/projects/{id}/progress`) | **Built (hybrid)** | `/me/dashboard` is M1 DB-only; project progress uses `MentorPort` |
 | Gamification (XP ledger, levels, 12 badges, `PlatformEventSink`, `/internal/events`) | **Built** | `apps/gamification` (M1) |
-| Instructor Dashboard & Project Report | **Built (hybrid)** | Assignments in M1; competency & AI share via `KnowledgePort` / `MentorPort` mocks |
-| Real AI Tech Lead, Stage Engine, Decision Evaluator | **Not built (M2)** | Owned by Member 2 (`apps/orchestration`) |
-| Knowledge Base, RAG, Competency Engine | **Not built (M3)** | Owned by Member 3 (`apps/intelligence`) |
-| Engineering artifacts and exports | **Partial (M4)** | Persistent static artifacts, owner approval, private ZIP downloads/events, production Docker image, local Compose and CI; no code execution or GitHub publishing, deployment provider pending |
+| Instructor Dashboard & Project Report | **Built (hybrid)** | Assignments in M1; competency remains on the KnowledgePort mock until M3 is delivered; AI share uses the selected MentorPort |
+| Real AI Tech Lead and Stage Engine | **Built (M2)** | `apps/orchestration` provides discovery, mentoring, ten stages, decisions, and recoverable events |
+| Decision Evaluator and Knowledge Base | **Blocked (M3)** | `apps/intelligence` has no implementation files in this checkout; real decisions cannot be evaluated and knowledge stays mocked |
+| Engineering artifacts and exports | **Built (M4)** | Persistent static artifacts, owner approval, private ZIP downloads/events, production Docker image, local Compose and CI; GitHub publishing and deployment remain blocked |
 
 ---
 
@@ -191,7 +199,7 @@ All primary keys are UUID v4 (`BaseModel`).
 
 ## 8. Known Issues, Shortcuts & TODOs (Ordered by Priority)
 
-1. **[High] Real M2/M3 integrations and remaining M4 authorization (`INT-001`, `INT-003`, `INT-004`, `INT-005`):** M2/M3 services and M2 event publication remain open. M4's local EngineeringPort is implemented; GitHub publishing awaits team authorization and consent configuration.
+1. **[High] M3 implementation (`INT-003`):** `apps/intelligence` is README-only; the real KnowledgePort and M2 decision evaluator are unavailable.
 2. **[Medium] File Text Extraction (`A-013`/`A-033`, `INT-011`):** `FileService` stores files without extracting text (`extracted_text=""`); M3 or M1 must enable extraction if M2 requires `FileInput.text` on real discovery.
 3. **[Medium] Collaborator Management UI:** Endpoints `E-18`–`E-20` (add/remove project members) are built and tested in the API, but there is no UI modal for managing collaborators yet (owner-only workflow in UI).
 4. **[Low] `collectstatic` Warning in Tests:** Running `pytest` emits a harmless Django warning that `Backend/staticfiles/` does not exist until `python manage.py collectstatic` is run for production.
@@ -200,7 +208,7 @@ All primary keys are UUID v4 (`BaseModel`).
 
 ## 9. Suggested Next Steps
 
-1. Coordinate with **M2 and M3** using [Backend/INTEGRATION.md](Backend/INTEGRATION.md) to implement `MentorService` and `KnowledgeService`; coordinate GitHub authorization with M4 if required.
-2. Set `engineering=real` with the other backends still on mock to use the M4 implementation; test M2/M3 real backends independently as they become available.
+1. Coordinate with **M3** using [Backend/INTEGRATION.md](Backend/INTEGRATION.md) to provide the real `KnowledgeService` and decision evaluator.
+2. Set `mentor=real` and/or `engineering=real` only where configured; keep `knowledge=mock` until M3 is delivered and verified.
 3. Add a "Manage Members" modal on the Projects/Workspace UI if collaborator workflows are needed for the final demo.
 4. Run `python manage.py collectstatic` before deploying with Gunicorn/WhiteNoise (`config.settings.prod`).

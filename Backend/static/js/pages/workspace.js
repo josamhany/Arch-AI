@@ -293,8 +293,9 @@ function renderDecisions() {
                 toast("Select an option first.", { type: "warning" });
                 return;
               }
-              if (justification.length < 1) {
-                toast("Please write a justification.", { type: "warning" });
+              if (justification.length < 40 || justification.length > 4000) {
+                toast("Justification must contain 40 to 4000 characters.", { type: "warning" });
+                justInput.focus();
                 return;
               }
               submitBtn.classList.add("is-loading");

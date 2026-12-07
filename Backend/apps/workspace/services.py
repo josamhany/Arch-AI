@@ -1,4 +1,4 @@
-"""Thin project workspace pass-through services."""
+"""Thin project workspace services using the selected shared ports."""
 
 from uuid import UUID
 
@@ -20,12 +20,11 @@ def require_active(project) -> None:
 
 
 class WorkspaceService:
-    """Forward workspace operations to the shared mock ports."""
+    """Forward workspace operations to the selected shared ports."""
 
     @staticmethod
     def stages(project):
         require_active(project)
-        # TODO(M2): [INT-001] Supply the real stage map through MentorPort.
         return registry.mentor().get_stage_map(project.pk)
 
     @staticmethod
@@ -41,7 +40,6 @@ class WorkspaceService:
     @staticmethod
     def send_message(user, project, text: str, mode: MentoringMode | None):
         require_active(project)
-        # TODO(M2): [INT-001] Supply the real mentor turn through MentorPort.
         return registry.mentor().send_message(
             user.pk,
             project.pk,
@@ -78,12 +76,18 @@ class WorkspaceService:
         justification: str,
     ):
         require_active(project)
+        clean_justification = justification.strip()
+        if not 40 <= len(clean_justification) <= 4000:
+            raise ValidationFailed(
+                "A decision justification must contain 40 to 4000 characters.",
+                {"justification": ["Enter 40 to 4000 characters."]},
+            )
         return registry.mentor().submit_decision(
             user.pk,
             project.pk,
             decision_id,
             option_id,
-            justification,
+            clean_justification,
         )
 
     @staticmethod

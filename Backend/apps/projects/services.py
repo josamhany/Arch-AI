@@ -208,7 +208,6 @@ class DiscoveryService:
             )
             for item in selected_files
         ]
-        # TODO(M2): [INT-001] Supply real discovery behind MentorPort.
         result = registry.mentor().start_discovery(
             user.pk,
             project.pk,

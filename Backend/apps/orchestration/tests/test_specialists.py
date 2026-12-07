@@ -5,6 +5,7 @@ from uuid import uuid4
 
 from django.apps import apps
 from django.contrib.auth import get_user_model
+from django.core.management import call_command
 from django.test import TestCase as DatabaseTestCase
 from django.test import override_settings
 
@@ -138,10 +139,24 @@ class SpecialistWorkflowTests(DatabaseTestCase):
                 self.assertEqual(
                     service.get_stage_map(project.pk)[3].status.value, "locked"
                 )
-            with override_settings(**{f"M2_{stage.value.upper()}_RUBRIC_VERSION": "1"}):
-                approved = service.submit_decision(
-                    user.pk, project.pk, card.id, "small", "Approved fixture reasoning"
-                )
+                with override_settings(
+                    M2_EVALUATION_PROVIDER=(
+                        "apps.orchestration.tests.test_mentor.Evaluator"
+                    )
+                ):
+                    call_command("recover_orchestration")
+                approved = service.get_decision(project.pk, card.id)
+            else:
+                with override_settings(
+                    **{f"M2_{stage.value.upper()}_RUBRIC_VERSION": "1"}
+                ):
+                    approved = service.submit_decision(
+                        user.pk,
+                        project.pk,
+                        card.id,
+                        "small",
+                        "Approved fixture reasoning",
+                    )
             self.assertEqual(approved.status.value, "approved")
             previous.append(approved)
         self.assertEqual(service.list_decisions(project.pk, None), previous)
@@ -216,8 +231,9 @@ class SpecialistWorkflowTests(DatabaseTestCase):
         self.assertFalse(
             WorkflowCheckpoint.objects.filter(kind="project_completed").exists()
         )
-        approved = submit("release")
-        self.assertEqual(submit("release"), approved)
+        self.assertEqual(submit("release").status.value, "approved")
+        with self.assertRaises(Conflict):
+            submit("release")
         self.assertTrue(
             all(
                 row.status.value == "completed"

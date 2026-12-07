@@ -1,5 +1,4 @@
 from concurrent.futures import ThreadPoolExecutor
-from threading import Barrier
 from unittest import SkipTest, skipUnless
 from unittest.mock import Mock, patch
 from uuid import uuid4
@@ -125,11 +124,13 @@ class MentorTests(TransactionTestCase):
             (weak.attempts, weak.status.value, weak.feedback),
             (1, "needs_revision", "Explain the trade-off."),
         )
-        self.assertEqual(self.submit(card, "weak"), weak)
+        with self.assertRaises(Conflict):
+            self.submit(card, "weak")
         self.assertEqual(len(self.s.get_blockers(self.p)), 1)
         approved = self.submit(card, "Approved fixture reasoning")
         self.assertEqual((approved.attempts, approved.status.value), (2, "approved"))
-        self.assertEqual(self.submit(card, "Approved fixture reasoning"), approved)
+        with self.assertRaises(Conflict):
+            self.submit(card, "Approved fixture reasoning")
         with self.assertRaises(Conflict):
             self.s.submit_decision(
                 self.u, self.p, card.id, "orders", "Change selection"
@@ -250,17 +251,28 @@ class MentorTests(TransactionTestCase):
         self.assertEqual(retained.data["sources"], [ref.to_dict()])
         self.assertEqual(retained.data["assessment_id"], str(assessment_id))
 
-    def test_mismatched_or_malformed_assessment_leaves_stage_locked(self):
+    def test_mismatched_assessment_leaves_stage_locked(self):
         card = self.card()
-        for assessment in (
-            Assessment(uuid4(), uuid4(), "1", True, "Accepted"),
-            Assessment(uuid4(), uuid4(), "1", "false", "Incorrect type"),
+        assessment = Assessment(uuid4(), uuid4(), "1", True, "Accepted")
+        with (
+            patch.object(self.s.evaluation, "evaluate", return_value=assessment),
+            self.assertRaises(PortUnavailable),
         ):
-            with (
-                patch.object(self.s.evaluation, "evaluate", return_value=assessment),
-                self.assertRaises(PortUnavailable),
-            ):
-                self.submit(card, "Same attempt")
+            self.submit(card, "Same attempt")
+        self.assertEqual(self.s.get_decision(self.p, card.id).attempts, 1)
+        self.assertEqual(self.s.get_stage_map(self.p)[2].status.value, "locked")
+        self.assertFalse(
+            StageApproval.objects.filter(stage__key="requirements").exists()
+        )
+
+    def test_malformed_assessment_leaves_stage_locked(self):
+        card = self.card()
+        assessment = Assessment(uuid4(), uuid4(), "1", "false", "Incorrect type")
+        with (
+            patch.object(self.s.evaluation, "evaluate", return_value=assessment),
+            self.assertRaises(PortUnavailable),
+        ):
+            self.submit(card, "Same attempt")
         self.assertEqual(self.s.get_decision(self.p, card.id).attempts, 1)
         self.assertEqual(self.s.get_stage_map(self.p)[2].status.value, "locked")
         self.assertFalse(
@@ -426,24 +438,32 @@ class MentorTests(TransactionTestCase):
     @skipUnless(connection.vendor == "postgresql", "requires PostgreSQL row locks")
     def test_concurrent_approval(self):
         card = self.card()
-        barrier = Barrier(2)
-
-        def evaluate(req):
-            barrier.wait(timeout=10)
-            return Evaluator().evaluate(req)
+        evaluator = Evaluator()
+        evaluation = Mock(side_effect=evaluator.evaluate)
 
         def submit():
             try:
-                return self.submit(card, "Approved fixture reasoning")
+                try:
+                    return self.submit(card, "Approved fixture reasoning")
+                except Conflict as exc:
+                    return exc
             finally:
                 connections.close_all()
 
         with (
-            patch.object(self.s.evaluation, "evaluate", side_effect=evaluate),
+            patch.object(
+                self.s.evaluation,
+                "evaluate",
+                evaluation,
+            ),
             ThreadPoolExecutor(max_workers=2) as pool,
         ):
             results = [pool.submit(submit) for _ in range(2)]
-            self.assertEqual([r.result(timeout=20).attempts for r in results], [1, 1])
+            results = [result.result(timeout=20) for result in results]
+        self.assertEqual(sum(isinstance(result, Conflict) for result in results), 1)
+        approved = [result for result in results if not isinstance(result, Conflict)]
+        self.assertEqual((len(approved), approved[0].status.value), (1, "approved"))
+        self.assertEqual(evaluation.call_count, 1)
         self.assertEqual(
             StageApproval.objects.filter(
                 stage__project_id=self.p, stage__key="requirements"

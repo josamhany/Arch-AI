@@ -32,11 +32,20 @@ registry event sink starts after commit and resumes at the first undelivered
 envelope. Run `python manage.py recover_orchestration` after a provider or
 sink outage to resume submitted attempts and replay pending envelopes.
 
-The real mentor uses the Gemini Developer API for discovery and all eight stages with specialist mentors. Set `GEMINI_API_KEY` in the backend process environment. The default
-model is `gemini-3.8-flash`. Override it with `M2_GEMINI_MODEL` and set
+The real mentor uses the Gemini Developer API for discovery and all eight stages
+with specialist mentors. Set `GEMINI_API_KEY` in the backend process environment.
+Each generation request has a 60-second timeout and one SDK retry. Gemini error
+messages are surfaced in a bounded, API-key-redacted `PortUnavailable` detail.
+The default model is `gemini-3.8-flash`. Override it with `M2_GEMINI_MODEL` and set
 `M2_GEMINI_MAX_OUTPUT_TOKENS` to change the 4096-token output limit. The
 adapter requests low thinking on supported Gemini 3 text models. Responses
 are validated against the mentor DTOs before the conversation is saved.
+
+Decision attempts are persisted before evaluation. A real verdict requires an
+`M2_EVALUATION_PROVIDER` supplied by M3; it is not available in this checkout.
+Until configured, real decision submissions remain pending and return
+`PortUnavailable`; the recovery command can resume them once the evaluator is
+available. Repeating an already processed submission returns HTTP 409.
 
 `M2_GENERATION_PROVIDER` can select another generation adapter explicitly.
 Configure `M2_EVALUATION_PROVIDER` separately for M3 rubric evaluation. Both

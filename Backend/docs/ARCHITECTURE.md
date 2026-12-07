@@ -26,9 +26,13 @@ immutable DTOs isolate in-process member integrations.
 - M1: `accounts`, `onboarding`, `projects`, `workspace`, `progress`,
   `gamification`, `instructor`, and `core`.
 - Shared: `contracts`, drafted by M1 and frozen by the team.
-- M2: `orchestration` and M3: `intelligence` remain placeholders. M4:
-  `engineering` owns persistent artifacts and exports, with static generation
-  and ZIP delivery implemented; GitHub authorization and deployment remain open.
+- M2: `orchestration` implements the real `MentorPort`, confirmed-brief
+  workflow, decisions, and durable event delivery.
+- M3: `intelligence` is still README-only in this checkout; its real
+  `KnowledgePort` and decision evaluator are not registered implementations.
+- M4: `engineering` owns persistent artifacts and exports, with static
+  generation and ZIP delivery implemented; GitHub authorization and deployment
+  remain open.
 
 ## Data boundaries
 

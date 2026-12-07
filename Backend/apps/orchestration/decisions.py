@@ -62,58 +62,59 @@ def submit(
         prior = WorkflowCheckpoint.objects.filter(
             project_id=project_id, dedupe_key=key
         ).first()
-        if prior and (row.status != "submitted" or prior.attempt_no != row.attempts):
-            return get_decision(project_id, decision_id)
-        if prior is None:
-            if (
-                row.card_key != decision_card_key(StageKey(row.stage.key))
-                or row.stage.status != "current"
-                or row.status not in {"open", "needs_revision"}
-            ):
-                raise Conflict("This decision is not accepting a new submission.")
-            brief = get_confirmed_brief(project_id)
-            if brief is None:
-                raise Conflict("A confirmed brief is required.")
-            row.status, row.selected_option_key, row.justification = (
-                "submitted",
-                option_id,
-                justification,
-            )
-            row.submitted_by_id, row.feedback, row.attempts = (
-                user_id,
-                "",
-                row.attempts + 1,
-            )
-            row.save()
-            prior = append_checkpoint(
-                project_id,
-                "attempt_received",
-                actor_id=user_id,
-                decision=row,
-                attempt_no=row.attempts,
-                dedupe_key=key,
-                data={
-                    "brief": brief.to_dict(),
-                    "release_evidence": release_snapshot(project_id)
+        if prior is not None:
+            raise Conflict("This decision submission has already been processed.")
+        if (
+            row.card_key != decision_card_key(StageKey(row.stage.key))
+            or row.stage.status != "current"
+            or row.status not in {"open", "needs_revision"}
+        ):
+            raise Conflict("This decision is not accepting a new submission.")
+        brief = get_confirmed_brief(project_id)
+        if brief is None:
+            raise Conflict("A confirmed brief is required.")
+        row.status, row.selected_option_key, row.justification = (
+            "submitted",
+            option_id,
+            justification,
+        )
+        row.submitted_by_id, row.feedback, row.attempts = (
+            user_id,
+            "",
+            row.attempts + 1,
+        )
+        row.save()
+        prior = append_checkpoint(
+            project_id,
+            "attempt_received",
+            actor_id=user_id,
+            decision=row,
+            attempt_no=row.attempts,
+            dedupe_key=key,
+            data={
+                "brief": brief.to_dict(),
+                "release_evidence": (
+                    release_snapshot(project_id)
                     if row.stage.key == "final_review"
-                    else None,
-                    "decision": get_decision(project_id, decision_id).to_dict(),
-                    "rubric_version": getattr(
-                        settings,
-                        f"M2_{row.stage.key.upper()}_RUBRIC_VERSION",
-                        "1",
-                    ),
-                },
-                events=[
-                    envelope(
-                        EventType.DECISION_SUBMITTED,
-                        user_id,
-                        project_id,
-                        StageKey(row.stage.key),
-                        {"decision_id": str(row.pk)},
-                    )
-                ],
-            )
+                    else None
+                ),
+                "decision": get_decision(project_id, decision_id).to_dict(),
+                "rubric_version": getattr(
+                    settings,
+                    f"M2_{row.stage.key.upper()}_RUBRIC_VERSION",
+                    "1",
+                ),
+            },
+            events=[
+                envelope(
+                    EventType.DECISION_SUBMITTED,
+                    user_id,
+                    project_id,
+                    StageKey(row.stage.key),
+                    {"decision_id": str(row.pk)},
+                )
+            ],
+        )
     return _evaluate(prior, evaluator)
 
 

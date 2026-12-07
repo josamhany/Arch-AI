@@ -342,7 +342,7 @@ class MockMentor:
         state = self._state(project_id)
         decision = self.get_decision(project_id, decision_id)
         if decision.status == DecisionStatus.APPROVED:
-            return decision
+            raise Conflict("This decision submission has already been processed.")
         if decision.status not in {
             DecisionStatus.OPEN,
             DecisionStatus.NEEDS_REVISION,
@@ -354,6 +354,12 @@ class MockMentor:
             )
 
         clean_justification = justification.strip()
+        if (
+            decision.status == DecisionStatus.NEEDS_REVISION
+            and decision.selected_option_id == option_id
+            and decision.justification == clean_justification
+        ):
+            raise Conflict("This decision submission has already been processed.")
         attempts = decision.attempts + 1
         if len(clean_justification) < 40:
             updated = replace(
@@ -365,9 +371,6 @@ class MockMentor:
                 attempts=attempts,
             )
             self._replace_decision(state, updated)
-            # TODO(M2): [INT-005] Publish decision events from
-            # apps/orchestration/services.py after commit; used by M1 gamification,
-            # with mock behavior in apps/contracts/mocks/mentor.py.
             self._publish(
                 event_type=EventType.DECISION_NEEDS_REVISION,
                 user_id=user_id,
@@ -393,9 +396,6 @@ class MockMentor:
         state.stage_index = min(completed_index + 1, len(STAGE_ORDER))
         state.turn_count = 0
 
-        # TODO(M2): [INT-005] Publish approved/completed events from
-        # apps/orchestration/services.py after commit; used by M1 gamification,
-        # with mock behavior in apps/contracts/mocks/mentor.py.
         self._publish(
             event_type=EventType.DECISION_APPROVED,
             user_id=user_id,

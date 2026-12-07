@@ -7,9 +7,7 @@ from django.utils.module_loading import import_string
 
 from .ports import EngineeringPort, EventSink, KnowledgePort, MentorPort
 
-# TODO(M2): [INT-001] Provide MentorService in apps/orchestration/services.py;
-# used by M1 workspace and project services; mock lives at
-# apps/contracts/mocks/mentor.py.
+# The mock and real mentor backends are selected through SERVICE_BACKENDS.
 # TODO(M3): [INT-003] Provide KnowledgeService in apps/intelligence/services.py;
 # used by M1 instructor and workspace services; mock lives at
 # apps/contracts/mocks/knowledge.py.

@@ -35,6 +35,14 @@ class DiscoveryDraft(ContractDTO):
     brief: ProjectBriefDTO | None
 
 
+def _provider_error_detail(error: errors.APIError) -> str:
+    detail = error.message or json.dumps(error.details, ensure_ascii=False, default=str)
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if api_key:
+        detail = detail.replace(api_key, "[redacted]")
+    return detail[:1000]
+
+
 class GeminiGenerationProvider:
     def __init__(self):
         self.model = os.environ.get("M2_GEMINI_MODEL", "gemini-3.8-flash").strip()
@@ -61,7 +69,7 @@ class GeminiGenerationProvider:
                 api_version="v1beta",
                 timeout=60000,
                 client_args={"follow_redirects": False},
-                retry_options=types.HttpRetryOptions(attempts=1),
+                retry_options=types.HttpRetryOptions(attempts=2),
             ),
         )
 
@@ -111,9 +119,12 @@ class GeminiGenerationProvider:
         except PortUnavailable:
             raise
         except errors.APIError as exc:
+            detail = _provider_error_detail(exc)
             if exc.code == 429:
-                raise PortUnavailable("Gemini rate limit reached.") from None
-            raise PortUnavailable("Gemini rejected the generation request.") from None
+                raise PortUnavailable(f"Gemini rate limit reached: {detail}") from None
+            raise PortUnavailable(
+                f"Gemini request failed (HTTP {exc.code}): {detail}"
+            ) from None
         except Exception:
             # Transport errors can include sensitive request details.
             raise PortUnavailable(

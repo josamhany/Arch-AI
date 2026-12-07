@@ -38,6 +38,13 @@ class Command(BaseCommand):
                 "Refusing to run seed_demo when DEBUG=False without --force."
             )
 
+        if settings.SERVICE_BACKENDS.get("mentor") != "mock":
+            raise CommandError(
+                "seed_demo requires SERVICE_BACKENDS mentor=mock because it "
+                "builds state with the mock mentor. Switch mentor to mock and "
+                "restart the command."
+            )
+
         password = os.environ.get("DEMO_PASSWORD") or os.environ.get(
             "SEED_DEMO_PASSWORD"
         )

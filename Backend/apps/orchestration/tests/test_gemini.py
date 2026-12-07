@@ -127,7 +127,7 @@ class GeminiTests(TestCase):
         self.assertEqual(cfg.response_mime_type, "application/json")
         self.assertIn("card", cfg.response_json_schema["properties"])
         options = self.factory.call_args.kwargs["http_options"]
-        self.assertEqual(options.retry_options.attempts, 1)
+        self.assertEqual(options.retry_options.attempts, 2)
         self.assertGreater(options.timeout, 0)
         self.generate.assert_called_once()
 
@@ -170,6 +170,42 @@ class GeminiTests(TestCase):
             "card", body["generationConfig"]["responseJsonSchema"]["properties"]
         )
         self.assertNotIn("test-only", request.content.decode())
+
+    def test_sdk_retries_one_transient_server_error(self):
+        requests = []
+
+        def respond(request):
+            requests.append(request)
+            if len(requests) == 1:
+                return httpx2.Response(
+                    503,
+                    json={"error": {"message": "temporary", "status": "UNAVAILABLE"}},
+                    headers={"Retry-After": "0"},
+                )
+            return httpx2.Response(
+                200,
+                json={
+                    "candidates": [
+                        {
+                            "finishReason": "STOP",
+                            "content": {
+                                "role": "model",
+                                "parts": [{"text": json.dumps(turn())}],
+                            },
+                        }
+                    ]
+                },
+            )
+
+        def offline_client(**options):
+            options["http_options"].httpx_client = httpx2.Client(
+                transport=httpx2.MockTransport(respond)
+            )
+            return self.sdk_client(**options)
+
+        self.factory.side_effect = offline_client
+        self.provider.generate("Coach", self.context, "Compare")
+        self.assertEqual(len(requests), 2)
 
     def test_context_budget_preserves_brief_and_drops_old_history(self):
         from dataclasses import replace
@@ -228,9 +264,8 @@ class GeminiTests(TestCase):
 
     def test_api_rate_limit_timeout_and_server_error(self):
         for error in (
-            errors.ClientError(429, {"message": "internal detail"}),
-            errors.ServerError(503, {"message": "internal detail"}),
-            TimeoutError("internal detail"),
+            errors.ClientError(429, {"message": "provider detail"}),
+            errors.ServerError(503, {"message": "provider detail"}),
         ):
             with (
                 self.subTest(error=type(error).__name__),
@@ -238,8 +273,21 @@ class GeminiTests(TestCase):
             ):
                 self.generate.side_effect = error
                 self.provider.generate("Coach", self.context, "Hi")
-            self.assertNotIn("internal detail", str(caught.exception))
+            self.assertIn("provider detail", str(caught.exception))
+        with self.assertRaises(PortUnavailable) as caught:
+            self.generate.side_effect = TimeoutError("internal detail")
+            self.provider.generate("Coach", self.context, "Hi")
+        self.assertNotIn("internal detail", str(caught.exception))
         self.assertEqual(self.generate.call_count, 3)
+
+    def test_provider_error_detail_redacts_the_configured_api_key(self):
+        self.generate.side_effect = errors.ServerError(
+            503, {"message": "Rejected key test-only"}
+        )
+        with self.assertRaises(PortUnavailable) as caught:
+            self.provider.generate("Coach", self.context, "Hi")
+        self.assertIn("[redacted]", str(caught.exception))
+        self.assertNotIn("test-only", str(caught.exception))
 
     def test_missing_key_ignores_other_credentials(self):
         with (

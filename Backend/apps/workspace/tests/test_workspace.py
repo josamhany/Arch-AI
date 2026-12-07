@@ -133,6 +133,17 @@ def test_workspace_decision_artifact_and_export_calls_are_port_proxies():
         },
         format="json",
     )
+    repeated = client.post(
+        f"{project_url}/decisions/{decision_id}/submit",
+        {
+            "option_id": "a",
+            "justification": (
+                "This option fits the product goals and keeps the first release "
+                "focused."
+            ),
+        },
+        format="json",
+    )
     artifacts = client.get(f"{project_url}/artifacts")
 
     assert workspace.status_code == 200
@@ -143,11 +154,13 @@ def test_workspace_decision_artifact_and_export_calls_are_port_proxies():
     assert client.get(f"{project_url}/workspace").data["mode"] == "pair"
     assert decisions.data["decisions"][0]["id"] == decision_id
     assert detail.data["status"] == "open"
-    assert rejected.status_code == 200
-    assert rejected.data["decision"]["status"] == "needs_revision"
+    assert rejected.status_code == 400
+    assert rejected.data["error"]["code"] == "validation_failed"
     assert approved.status_code == 200
     assert approved.data["decision"]["status"] == "approved"
     assert approved.data["stage_map_changed"] is True
+    assert repeated.status_code == 409
+    assert repeated.data["error"]["code"] == "conflict"
     assert artifacts.status_code == 200
     assert artifacts.data["artifacts"]
     artifact_id = artifacts.data["artifacts"][0]["id"]

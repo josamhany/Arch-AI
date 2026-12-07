@@ -41,7 +41,8 @@ cp .env.example .env
 ```
 
 Edit `.env` with a secret key, `DEMO_PASSWORD`, and the PostgreSQL credentials
-supplied by the database owner. Do not commit `.env`.
+supplied by the database owner. Set `GEMINI_API_KEY` to enable M2's real mentor.
+Do not commit `.env` or any API key.
 
 ```sh
 createdb archai
@@ -49,6 +50,10 @@ python manage.py migrate
 python manage.py seed_demo
 python manage.py runserver
 ```
+
+`seed_demo` uses the stateful mock mentor and refuses to run when
+`SERVICE_BACKENDS` selects `mentor=real`. Temporarily switch mentor to mock and
+restart the command process to seed demo data.
 
 `seed_demo` idempotently seeds the 12 onboarding questions, 12 achievements,
 and creates demo accounts using `DEMO_PASSWORD` from `.env` (refused when `DEBUG=False` unless `--force`):
@@ -94,24 +99,32 @@ Set `SERVICE_BACKENDS` in `.env`, for example:
 SERVICE_BACKENDS=mentor=mock,knowledge=mock,engineering=mock
 ```
 
-M4's `EngineeringService` is available as a real backend; M2 and M3 remain
-mocks. Switch only the ready backend to `real` and verify against the contract
-tests. See [INTEGRATION.md](INTEGRATION.md).
+M2's `MentorService` and M4's `EngineeringService` are available as real
+backends. M3 has not delivered
+its real `KnowledgeService` or evaluator in this checkout, so keep knowledge
+mocked. Switch only an implemented backend to `real`, then restart the process:
+`ServiceRegistry` caches each resolved service for that process lifetime. See
+[INTEGRATION.md](INTEGRATION.md).
 
 ## Project map
 
 - `config/`: environment-specific Django settings (`base.py`, `dev.py`, `prod.py`, `test.py`) and root URLs.
-- `apps/`: Member 1 platform apps, shared `contracts`, M4's `engineering` artifact/export service, and README-only placeholders for M2/M3.
+- `apps/`: Member 1 platform apps, shared `contracts`, M2's `orchestration`,
+  M3's README-only `intelligence` placeholder, and M4's `engineering`
+  artifact/export service.
 - `templates/` & `static/`: Django HTML templates, CSS design system (`tokens.css`, `base.css`, `layout.css`, `components.css`, `pages.css`), and vanilla ES-module JS.
 - `requirements/`: base, development, and production dependencies.
 - `docs/`: architecture, API, conventions, assumptions, prompts, and full spec.
 
 ## Current build status
 
-M1 backend and UI are implemented. M4 now provides a real, persistent
-`EngineeringPort` implementation for static artifacts, owner approval, ZIP
-exports, authenticated downloads, and post-commit events. M2/M3 implementations, GitHub authorization, and a deployment provider remain
-pending.
+M1 backend and UI are implemented. M2 provides a real `MentorPort` with
+confirmed-brief workflow creation, ten stages, decision-attempt persistence, and
+recoverable event delivery. Decision verdicts require M3's evaluator; it is not
+present in this checkout, so real decision submissions remain unavailable.
+M4 provides a real, persistent `EngineeringPort` for static artifacts, owner
+approval, ZIP exports, authenticated downloads, and post-commit events. GitHub
+authorization and a deployment provider also remain pending.
 
 For local development, copy `Backend/.env.example` to `Backend/.env` and run
 `docker compose --env-file Backend/.env up --build` from the repository root.
@@ -150,7 +163,7 @@ it for production.
 
 ### Verification
 
-- `pytest -q`: **174 passed**.
+- `pytest -q`: **215 passed**.
 - `python manage.py check`: **no issues**.
 - `python manage.py makemigrations --check --dry-run`: **no changes detected**.
 - `ruff check .`: **passed**.

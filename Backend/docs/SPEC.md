@@ -422,8 +422,8 @@ archai/                              (monorepo root)
 │   │   ├── models.py  rules.py  services.py  sink.py  serializers.py  views.py  urls.py  admin.py  fixtures/achievements.json
 │   ├── instructor/                  M1: assignments, reports
 │   │   ├── models.py  services.py  permissions.py  serializers.py  views.py  urls.py  admin.py
-│   ├── orchestration/               M2 (placeholder README only from M1)
-│   ├── intelligence/                M3 (placeholder README only from M1)
+│   ├── orchestration/               M2 (real MentorPort and workflow)
+│   ├── intelligence/                M3 (README-only; real port not delivered)
 │   └── engineering/                 M4 (persistent artifact and export service)
 ├── templates/
 │   ├── base.html  _nav.html  _footer.html  _toasts.html  403.html  404.html  500.html
@@ -867,7 +867,7 @@ Python `typing.Protocol` classes. A member's service satisfies a port by providi
 | Member | Responsibility |
 |---|---|
 | `mentor() -> MentorPort`, `knowledge() -> KnowledgePort`, `engineering() -> EngineeringPort`, `event_sink() -> EventSink` | Resolve implementation from `settings.SERVICE_BACKENDS` (`mock` or `real`) using dotted paths and cache the instance |
-| `SERVICE_BACKENDS` mapping | `{"mentor": {"mock": "apps.contracts.mocks.mentor.MockMentor", "real": "apps.orchestration.services.MentorService"}, "knowledge": {"mock": "apps.contracts.mocks.knowledge.MockKnowledge", "real": "apps.intelligence.services.KnowledgeService"}, "engineering": {"mock": "apps.contracts.mocks.engineering.MockEngineering", "real": "apps.engineering.services.EngineeringService"}}` (M4 real service is implemented; M2/M3 real services remain pending) |
+| `SERVICE_BACKENDS` mapping | `{"mentor": {"mock": "apps.contracts.mocks.mentor.MockMentor", "real": "apps.orchestration.services.MentorService"}, "knowledge": {"mock": "apps.contracts.mocks.knowledge.MockKnowledge", "real": "apps.intelligence.services.KnowledgeService"}, "engineering": {"mock": "apps.contracts.mocks.engineering.MockEngineering", "real": "apps.engineering.services.EngineeringService"}}` (M2 and M4 real services are implemented; M3 real service is not delivered) |
 
 ## 10.5 Core classes (`apps/core`)
 
@@ -967,7 +967,7 @@ Python `typing.Protocol` classes. A member's service satisfies a port by providi
 1. View to service to selectors/models. Never view to model for writes.
 2. Services call other apps' services only inside M1 (for example onboarding calls gamification). Services of different apps may import each other's `services` module but not each other's `views`.
 3. Any call to M2/M3/M4 goes through `registry.<port>()` in the gateway services (`workspace`), `DiscoveryService`, `ProgressService`, `InstructorReportService`. Nowhere else.
-4. M2/M3/M4 call M1 only through `registry.event_sink().publish(...)`. TODO(M2): [INT-005].
+4. M2/M4 call M1 only through `registry.event_sink().publish(...)`; M2 persists and drains workflow event envelopes after commit.
 <div class="pb"></div>
 
 # 11. Interactions between M1 and the other members
@@ -1066,7 +1066,7 @@ Keep the same port methods. Implement `HttpMentorClient(MentorPort)` in `apps/wo
 ## 11.8 Failure handling
 
 - Any port call is wrapped by a gateway that catches `UpstreamUnavailable` and unexpected exceptions, logs with `request_id`, and returns `503 {"error": {"code": "upstream_unavailable", "message": "Mentor service is not available right now"}}` for write actions, or a degraded response for aggregate reads (`"degraded": ["artifacts"]`).
-- Port calls have a soft timeout of 30 s for `send_message` and 5 s for reads when run via HTTP; in-process calls rely on M2's own timeouts (TODO(M2): [INT-001] state worst-case latency).
+- In-process Gemini generation requests use a 60-second timeout and one SDK retry. The M2 adapter surfaces a bounded provider error detail with its API key redacted; other in-process port calls have no external LLM request.
 - The UI shows an inline retry button, never a blank panel.
 <div class="pb"></div>
 
