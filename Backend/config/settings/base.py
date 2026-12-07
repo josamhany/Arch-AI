@@ -98,6 +98,7 @@ INSTALLED_APPS = [
     "apps.gamification.apps.GamificationConfig",
     "apps.instructor.apps.InstructorConfig",
     "apps.orchestration.apps.OrchestrationConfig",
+    "apps.intelligence.apps.IntelligenceConfig",
     "apps.engineering.apps.EngineeringConfig",
 ]
 
