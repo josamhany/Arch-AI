@@ -1,0 +1,286 @@
+{
+  "_metadata": {
+    "status": "draft",
+    "schema_version": "0.1-draft",
+    "created_at": "2026-12-05",
+    "record_count": 9,
+    "source_of_truth": "M3_Knowledge_Base_Preparation.xlsx / Knowledge Domains"
+  },
+  "domains": [
+    {
+      "domain_id": "D01",
+      "domain_name": "Project Discovery & Requirements",
+      "priority": "P0",
+      "topics": [
+        "Problem framing",
+        "stakeholder/user identification",
+        "personas",
+        "use cases",
+        "functional vs non-functional requirements",
+        "constraints",
+        "assumptions",
+        "risks",
+        "MVP scope",
+        "acceptance criteria",
+        "prioritization"
+      ],
+      "project_evidence": "Proposal stages 1-2; project discovery and requirements",
+      "knowledge_base_design_note": "Must cover the Tech Lead's ability to question and validate project scope",
+      "approved_source_families": [
+        "Official SEBoK",
+        "IREB CPRE Foundation syllabus (confirm edition)"
+      ],
+      "scope": "Core",
+      "curated_document_count": 4,
+      "curation_status": "curated_documents_exist"
+    },
+    {
+      "domain_id": "D02",
+      "domain_name": "Software Architecture & Design",
+      "priority": "P0",
+      "topics": [
+        "Architecture drivers",
+        "quality attributes",
+        "monolith vs microservices vs serverless",
+        "modular monolith",
+        "service boundaries",
+        "coupling/cohesion",
+        "scalability",
+        "reliability",
+        "maintainability",
+        "architecture decision records",
+        "trade-offs"
+      ],
+      "project_evidence": "Proposal Stage 3; current repository is a Django modular monolith",
+      "knowledge_base_design_note": "Explain options and trade-offs; do not prescribe one pattern without context",
+      "approved_source_families": [
+        "AWS Architecture Center",
+        "Microsoft Azure Architecture Center",
+        "SEI resources"
+      ],
+      "scope": "Core",
+      "curated_document_count": 5,
+      "curation_status": "curated_documents_exist"
+    },
+    {
+      "domain_id": "D03",
+      "domain_name": "Data & Database Engineering",
+      "priority": "P0",
+      "topics": [
+        "Relational vs document databases",
+        "entity relationships",
+        "keys",
+        "normalization",
+        "transactions/ACID",
+        "indexes",
+        "query planning",
+        "migrations",
+        "PostgreSQL",
+        "JSONB",
+        "vector data",
+        "pgvector",
+        "backup/restore",
+        "data lifecycle"
+      ],
+      "project_evidence": "Proposal Stage 4; repository uses PostgreSQL; INT-012 pgvector decision",
+      "knowledge_base_design_note": "Must distinguish general database concepts from project-specific PostgreSQL implementation",
+      "approved_source_families": [
+        "PostgreSQL official docs",
+        "pgvector official repository"
+      ],
+      "scope": "Core",
+      "curated_document_count": 5,
+      "curation_status": "curated_documents_exist"
+    },
+    {
+      "domain_id": "D04",
+      "domain_name": "AI/ML Product Integration & RAG",
+      "priority": "P0",
+      "topics": [
+        "Model/API selection",
+        "inference paths",
+        "embeddings",
+        "tokenization basics",
+        "chunking",
+        "metadata",
+        "vector/hybrid retrieval",
+        "reranking",
+        "context assembly",
+        "prompt/version management",
+        "hallucination",
+        "citations",
+        "fallback",
+        "latency/cost",
+        "evaluation",
+        "privacy"
+      ],
+      "project_evidence": "Proposal Stage 5; M3 owns knowledge and intelligence; INT-003 KnowledgePort",
+      "knowledge_base_design_note": "Prioritize RAG and integration, not foundation-model training",
+      "approved_source_families": [
+        "OWASP LLM Top 10",
+        "Ragas docs",
+        "provider-neutral RAG concepts",
+        "pgvector hybrid search"
+      ],
+      "scope": "Core",
+      "curated_document_count": 5,
+      "curation_status": "curated_documents_exist"
+    },
+    {
+      "domain_id": "D05",
+      "domain_name": "Backend Engineering & API Design",
+      "priority": "P0",
+      "topics": [
+        "HTTP",
+        "REST",
+        "resource modeling",
+        "status codes",
+        "serializers/validation",
+        "authentication vs authorization",
+        "sessions",
+        "CSRF",
+        "pagination",
+        "filtering",
+        "error contracts",
+        "API versioning",
+        "idempotency",
+        "background jobs",
+        "caching",
+        "Django",
+        "DRF"
+      ],
+      "project_evidence": "Proposal Stage 6; actual backend is Django + DRF",
+      "knowledge_base_design_note": "Use Django/DRF as primary examples; FastAPI only for comparison",
+      "approved_source_families": [
+        "Django docs 5.2",
+        "DRF docs",
+        "MDN HTTP"
+      ],
+      "scope": "Core",
+      "curated_document_count": 5,
+      "curation_status": "curated_documents_exist"
+    },
+    {
+      "domain_id": "D06",
+      "domain_name": "Frontend & User Experience",
+      "priority": "P1",
+      "topics": [
+        "User flows",
+        "information architecture",
+        "accessibility",
+        "semantic HTML",
+        "CSS",
+        "JavaScript modules",
+        "API integration",
+        "client state",
+        "loading/empty/error states",
+        "forms",
+        "responsive design",
+        "usability"
+      ],
+      "project_evidence": "Proposal Stage 7; actual frontend uses Django Templates + Vanilla JS",
+      "knowledge_base_design_note": "Do not teach React as if it were the current repository stack; keep as comparative/optional",
+      "approved_source_families": [
+        "MDN Web Docs",
+        "W3C WCAG 2.2"
+      ],
+      "scope": "Core + optional",
+      "curated_document_count": 3,
+      "curation_status": "draft_documents_exist"
+    },
+    {
+      "domain_id": "D07",
+      "domain_name": "Security, Privacy & Responsible AI",
+      "priority": "P0",
+      "topics": [
+        "Threat modeling",
+        "access control",
+        "authentication",
+        "secrets",
+        "input validation",
+        "injection",
+        "file upload security",
+        "data isolation",
+        "encryption",
+        "logging",
+        "privacy",
+        "prompt injection",
+        "sensitive data disclosure",
+        "supply-chain risks"
+      ],
+      "project_evidence": "Proposal Stage 8; project requires privacy, safety and academic integrity",
+      "knowledge_base_design_note": "Include both conventional web security and LLM-specific risks",
+      "approved_source_families": [
+        "OWASP Top 10 2025",
+        "OWASP API Security Top 10",
+        "OWASP ASVS 5.0",
+        "OWASP LLM Top 10 2025"
+      ],
+      "scope": "Core",
+      "curated_document_count": 5,
+      "curation_status": "curated_documents_exist"
+    },
+    {
+      "domain_id": "D08",
+      "domain_name": "Testing, QA & Evaluation",
+      "priority": "P0",
+      "topics": [
+        "Unit/integration/API/end-to-end tests",
+        "test doubles",
+        "fixtures",
+        "test data",
+        "coverage",
+        "regression",
+        "acceptance criteria",
+        "retrieval precision/recall/MRR",
+        "faithfulness",
+        "answer relevance",
+        "robustness",
+        "evaluation datasets"
+      ],
+      "project_evidence": "Proposal Stage 8; M3 evaluation responsibility; backend uses pytest",
+      "knowledge_base_design_note": "Separate retrieval metrics from generated-answer metrics; avoid one aggregate score without explanation",
+      "approved_source_families": [
+        "pytest docs",
+        "Ragas evaluation docs",
+        "OWASP ASVS"
+      ],
+      "scope": "Core",
+      "curated_document_count": 7,
+      "curation_status": "curated_documents_exist"
+    },
+    {
+      "domain_id": "D09",
+      "domain_name": "DevOps, Cloud & Operations",
+      "priority": "P1",
+      "topics": [
+        "Environment configuration",
+        "Docker",
+        "Compose",
+        "CI/CD",
+        "Git workflows",
+        "deployment",
+        "secrets",
+        "observability",
+        "structured logs",
+        "metrics",
+        "tracing",
+        "health checks",
+        "backups",
+        "rollback",
+        "scaling",
+        "cost management"
+      ],
+      "project_evidence": "Proposal Stage 9; deployment and monitoring are in full product scope",
+      "knowledge_base_design_note": "MVP should focus on reproducible Docker/CI and one deployment path",
+      "approved_source_families": [
+        "Docker docs",
+        "GitHub Actions docs",
+        "Kubernetes docs (advanced/reference)"
+      ],
+      "scope": "Core + advanced",
+      "curated_document_count": 3,
+      "curation_status": "draft_documents_exist"
+    }
+  ]
+}

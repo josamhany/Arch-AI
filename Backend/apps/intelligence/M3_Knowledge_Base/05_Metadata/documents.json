@@ -1,0 +1,1640 @@
+{
+  "_metadata": {
+    "status": "draft",
+    "schema_version": "0.1-draft",
+    "created_at": "2026-12-05",
+    "record_count": 42,
+    "source_of_truth": "03_Curated_Knowledge/**/D*-PILOT-*.md",
+    "updated_at": "2026-12-07"
+  },
+  "documents": [
+    {
+      "document_id": "D01-PILOT-01",
+      "domain_id": "D01",
+      "domain_name": "Project Discovery & Requirements",
+      "title": "Problem framing and stakeholders",
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_urls": [
+        "https://sebokwiki.org/wiki/Business_or_Mission_Analysis",
+        "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=33",
+        "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=32",
+        "https://sebokwiki.org/wiki/Stakeholder_Needs_Definition"
+      ],
+      "publishers": [
+        "IREB",
+        "SEBoK Editorial Board / BKCASE; Stevens Institute of Technology; INCOSE"
+      ],
+      "source_versions": {
+        "S01": "IREB CPRE Foundation Level syllabus v3.3.0 (2026-04-01)",
+        "S02": "SEBoK online v2.15 (released 2026-11; official page dates vary)"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Problem framing and stakeholders"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "needs_review",
+      "license_note": "Original synthesis; link/cite only. IREB reuse beyond citation is unverified. SEBoK original items are CC BY-NC-SA 3.0; third-party items may be excluded/restricted and compilation terms differ. No passages, figures, or third-party materials reproduced.",
+      "path": "03_Curated_Knowledge/D01_Project_Discovery/D01-PILOT-01_PROBLEM_FRAMING_AND_STAKEHOLDERS.md"
+    },
+    {
+      "document_id": "D01-PILOT-02",
+      "domain_id": "D01",
+      "domain_name": "Project Discovery & Requirements",
+      "title": "Requirement elicitation and quality",
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_urls": [
+        "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=33",
+        "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=29",
+        "https://sebokwiki.org/wiki/System_Requirements_Definition",
+        "https://sebokwiki.org/wiki/Requirements_Management"
+      ],
+      "publishers": [
+        "IREB",
+        "SEBoK Editorial Board / BKCASE; Stevens Institute of Technology; INCOSE"
+      ],
+      "source_versions": {
+        "S01": "IREB CPRE Foundation Level syllabus v3.3.0 (2026-04-01)",
+        "S02": "SEBoK online v2.15 (released 2026-11; official page dates vary)"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Requirement elicitation and quality"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "needs_review",
+      "license_note": "Original synthesis; link/cite only. IREB reuse beyond citation is unverified. SEBoK original items are CC BY-NC-SA 3.0; third-party items may be excluded/restricted and compilation terms differ. No passages, figures, or third-party materials reproduced.",
+      "path": "03_Curated_Knowledge/D01_Project_Discovery/D01-PILOT-02_REQUIREMENT_ELICITATION_AND_QUALITY.md"
+    },
+    {
+      "document_id": "D01-PILOT-03",
+      "domain_id": "D01",
+      "domain_name": "Project Discovery & Requirements",
+      "title": "Validate requirements and define acceptance",
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_urls": [
+        "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=35",
+        "https://sebokwiki.org/wiki/Stakeholder_Needs_Definition",
+        "https://sebokwiki.org/wiki/System_Requirements_Definition"
+      ],
+      "publishers": [
+        "IREB",
+        "SEBoK Editorial Board / BKCASE; Stevens Institute of Technology; INCOSE"
+      ],
+      "source_versions": {
+        "S01": "IREB CPRE Foundation Level syllabus v3.3.0 (2026-04-01)",
+        "S02": "SEBoK online v2.15 (released 2026-11; official page dates vary)"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Validate requirements and define acceptance"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "needs_review",
+      "license_note": "Original synthesis; link/cite only. IREB reuse beyond citation is unverified. SEBoK original items are CC BY-NC-SA 3.0; third-party items may be excluded/restricted and compilation terms differ. No passages, figures, or third-party materials reproduced.",
+      "path": "03_Curated_Knowledge/D01_Project_Discovery/D01-PILOT-03_VALIDATION_AND_ACCEPTANCE.md"
+    },
+    {
+      "document_id": "D01-PILOT-04",
+      "domain_id": "D01",
+      "domain_name": "Project Discovery & Requirements",
+      "title": "Scope, prioritization, and change",
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_urls": [
+        "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=44",
+        "https://sebokwiki.org/wiki/Stakeholder_Needs_Definition",
+        "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf#page=41",
+        "https://sebokwiki.org/wiki/Requirements_Management"
+      ],
+      "publishers": [
+        "IREB",
+        "SEBoK Editorial Board / BKCASE; Stevens Institute of Technology; INCOSE"
+      ],
+      "source_versions": {
+        "S01": "IREB CPRE Foundation Level syllabus v3.3.0 (2026-04-01)",
+        "S02": "SEBoK online v2.15 (released 2026-11; official page dates vary)"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Scope, prioritization, and change"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "needs_review",
+      "license_note": "Original synthesis; link/cite only. IREB reuse beyond citation is unverified. SEBoK original items are CC BY-NC-SA 3.0; third-party items may be excluded/restricted and compilation terms differ. No passages, figures, or third-party materials reproduced.",
+      "path": "03_Curated_Knowledge/D01_Project_Discovery/D01-PILOT-04_SCOPE_PRIORITIZATION_AND_CHANGE.md"
+    },
+    {
+      "document_id": "D02-PILOT-01",
+      "domain_id": "D02",
+      "domain_name": "Software Architecture & Design",
+      "title": "Architecture drivers and quality attributes",
+      "source_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "source_urls": [
+        "https://www.sei.cmu.edu/software-architecture/",
+        "https://www.sei.cmu.edu/library/file_redirect/1998_005_001_16646.pdf#page=12",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html",
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/#architecture-styles-as-constraints",
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns/#select-a-pattern",
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/",
+        "https://www.sei.cmu.edu/library/file_redirect/1998_005_001_16646.pdf#page=14"
+      ],
+      "publishers": [
+        "Amazon Web Services",
+        "Carnegie Mellon University Software Engineering Institute",
+        "Microsoft"
+      ],
+      "source_versions": {
+        "S03": "AWS Well-Architected Framework; updated 2026-11-16",
+        "S04": "Microsoft Azure Architecture Center; living documentation",
+        "S05": "SEI Software Architecture resources; ATAM report CMU/SEI-98-TR-008 (1998-07-01)"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Architecture drivers and quality attributes"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "needs_review",
+      "license_note": "Original wording; cite/link only. AWS and Microsoft documentation terms apply; blanket reuse licenses were not verified. SEI terms vary by report. No passages copied.",
+      "path": "03_Curated_Knowledge/D02_Software_Architecture/D02-PILOT-01_ARCHITECTURE_DRIVERS.md"
+    },
+    {
+      "document_id": "D02-PILOT-02",
+      "domain_id": "D02",
+      "domain_name": "Software Architecture & Design",
+      "title": "Comparing architecture styles",
+      "source_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "source_urls": [
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/",
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/#n-tier",
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/#web-queue-worker",
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/#microservices",
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/#event-driven-architecture",
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/#architecture-styles-as-constraints",
+        "https://www.sei.cmu.edu/library/file_redirect/1998_005_001_16646.pdf#page=14",
+        "https://aws.amazon.com/architecture/",
+        "https://www.sei.cmu.edu/software-architecture/",
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/#consider-challenges-and-benefits",
+        "https://learn.microsoft.com/en-us/azure/architecture/"
+      ],
+      "publishers": [
+        "Amazon Web Services",
+        "Carnegie Mellon University Software Engineering Institute",
+        "Microsoft"
+      ],
+      "source_versions": {
+        "S03": "AWS Well-Architected Framework; updated 2026-11-16",
+        "S04": "Microsoft Azure Architecture Center; living documentation",
+        "S05": "SEI Software Architecture resources; ATAM report CMU/SEI-98-TR-008 (1998-07-01)"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Comparing architecture styles"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "needs_review",
+      "license_note": "Original wording; cite/link only. AWS and Microsoft documentation terms apply; blanket reuse licenses were not verified. SEI terms vary by report. No passages copied.",
+      "path": "03_Curated_Knowledge/D02_Software_Architecture/D02-PILOT-02_ARCHITECTURE_STYLES.md"
+    },
+    {
+      "document_id": "D02-PILOT-03",
+      "domain_id": "D02",
+      "domain_name": "Software Architecture & Design",
+      "title": "Boundaries and dependencies",
+      "source_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "source_urls": [
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/#microservices",
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/#n-tier",
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/#event-driven-architecture",
+        "https://www.sei.cmu.edu/software-architecture/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html",
+        "https://aws.amazon.com/architecture/",
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/",
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/#architecture-styles-as-constraints",
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/#consider-challenges-and-benefits"
+      ],
+      "publishers": [
+        "Amazon Web Services",
+        "Carnegie Mellon University Software Engineering Institute",
+        "Microsoft"
+      ],
+      "source_versions": {
+        "S03": "AWS Well-Architected Framework; updated 2026-11-16",
+        "S04": "Microsoft Azure Architecture Center; living documentation",
+        "S05": "SEI Software Architecture resources; ATAM report CMU/SEI-98-TR-008 (1998-07-01)"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Boundaries and dependencies"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "needs_review",
+      "license_note": "Original wording; cite/link only. AWS and Microsoft documentation terms apply; blanket reuse licenses were not verified. SEI terms vary by report. No passages copied.",
+      "path": "03_Curated_Knowledge/D02_Software_Architecture/D02-PILOT-03_BOUNDARIES_AND_DEPENDENCIES.md"
+    },
+    {
+      "document_id": "D02-PILOT-04",
+      "domain_id": "D02",
+      "domain_name": "Software Architecture & Design",
+      "title": "Quality trade-offs",
+      "source_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "source_urls": [
+        "https://www.sei.cmu.edu/library/file_redirect/1998_005_001_16646.pdf#page=14",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html",
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns/",
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns/#select-a-pattern",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html#architecture-evolutionary",
+        "https://www.sei.cmu.edu/software-architecture/"
+      ],
+      "publishers": [
+        "Amazon Web Services",
+        "Carnegie Mellon University Software Engineering Institute",
+        "Microsoft"
+      ],
+      "source_versions": {
+        "S03": "AWS Well-Architected Framework; updated 2026-11-16",
+        "S04": "Microsoft Azure Architecture Center; living documentation",
+        "S05": "SEI Software Architecture resources; ATAM report CMU/SEI-98-TR-008 (1998-07-01)"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Quality trade-offs"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "needs_review",
+      "license_note": "Original wording; cite/link only. AWS and Microsoft documentation terms apply; blanket reuse licenses were not verified. SEI terms vary by report. No passages copied.",
+      "path": "03_Curated_Knowledge/D02_Software_Architecture/D02-PILOT-04_QUALITY_TRADEOFFS.md"
+    },
+    {
+      "document_id": "D02-PILOT-05",
+      "domain_id": "D02",
+      "domain_name": "Software Architecture & Design",
+      "title": "Architecture decisions and evolution",
+      "source_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "source_urls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html#architecture-governance",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html#architecture-evolutionary",
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/#architecture-styles-as-constraints",
+        "https://www.sei.cmu.edu/software-architecture/",
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/",
+        "https://www.sei.cmu.edu/library/file_redirect/1998_005_001_16646.pdf#page=14"
+      ],
+      "publishers": [
+        "Amazon Web Services",
+        "Carnegie Mellon University Software Engineering Institute",
+        "Microsoft"
+      ],
+      "source_versions": {
+        "S03": "AWS Well-Architected Framework; updated 2026-11-16",
+        "S04": "Microsoft Azure Architecture Center; living documentation",
+        "S05": "SEI Software Architecture resources; ATAM report CMU/SEI-98-TR-008 (1998-07-01)"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Architecture decisions and evolution"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "needs_review",
+      "license_note": "Original wording; cite/link only. AWS and Microsoft documentation terms apply; blanket reuse licenses were not verified. SEI terms vary by report. No passages copied.",
+      "path": "03_Curated_Knowledge/D02_Software_Architecture/D02-PILOT-05_DECISIONS_AND_EVOLUTION.md"
+    },
+    {
+      "document_id": "D03-PILOT-01",
+      "domain_id": "D03",
+      "domain_name": "Data & Database Engineering",
+      "title": "Relational tables, keys, and constraints",
+      "source_ids": [
+        "S06"
+      ],
+      "source_urls": [
+        "https://www.postgresql.org/docs/15/ddl-basics.html",
+        "https://www.postgresql.org/docs/15/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS",
+        "https://www.postgresql.org/docs/15/ddl-constraints.html#DDL-CONSTRAINTS-FK",
+        "https://www.postgresql.org/docs/15/ddl-schemas.html",
+        "https://www.postgresql.org/docs/15/ddl-constraints.html"
+      ],
+      "publishers": [
+        "PostgreSQL Global Development Group"
+      ],
+      "source_versions": {
+        "S06": "PostgreSQL 15 manual; 15.20 listed as current minor at catalog review; ArchAI server major unconfirmed"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Relational tables, keys, and constraints"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording; cite/link only. PostgreSQL documentation legal notice permits reuse subject to retaining notices; no source text reproduced.",
+      "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-01_RELATIONAL_MODELING.md"
+    },
+    {
+      "document_id": "D03-PILOT-02",
+      "domain_id": "D03",
+      "domain_name": "Data & Database Engineering",
+      "title": "Transactions and concurrent work",
+      "source_ids": [
+        "S06"
+      ],
+      "source_urls": [
+        "https://www.postgresql.org/docs/15/tutorial-transactions.html",
+        "https://www.postgresql.org/docs/15/transaction-iso.html",
+        "https://www.postgresql.org/docs/15/mvcc-serialization-failure-handling.html",
+        "https://www.postgresql.org/docs/15/explicit-locking.html#LOCKING-DEADLOCKS",
+        "https://www.postgresql.org/docs/15/mvcc.html"
+      ],
+      "publishers": [
+        "PostgreSQL Global Development Group"
+      ],
+      "source_versions": {
+        "S06": "PostgreSQL 15 manual; 15.20 listed as current minor at catalog review; ArchAI server major unconfirmed"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Transactions and concurrent work"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording; cite/link only. PostgreSQL documentation legal notice permits reuse subject to retaining notices; no source text reproduced.",
+      "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-02_TRANSACTIONS_AND_CONCURRENCY.md"
+    },
+    {
+      "document_id": "D03-PILOT-03",
+      "domain_id": "D03",
+      "domain_name": "Data & Database Engineering",
+      "title": "Indexes and query plans",
+      "source_ids": [
+        "S06",
+        "S07"
+      ],
+      "source_urls": [
+        "https://www.postgresql.org/docs/15/indexes.html",
+        "https://www.postgresql.org/docs/15/indexes-types.html",
+        "https://www.postgresql.org/docs/15/indexes-examine.html",
+        "https://www.postgresql.org/docs/15/sql-explain.html",
+        "https://github.com/pgvector/pgvector/tree/v0.8.7#indexing",
+        "https://www.postgresql.org/docs/15/using-explain.html"
+      ],
+      "publishers": [
+        "PostgreSQL Global Development Group",
+        "pgvector maintainers"
+      ],
+      "source_versions": {
+        "S06": "PostgreSQL 15 manual; 15.20 listed as current minor at catalog review; ArchAI server major unconfirmed",
+        "S07": "pgvector v0.8.7 (released 2026-10-01); 0.9.0 was marked unreleased in catalog"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Indexes and query plans"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording; cite/link only. PostgreSQL legal notice permits reuse with notices retained; pgvector is MIT-licensed and notices must be retained if reused. No source text reproduced.",
+      "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-03_INDEXES_AND_QUERY_PLANS.md"
+    },
+    {
+      "document_id": "D03-PILOT-04",
+      "domain_id": "D03",
+      "domain_name": "Data & Database Engineering",
+      "title": "JSONB and vector data in PostgreSQL",
+      "source_ids": [
+        "S06",
+        "S07"
+      ],
+      "source_urls": [
+        "https://www.postgresql.org/docs/15/datatype-json.html",
+        "https://www.postgresql.org/docs/15/datatype-json.html#JSON-INDEXING",
+        "https://github.com/pgvector/pgvector/tree/v0.8.7",
+        "https://github.com/pgvector/pgvector/tree/v0.8.7#indexing"
+      ],
+      "publishers": [
+        "PostgreSQL Global Development Group",
+        "pgvector maintainers"
+      ],
+      "source_versions": {
+        "S06": "PostgreSQL 15 manual; 15.20 listed as current minor at catalog review; ArchAI server major unconfirmed",
+        "S07": "pgvector v0.8.7 (released 2026-10-01); 0.9.0 was marked unreleased in catalog"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "JSONB and vector data in PostgreSQL"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording; cite/link only. PostgreSQL legal notice permits reuse with notices retained; pgvector is MIT-licensed and notices must be retained if reused. No source text reproduced.",
+      "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-04_JSONB_AND_VECTOR_DATA.md"
+    },
+    {
+      "document_id": "D03-PILOT-05",
+      "domain_id": "D03",
+      "domain_name": "Data & Database Engineering",
+      "title": "Backups, migrations, and data lifecycle",
+      "source_ids": [
+        "S06"
+      ],
+      "source_urls": [
+        "https://www.postgresql.org/docs/15/backup.html",
+        "https://www.postgresql.org/docs/15/continuous-archiving.html"
+      ],
+      "publishers": [
+        "PostgreSQL Global Development Group"
+      ],
+      "source_versions": {
+        "S06": "PostgreSQL 15 manual; 15.20 listed as current minor at catalog review; ArchAI server major unconfirmed"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Backups, migrations, and data lifecycle"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording; cite/link only. PostgreSQL documentation legal notice permits reuse subject to retaining notices; no source text reproduced.",
+      "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-05_BACKUPS_MIGRATIONS_LIFECYCLE.md"
+    },
+    {
+      "document_id": "D04-PILOT-01",
+      "domain_id": "D04",
+      "domain_name": "AI/ML Product Integration & RAG",
+      "title": "RAG basics",
+      "source_ids": [
+        "S21",
+        "S22",
+        "S15",
+        "S17",
+        "S26"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2005.11401v4#S2",
+        "https://arxiv.org/html/2407.13193v4#S2",
+        "https://arxiv.org/html/2407.13193v4#S3.SS1",
+        "https://arxiv.org/html/2407.13193v4#S3.SS2",
+        "https://arxiv.org/html/2407.13193v4#S5.SS1",
+        "https://arxiv.org/html/2407.13193v4#S7.SS1",
+        "https://developers.llamaindex.ai/python/framework/module_guides/loading/node_parsers/",
+        "https://arxiv.org/html/2407.13193v4#S5",
+        "https://docs.ragas.io/en/stable/concepts/metrics/",
+        "https://arxiv.org/html/2407.13193v4#S7",
+        "https://arxiv.org/html/2005.11401v4#S6",
+        "https://genai.owasp.org/top-10-for-llm-applications-2026/",
+        "https://arxiv.org/html/2407.13193v4"
+      ],
+      "publishers": [
+        "LlamaIndex project",
+        "OWASP Gen AI Security Project",
+        "Patrick Lewis et al.; arXiv; NeurIPS 2020",
+        "Ragas maintainers / project",
+        "Shangyu Wu et al.; arXiv; accepted by Artificial Intelligence Review"
+      ],
+      "source_versions": {
+        "S21": "arXiv v4, revised 2026-05-19",
+        "S22": "arXiv v4, revised 2021-04-12; NeurIPS 2020",
+        "S15": "OWASP Top 10 for LLM Applications 2026 edition",
+        "S17": "Ragas stable documentation, rolling/unpinned",
+        "S26": "LlamaIndex living documentation; package/docs release unpinned"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-04",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "RAG basics"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "needs_review",
+      "license_note": "Original wording; link/cite only. S21's arXiv item is CC BY 4.0; S22 has no general reuse grant verified; S15 states CC BY-SA 4.0 unless otherwise specified; S17 and S26 documentation reuse licenses unverified. No passages copied.",
+      "path": "03_Curated_Knowledge/D04_AI_ML_RAG/D04-PILOT-01_RAG_BASICS.md"
+    },
+    {
+      "document_id": "D04-PILOT-02",
+      "domain_id": "D04",
+      "domain_name": "AI/ML Product Integration & RAG",
+      "title": "Chunking for retrieval",
+      "source_ids": [
+        "S21",
+        "S25",
+        "S26"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2407.13193v4#S3.SS1",
+        "https://developers.llamaindex.ai/python/framework/module_guides/loading/node_parsers/",
+        "https://aclanthology.org/2025.findings-naacl.114/",
+        "https://developers.llamaindex.ai/python/framework/module_guides/loading/node_parsers/#standalone-usage",
+        "https://arxiv.org/html/2407.13193v4#S7"
+      ],
+      "publishers": [
+        "LlamaIndex project",
+        "Renyi Qu; Ruixuan Tu; Forrest Sheng Bao; Association for Computational Linguistics",
+        "Shangyu Wu et al.; arXiv; accepted by Artificial Intelligence Review"
+      ],
+      "source_versions": {
+        "S21": "arXiv v4, revised 2026-05-19",
+        "S25": "Findings of NAACL 2025, April 2025, pp. 2155–2177",
+        "S26": "LlamaIndex living documentation; package/docs release unpinned"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-04",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Chunking for retrieval"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "needs_review",
+      "license_note": "Original wording; links and citations only. S21 item CC BY 4.0; S25 ACL paper CC BY 4.0; S26 documentation license unverified. No source passages or code copied.",
+      "path": "03_Curated_Knowledge/D04_AI_ML_RAG/D04-PILOT-02_CHUNKING.md"
+    },
+    {
+      "document_id": "D04-PILOT-03",
+      "domain_id": "D04",
+      "domain_name": "AI/ML Product Integration & RAG",
+      "title": "Embeddings for retrieval",
+      "source_ids": [
+        "S07",
+        "S21",
+        "S27",
+        "S28"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2407.13193v4#S3.SS1",
+        "https://sbert.net/docs/sentence_transformer/usage/usage.html",
+        "https://aclanthology.org/2023.eacl-main.148/",
+        "https://github.com/pgvector/pgvector#querying",
+        "https://github.com/pgvector/pgvector#indexing",
+        "https://github.com/pgvector/pgvector",
+        "https://github.com/pgvector/pgvector/tree/v0.8.7"
+      ],
+      "publishers": [
+        "Niklas Muennighoff; Nouamane Tazi; Loic Magne; Nils Reimers; Association for Computational Linguistics",
+        "Sentence Transformers project / Hugging Face",
+        "Shangyu Wu et al.; arXiv; accepted by Artificial Intelligence Review",
+        "pgvector maintainers"
+      ],
+      "source_versions": {
+        "S07": "pgvector v0.8.7 (2026-10-01)",
+        "S21": "arXiv v4, revised 2026-05-19",
+        "S27": "EACL 2023, May 2023, pp. 2014–2037",
+        "S28": "Sentence Transformers living documentation; release unpinned"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-04",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Embeddings for retrieval"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "needs_review",
+      "license_note": "Original wording; links/citations only. S07 MIT; S21 and S27 ACL/arXiv paper items CC BY 4.0; associated benchmark data/models have separate terms; S28 docs and model licenses unverified. No model or dataset downloaded.",
+      "path": "03_Curated_Knowledge/D04_AI_ML_RAG/D04-PILOT-03_EMBEDDINGS.md"
+    },
+    {
+      "document_id": "D04-PILOT-04",
+      "domain_id": "D04",
+      "domain_name": "AI/ML Product Integration & RAG",
+      "title": "Hybrid retrieval",
+      "source_ids": [
+        "S07",
+        "S21",
+        "S24",
+        "S29"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2407.13193v4#S3.SS1",
+        "https://arxiv.org/html/2407.13193v4#S4.SS6",
+        "https://learn.microsoft.com/en-us/azure/search/hybrid-search-how-to-query",
+        "https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking",
+        "https://arxiv.org/abs/2104.08663",
+        "https://github.com/pgvector/pgvector#indexing",
+        "https://arxiv.org/html/2407.13193v4#S7.SS1",
+        "https://arxiv.org/html/2407.13193v4#S4",
+        "https://github.com/pgvector/pgvector/tree/v0.8.7"
+      ],
+      "publishers": [
+        "Microsoft Learn / Microsoft Azure AI Search",
+        "Nandan Thakur et al.; arXiv; NeurIPS 2021 Dataset and Benchmark Track",
+        "Shangyu Wu et al.; arXiv; accepted by Artificial Intelligence Review",
+        "pgvector maintainers"
+      ],
+      "source_versions": {
+        "S07": "pgvector v0.8.7 (2026-10-01)",
+        "S21": "arXiv v4, revised 2026-05-19",
+        "S24": "arXiv v4, revised 2021-10-21; NeurIPS 2021",
+        "S29": "Microsoft Learn living docs; API version not pinned"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-04",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Hybrid retrieval"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "needs_review",
+      "license_note": "Original wording; links/citations only. S07 MIT; S21 item CC BY 4.0; S24 paper CC BY-SA 4.0 with dataset-specific licenses; S29 exact docs/sample reuse terms unverified. No code or data copied.",
+      "path": "03_Curated_Knowledge/D04_AI_ML_RAG/D04-PILOT-04_HYBRID_RETRIEVAL.md"
+    },
+    {
+      "document_id": "D04-PILOT-05",
+      "domain_id": "D04",
+      "domain_name": "AI/ML Product Integration & RAG",
+      "title": "Citations and grounding",
+      "source_ids": [
+        "S15",
+        "S17",
+        "S21",
+        "S22",
+        "S23",
+        "S26"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2407.13193v4#S5",
+        "https://arxiv.org/html/2407.13193v4#S7.SS1",
+        "https://arxiv.org/html/2407.13193v4#S5.SS4",
+        "https://docs.ragas.io/en/stable/concepts/metrics/",
+        "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/",
+        "https://developers.llamaindex.ai/python/framework/module_guides/loading/node_parsers/",
+        "https://arxiv.org/html/2407.13193v4#S9",
+        "https://arxiv.org/html/2407.13193v4#S7.SS2",
+        "https://genai.owasp.org/top-10-for-llm-applications-2026/",
+        "https://doi.org/10.6028/NIST.AI.600-1",
+        "https://arxiv.org/html/2005.11401v4"
+      ],
+      "publishers": [
+        "LlamaIndex project",
+        "National Institute of Standards and Technology (NIST)",
+        "OWASP Gen AI Security Project",
+        "Patrick Lewis et al.; arXiv; NeurIPS 2020",
+        "Ragas maintainers / project",
+        "Shangyu Wu et al.; arXiv; accepted by Artificial Intelligence Review"
+      ],
+      "source_versions": {
+        "S15": "OWASP Top 10 for LLM Applications 2026 edition",
+        "S17": "Ragas stable documentation, rolling/unpinned",
+        "S21": "arXiv v4, revised 2026-05-19",
+        "S22": "arXiv v4, revised 2021-04-12; NeurIPS 2020",
+        "S23": "NIST AI 600-1, published 2024-07-26",
+        "S26": "LlamaIndex living documentation; package/docs release unpinned"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-04",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Citations and grounding"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "needs_review",
+      "license_note": "Original wording; links/citations only. S15 states CC BY-SA 4.0 unless otherwise specified; S17 docs license unverified; S21 item CC BY 4.0; S22 no general reuse grant verified; S23 NIST public-information exceptions apply; S26 documentation license unverified. No source passages copied.",
+      "path": "03_Curated_Knowledge/D04_AI_ML_RAG/D04-PILOT-05_CITATIONS_AND_GROUNDING.md"
+    },
+    {
+      "document_id": "D05-PILOT-01",
+      "domain_id": "D05",
+      "domain_name": "Backend Engineering & API Design",
+      "title": "Django models and migrations",
+      "source_ids": [
+        "S08"
+      ],
+      "source_urls": [
+        "https://docs.djangoproject.com/en/5.2/topics/db/models/#fields",
+        "https://docs.djangoproject.com/en/5.2/topics/db/models/#relationships",
+        "https://docs.djangoproject.com/en/5.2/topics/migrations/#the-commands",
+        "https://docs.djangoproject.com/en/5.2/topics/migrations/#workflow",
+        "https://docs.djangoproject.com/en/5.2/topics/migrations/#dependencies",
+        "https://docs.djangoproject.com/en/5.2/topics/migrations/#migration-files",
+        "https://docs.djangoproject.com/en/5.2/topics/migrations/#data-migrations",
+        "https://docs.djangoproject.com/en/5.2/topics/migrations/#historical-models",
+        "https://docs.djangoproject.com/en/5.2/topics/migrations/#transactions",
+        "https://docs.djangoproject.com/en/5.2/topics/migrations/#reversing-migrations",
+        "https://docs.djangoproject.com/en/5.2/topics/db/models/",
+        "https://docs.djangoproject.com/en/5.2/topics/migrations/"
+      ],
+      "publishers": [
+        "Django Software Foundation"
+      ],
+      "source_versions": {
+        "S08": "Django 5.2 versioned documentation; matches the cataloged project requirement >=5.2,<5.3"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Django models and migrations"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording; cite/link only. Django software is BSD-licensed, but documentation reuse terms were not separately verified. No passages copied.",
+      "path": "03_Curated_Knowledge/D05_Backend_API/D05-PILOT-01_DJANGO_MODELS_AND_MIGRATIONS.md"
+    },
+    {
+      "document_id": "D05-PILOT-02",
+      "domain_id": "D05",
+      "domain_name": "Backend Engineering & API Design",
+      "title": "HTTP semantics for API endpoints",
+      "source_ids": [
+        "S10"
+      ],
+      "source_urls": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods#safe_idempotent_and_cacheable_request_methods",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/400",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/401",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+      ],
+      "publishers": [
+        "Mozilla and MDN contributors"
+      ],
+      "source_versions": {
+        "S10": "MDN Web Docs living documentation; accessed 2026-12-05"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "HTTP semantics for API endpoints"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording; cite/link only. MDN prose is generally CC BY-SA 2.5 or later unless a page states otherwise; code samples are CC0. No passages copied.",
+      "path": "03_Curated_Knowledge/D05_Backend_API/D05-PILOT-02_HTTP_AND_API_SEMANTICS.md"
+    },
+    {
+      "document_id": "D05-PILOT-03",
+      "domain_id": "D05",
+      "domain_name": "Backend Engineering & API Design",
+      "title": "Serialization, validation, and API errors",
+      "source_ids": [
+        "S09"
+      ],
+      "source_urls": [
+        "https://www.django-rest-framework.org/api-guide/serializers/#validation",
+        "https://www.django-rest-framework.org/api-guide/serializers/#object-level-validation",
+        "https://www.django-rest-framework.org/api-guide/serializers/#raising-an-exception-on-invalid-data",
+        "https://www.django-rest-framework.org/api-guide/exceptions/#exception-handling-in-rest-framework-views",
+        "https://www.django-rest-framework.org/api-guide/exceptions/#custom-exception-handling",
+        "https://www.django-rest-framework.org/api-guide/serializers/",
+        "https://www.django-rest-framework.org/api-guide/permissions/",
+        "https://www.django-rest-framework.org/api-guide/exceptions/"
+      ],
+      "publishers": [
+        "Encode OSS / DRF maintainers"
+      ],
+      "source_versions": {
+        "S09": "Django REST framework rolling documentation; the project requirement is >=3.15 and no exact dependency version is pinned in the catalog"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Serialization, validation, and API errors"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording; cite/link only. DRF documentation-site reuse terms were not independently verified. Version-specific details should be checked against the installed release. No passages copied.",
+      "path": "03_Curated_Knowledge/D05_Backend_API/D05-PILOT-03_SERIALIZATION_VALIDATION_ERRORS.md"
+    },
+    {
+      "document_id": "D05-PILOT-04",
+      "domain_id": "D05",
+      "domain_name": "Backend Engineering & API Design",
+      "title": "Authentication, authorization, and API security",
+      "source_ids": [
+        "S08",
+        "S09",
+        "S13"
+      ],
+      "source_urls": [
+        "https://www.django-rest-framework.org/api-guide/authentication/#how-authentication-is-determined",
+        "https://www.django-rest-framework.org/api-guide/permissions/#how-permissions-are-determined",
+        "https://www.django-rest-framework.org/api-guide/permissions/#object-level-permissions",
+        "https://www.django-rest-framework.org/api-guide/permissions/#limitations-of-object-level-permissions",
+        "https://docs.djangoproject.com/en/5.2/topics/security/#cross-site-request-forgery-csrf-protection",
+        "https://www.django-rest-framework.org/api-guide/authentication/#sessionauthentication",
+        "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/",
+        "https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/",
+        "https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/",
+        "https://api-security.owasp.org/editions/2023/en/0xa5-broken-function-level-authorization/",
+        "https://docs.djangoproject.com/en/5.2/topics/security/",
+        "https://www.django-rest-framework.org/api-guide/authentication/",
+        "https://www.django-rest-framework.org/api-guide/permissions/",
+        "https://api-security.owasp.org/editions/2023/en/0x11-t10/"
+      ],
+      "publishers": [
+        "Django Software Foundation",
+        "Encode OSS / DRF maintainers",
+        "OWASP API Security Project"
+      ],
+      "source_versions": {
+        "S08": "Django 5.2 versioned documentation; matches the cataloged project requirement >=5.2,<5.3",
+        "S09": "Django REST framework rolling documentation; exact installed version unpinned",
+        "S13": "OWASP API Security Top 10 2023 edition; cross-listed from D07"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Authentication, authorization, and API security"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording; cite/link only. Django and DRF documentation reuse terms were not separately verified. OWASP API Security documentation is CC BY-SA 4.0 per source catalog; attribute and preserve share-alike if adapting. No passages copied.",
+      "path": "03_Curated_Knowledge/D05_Backend_API/D05-PILOT-04_AUTHORIZATION_CSRF_API_SECURITY.md"
+    },
+    {
+      "document_id": "D05-PILOT-05",
+      "domain_id": "D05",
+      "domain_name": "Backend Engineering & API Design",
+      "title": "Pagination, filtering, and API versioning",
+      "source_ids": [
+        "S09",
+        "S10",
+        "S13"
+      ],
+      "source_urls": [
+        "https://www.django-rest-framework.org/api-guide/pagination/#pagenumberpagination",
+        "https://www.django-rest-framework.org/api-guide/filtering/#filtering-against-the-current-user",
+        "https://www.django-rest-framework.org/api-guide/permissions/#limitations-of-object-level-permissions",
+        "https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/",
+        "https://www.django-rest-framework.org/api-guide/versioning/#urlpathversioning",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods#safe_idempotent_and_cacheable_request_methods",
+        "https://www.django-rest-framework.org/api-guide/pagination/",
+        "https://www.django-rest-framework.org/api-guide/filtering/",
+        "https://www.django-rest-framework.org/api-guide/versioning/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
+      ],
+      "publishers": [
+        "Encode OSS / DRF maintainers",
+        "Mozilla and MDN contributors",
+        "OWASP API Security Project"
+      ],
+      "source_versions": {
+        "S09": "Django REST framework rolling documentation; exact installed version unpinned",
+        "S10": "MDN Web Docs living documentation",
+        "S13": "OWASP API Security Top 10 2023 edition; cross-listed from D07"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Pagination, filtering, and API versioning"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "needs_review",
+      "license_note": "Original wording; cite/link only. DRF docs reuse terms unverified. MDN prose is generally CC BY-SA 2.5 or later unless page-specific notice says otherwise; code samples CC0. OWASP API Security docs are CC BY-SA 4.0 per catalog. No passages copied.",
+      "path": "03_Curated_Knowledge/D05_Backend_API/D05-PILOT-05_PAGINATION_FILTERING_VERSIONING.md"
+    },
+    {
+      "document_id": "D07-PILOT-01",
+      "domain_id": "D07",
+      "domain_name": "Security, Privacy & Responsible AI",
+      "title": "Security threat modeling and verification",
+      "source_ids": [
+        "S12",
+        "S14"
+      ],
+      "source_urls": [
+        "https://top10.owasp.org/2025/A06_2025-Insecure_Design/",
+        "https://top10.owasp.org/2025/0x00_2025-Introduction/",
+        "https://asvs.owasp.org/"
+      ],
+      "publishers": [
+        "OWASP Foundation",
+        "OWASP Foundation / ASVS project"
+      ],
+      "source_versions": {
+        "S12": "OWASP Top 10:2025",
+        "S14": "OWASP ASVS 5.0.0 (stable; published 2025-05-30)"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Security threat modeling and verification"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording with citations only. S12 page-level license notice should be checked for each cited page; S14 is CC BY-SA 4.0. No passages copied.",
+      "path": "03_Curated_Knowledge/D07_Security_Privacy_Responsible_AI/D07-PILOT-01_THREAT_MODELING_AND_VERIFICATION.md"
+    },
+    {
+      "document_id": "D07-PILOT-02",
+      "domain_id": "D07",
+      "domain_name": "Security, Privacy & Responsible AI",
+      "title": "Authorization across APIs and data",
+      "source_ids": [
+        "S12",
+        "S13",
+        "S14"
+      ],
+      "source_urls": [
+        "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/",
+        "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/",
+        "https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/"
+      ],
+      "publishers": [
+        "OWASP API Security Project",
+        "OWASP Foundation",
+        "OWASP Foundation / ASVS project"
+      ],
+      "source_versions": {
+        "S12": "OWASP Top 10:2025",
+        "S13": "OWASP API Security Top 10:2023",
+        "S14": "OWASP ASVS 5.0.0"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Authorization across APIs and data"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording with citations only. S12 page-level notice must be checked per page; S13 and S14 are CC BY-SA 4.0. No passages copied.",
+      "path": "03_Curated_Knowledge/D07_Security_Privacy_Responsible_AI/D07-PILOT-02_API_AUTHORIZATION_AND_DATA_BOUNDARIES.md"
+    },
+    {
+      "document_id": "D07-PILOT-03",
+      "domain_id": "D07",
+      "domain_name": "Security, Privacy & Responsible AI",
+      "title": "Prompt injection and RAG security",
+      "source_ids": [
+        "S15",
+        "S14"
+      ],
+      "source_urls": [
+        "https://genai.owasp.org/llm2026/llm012026-prompt-injection/",
+        "https://genai.owasp.org/llm2026/llm052026-data-and-model-poisoning/",
+        "https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/",
+        "https://genai.owasp.org/llm2026/llm022026-sensitive-information-disclosure/"
+      ],
+      "publishers": [
+        "OWASP Foundation / ASVS project",
+        "OWASP Gen AI Security Project"
+      ],
+      "source_versions": {
+        "S15": "OWASP Top 10 for LLM Applications 2026",
+        "S14": "OWASP ASVS 5.0.0"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Prompt injection and RAG security"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording with citations only. S15 page states CC BY-SA 4.0 unless otherwise specified; S14 is CC BY-SA 4.0. No passages copied.",
+      "path": "03_Curated_Knowledge/D07_Security_Privacy_Responsible_AI/D07-PILOT-03_PROMPT_INJECTION_AND_RAG_SECURITY.md"
+    },
+    {
+      "document_id": "D07-PILOT-04",
+      "domain_id": "D07",
+      "domain_name": "Security, Privacy & Responsible AI",
+      "title": "Input handling, secrets, data protection, and logs",
+      "source_ids": [
+        "S12",
+        "S14"
+      ],
+      "source_urls": [
+        "https://top10.owasp.org/2025/A05_2025-Injection/",
+        "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/",
+        "https://top10.owasp.org/2025/A04_2025-Cryptographic_Failures/",
+        "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/"
+      ],
+      "publishers": [
+        "OWASP Foundation",
+        "OWASP Foundation / ASVS project"
+      ],
+      "source_versions": {
+        "S12": "OWASP Top 10:2025",
+        "S14": "OWASP ASVS 5.0.0"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Input handling, secrets, data protection, and logs"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording with citations only. S12 page-level notice must be checked per page; S14 is CC BY-SA 4.0. No passages copied.",
+      "path": "03_Curated_Knowledge/D07_Security_Privacy_Responsible_AI/D07-PILOT-04_INPUT_DATA_LOGGING_CONTROLS.md"
+    },
+    {
+      "document_id": "D07-PILOT-05",
+      "domain_id": "D07",
+      "domain_name": "Security, Privacy & Responsible AI",
+      "title": "Dependencies, resource limits, and secure failure handling",
+      "source_ids": [
+        "S12",
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "source_urls": [
+        "https://top10.owasp.org/2025/0x00_2025-Introduction/",
+        "https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/",
+        "https://top10.owasp.org/2025/A08_2025-Software_or_Data_Integrity_Failures/",
+        "https://genai.owasp.org/llm2026/llm042026-supply-chain/",
+        "https://genai.owasp.org/llm2026/llm052026-data-and-model-poisoning/",
+        "https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/",
+        "https://genai.owasp.org/llm2026/llm062026-unbounded-consumption/",
+        "https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/",
+        "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/"
+      ],
+      "publishers": [
+        "OWASP API Security Project",
+        "OWASP Foundation",
+        "OWASP Foundation / ASVS project",
+        "OWASP Gen AI Security Project"
+      ],
+      "source_versions": {
+        "S12": "OWASP Top 10:2025",
+        "S13": "OWASP API Security Top 10:2023",
+        "S14": "OWASP ASVS 5.0.0",
+        "S15": "OWASP Top 10 for LLM Applications 2026"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Dependencies, resource limits, and secure failure handling"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording with citations only. S12 page-level notice must be checked per page; S13, S14, and S15 are CC BY-SA 4.0. No passages copied.",
+      "path": "03_Curated_Knowledge/D07_Security_Privacy_Responsible_AI/D07-PILOT-05_SUPPLY_CHAIN_LIMITS_AND_FAILURES.md"
+    },
+    {
+      "document_id": "D08-PILOT-01",
+      "domain_id": "D08",
+      "domain_name": "Testing, QA & Evaluation",
+      "title": "pytest fixtures and parametrized tests",
+      "source_ids": [
+        "S16"
+      ],
+      "source_urls": [
+        "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+        "https://docs.pytest.org/en/stable/changelog.html",
+        "https://docs.pytest.org/en/stable/how-to/parametrize.html"
+      ],
+      "publishers": [
+        "pytest maintainers"
+      ],
+      "source_versions": {
+        "S16": "pytest 9.2.0 (official changelog release dated 2026-10-27)"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "pytest fixtures and parametrized tests"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording with citations only. pytest software is MIT-licensed; documentation reuse terms were not independently verified. No passages copied.",
+      "path": "03_Curated_Knowledge/D08_Testing_QA_Evaluation/D08-PILOT-01_PYTEST_FIXTURES_AND_PARAMETRIZATION.md"
+    },
+    {
+      "document_id": "D08-PILOT-02",
+      "domain_id": "D08",
+      "domain_name": "Testing, QA & Evaluation",
+      "title": "RAG evaluation metrics: retrieval and generated answers",
+      "source_ids": [
+        "S17"
+      ],
+      "source_urls": [
+        "https://docs.ragas.io/en/v0.4.4/concepts/metrics/available_metrics/",
+        "https://docs.ragas.io/en/v0.4.4/concepts/metrics/available_metrics/context_precision/",
+        "https://docs.ragas.io/en/v0.4.4/concepts/metrics/available_metrics/context_recall/",
+        "https://docs.ragas.io/en/v0.4.4/concepts/metrics/available_metrics/context_entities_recall/",
+        "https://docs.ragas.io/en/v0.4.4/concepts/metrics/available_metrics/faithfulness/",
+        "https://docs.ragas.io/en/v0.4.4/concepts/metrics/available_metrics/answer_relevance/",
+        "https://docs.ragas.io/en/v0.4.4/concepts/metrics/available_metrics/noise_sensitivity/",
+        "https://docs.ragas.io/en/v0.4.4/concepts/metrics/",
+        "https://pypi.org/project/ragas/0.4.4/"
+      ],
+      "publishers": [
+        "Ragas maintainers / project"
+      ],
+      "source_versions": {
+        "S17": "Ragas 0.4.4; versioned documentation at /en/v0.4.4 (package release dated 2026-11-14)"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "RAG evaluation metrics: retrieval and generated answers"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording with links/citations only. Ragas code package is Apache-2.0; documentation reuse terms were not independently verified. No passages copied.",
+      "path": "03_Curated_Knowledge/D08_Testing_QA_Evaluation/D08-PILOT-02_RAGAS_METRIC_GROUPS.md"
+    },
+    {
+      "document_id": "D08-PILOT-03",
+      "domain_id": "D08",
+      "domain_name": "Testing, QA & Evaluation",
+      "title": "BEIR as a retrieval benchmark reference",
+      "source_ids": [
+        "S24"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2104.08663v4#S3.SS1",
+        "https://arxiv.org/html/2104.08663v4#S4",
+        "https://arxiv.org/html/2104.08663v4#S3.SS3",
+        "https://arxiv.org/html/2104.08663v4#A2",
+        "https://arxiv.org/html/2104.08663v4#A5"
+      ],
+      "publishers": [
+        "Nandan Thakur et al.; arXiv; NeurIPS 2021 Dataset and Benchmark Track"
+      ],
+      "source_versions": {
+        "S24": "BEIR arXiv v4; NeurIPS 2021 Dataset and Benchmark Track"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "BEIR as a retrieval benchmark reference"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording with section links only. Paper is CC BY-SA 4.0; BEIR dataset licenses differ and must be checked individually. No paper or dataset copied/downloaded.",
+      "path": "03_Curated_Knowledge/D08_Testing_QA_Evaluation/D08-PILOT-03_BEIR_RETRIEVAL_BENCHMARKS.md"
+    },
+    {
+      "document_id": "D08-PILOT-04",
+      "domain_id": "D08",
+      "domain_name": "Testing, QA & Evaluation",
+      "title": "MTEB and task-specific embedding evaluation",
+      "source_ids": [
+        "S27"
+      ],
+      "source_urls": [
+        "https://aclanthology.org/2023.eacl-main.148/",
+        "https://docs.mteb.org/overview/",
+        "https://docs.mteb.org/get_started/usage/selecting_tasks/",
+        "https://docs.mteb.org/overview/available_benchmarks/",
+        "https://arxiv.org/html/2104.08663v4#S3",
+        "https://docs.ragas.io/en/v0.4.4/concepts/metrics/available_metrics/"
+      ],
+      "publishers": [
+        "Niklas Muennighoff; Nouamane Tazi; Loic Magne; Nils Reimers; Association for Computational Linguistics"
+      ],
+      "source_versions": {
+        "S27": "MTEB paper, EACL 2023, pp. 2014–2037; current MTEB documentation is living, accessed 2026-12-05"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "MTEB and task-specific embedding evaluation"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording with citations only. Paper is CC BY 4.0; benchmark dataset/model rights vary and must be checked individually. No paper, dataset, or model copied/downloaded.",
+      "path": "03_Curated_Knowledge/D08_Testing_QA_Evaluation/D08-PILOT-04_MTEB_EMBEDDING_EVALUATION.md"
+    },
+    {
+      "document_id": "D08-PILOT-05",
+      "domain_id": "D08",
+      "domain_name": "Testing, QA & Evaluation",
+      "title": "Evaluation layers and project decisions",
+      "source_ids": [
+        "S16",
+        "S17",
+        "S24",
+        "S27"
+      ],
+      "source_urls": [
+        "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+        "https://docs.pytest.org/en/stable/how-to/parametrize.html",
+        "https://docs.ragas.io/en/v0.4.4/concepts/metrics/available_metrics/",
+        "https://arxiv.org/html/2104.08663v4#S3.SS1",
+        "https://aclanthology.org/2023.eacl-main.148/",
+        "https://docs.pytest.org/en/stable/changelog.html",
+        "https://docs.ragas.io/en/v0.4.4/concepts/metrics/",
+        "https://arxiv.org/html/2104.08663v4#A2",
+        "https://arxiv.org/html/2104.08663v4#A5"
+      ],
+      "publishers": [
+        "Nandan Thakur et al.; arXiv; NeurIPS 2021 Dataset and Benchmark Track",
+        "Niklas Muennighoff; Nouamane Tazi; Loic Magne; Nils Reimers; Association for Computational Linguistics",
+        "Ragas maintainers / project",
+        "pytest maintainers"
+      ],
+      "source_versions": {
+        "S16": "pytest 9.2.0 (2026-10-27)",
+        "S17": "Ragas 0.4.4; versioned documentation at /en/v0.4.4",
+        "S24": "BEIR arXiv v4; NeurIPS 2021",
+        "S27": "MTEB EACL 2023 paper; current project docs accessed 2026-12-05"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Evaluation layers and project decisions"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original wording with citations only. pytest code MIT; Ragas code Apache-2.0; S24 paper CC BY-SA 4.0 with dataset-specific terms; S27 paper CC BY 4.0 with dataset/model-specific terms. Documentation reuse conditions are not assumed. No passages copied.",
+      "path": "03_Curated_Knowledge/D08_Testing_QA_Evaluation/D08-PILOT-05_EVALUATION_LAYERS_AND_OPEN_DECISIONS.md"
+    },
+    {
+      "document_id": "D08-PILOT-06",
+      "domain_id": "D08",
+      "domain_name": "Testing, QA & Evaluation",
+      "title": "Retrieval metrics and a worked example",
+      "source_ids": [
+        "S17",
+        "S24"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2104.08663v4#S3.SS3",
+        "https://docs.ragas.io/en/v0.4.4/concepts/metrics/available_metrics/context_precision/",
+        "https://docs.ragas.io/en/v0.4.4/concepts/metrics/available_metrics/context_recall/"
+      ],
+      "publishers": [
+        "Nandan Thakur et al.; arXiv; NeurIPS 2021 Dataset and Benchmark Track",
+        "Ragas maintainers / project"
+      ],
+      "source_versions": {
+        "S17": "Ragas 0.4.4; versioned documentation at /en/v0.4.4",
+        "S24": "BEIR arXiv v4; NeurIPS 2021 Dataset and Benchmark Track"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Retrieval metrics and a worked example"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "needs_review",
+      "license_note": "Original wording and arithmetic example with links/citations only. Ragas documentation reuse terms are not verified. BEIR paper is CC BY-SA 4.0; individual dataset terms vary. No source text or dataset copied.",
+      "path": "03_Curated_Knowledge/D08_Testing_QA_Evaluation/D08-PILOT-06_RETRIEVAL_METRIC_DEFINITIONS_AND_EXAMPLE.md"
+    },
+    {
+      "document_id": "D08-PILOT-07",
+      "domain_id": "D08",
+      "domain_name": "Testing, QA & Evaluation",
+      "title": "Django and DRF testing layers",
+      "source_ids": [
+        "S08",
+        "S09"
+      ],
+      "source_urls": [
+        "https://docs.djangoproject.com/en/5.2/topics/testing/",
+        "https://docs.djangoproject.com/en/5.2/topics/testing/overview/",
+        "https://docs.djangoproject.com/en/5.2/topics/testing/tools/",
+        "https://www.django-rest-framework.org/api-guide/testing/"
+      ],
+      "publishers": [
+        "Django Software Foundation",
+        "Encode OSS / DRF maintainers"
+      ],
+      "source_versions": {
+        "S08": "Django documentation 5.2",
+        "S09": "Django REST framework testing documentation; rolling/unpinned"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-05",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Django and DRF testing layers"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "needs_review",
+      "license_note": "Original summary with links/citations only. Documentation reuse licenses are not verified for either source; no text or code copied.",
+      "path": "03_Curated_Knowledge/D08_Testing_QA_Evaluation/D08-PILOT-07_DJANGO_DRF_TESTING_LAYERS.md"
+    },
+    {
+      "document_id": "D06-PILOT-01",
+      "domain_id": "D06",
+      "domain_name": "Frontend & User Experience",
+      "title": "Accessible forms and labels",
+      "source_ids": [
+        "S10",
+        "S11"
+      ],
+      "source_urls": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label",
+        "https://www.w3.org/TR/WCAG22/#labels-or-instructions",
+        "https://www.w3.org/TR/WCAG22/#keyboard"
+      ],
+      "publishers": [
+        "Mozilla and MDN contributors",
+        "World Wide Web Consortium"
+      ],
+      "source_versions": {
+        "S10": "MDN Web Docs living documentation; page revision not pinned",
+        "S11": "WCAG 2.2 Recommendation 2024-12-12"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-06",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Accessible forms and labels"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original synthesis; MDN prose generally CC BY-SA 2.5+ except page-specific terms; W3C document-use terms; link/cite only. No source passages or code reproduced.",
+      "path": "03_Curated_Knowledge/D06_Frontend_UX/D06-PILOT-01_ACCESSIBLE_FORMS_AND_LABELS.md"
+    },
+    {
+      "document_id": "D06-PILOT-02",
+      "domain_id": "D06",
+      "domain_name": "Frontend & User Experience",
+      "title": "Validation errors and status messages",
+      "source_ids": [
+        "S10",
+        "S11"
+      ],
+      "source_urls": [
+        "https://www.w3.org/TR/WCAG22/#error-identification",
+        "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label",
+        "https://www.w3.org/TR/WCAG22/#labels-or-instructions",
+        "https://www.w3.org/TR/WCAG22/#error-suggestion",
+        "https://www.w3.org/TR/WCAG22/#status-messages"
+      ],
+      "publishers": [
+        "Mozilla and MDN contributors",
+        "World Wide Web Consortium"
+      ],
+      "source_versions": {
+        "S10": "MDN Web Docs living documentation; page revision not pinned",
+        "S11": "WCAG 2.2 Recommendation 2024-12-12"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-06",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Validation errors and status messages"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original synthesis; MDN prose generally CC BY-SA 2.5+ except page-specific terms; W3C document-use terms; link/cite only. No source passages or code reproduced.",
+      "path": "03_Curated_Knowledge/D06_Frontend_UX/D06-PILOT-02_VALIDATION_ERRORS_AND_STATUS_MESSAGES.md"
+    },
+    {
+      "document_id": "D06-PILOT-03",
+      "domain_id": "D06",
+      "domain_name": "Frontend & User Experience",
+      "title": "Asynchronous UI states and Fetch failures",
+      "source_ids": [
+        "S10",
+        "S11"
+      ],
+      "source_urls": [
+        "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+        "https://www.w3.org/TR/WCAG22/#status-messages"
+      ],
+      "publishers": [
+        "Mozilla and MDN contributors",
+        "World Wide Web Consortium"
+      ],
+      "source_versions": {
+        "S10": "MDN Web Docs living documentation; page revision not pinned",
+        "S11": "WCAG 2.2 Recommendation 2024-12-12"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-06",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Asynchronous UI states and Fetch failures"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original synthesis; MDN prose generally CC BY-SA 2.5+ except page-specific terms; W3C document-use terms; link/cite only. No source passages or code reproduced.",
+      "path": "03_Curated_Knowledge/D06_Frontend_UX/D06-PILOT-03_ASYNC_UI_STATES_AND_FETCH_FAILURES.md"
+    },
+    {
+      "document_id": "D09-PILOT-01",
+      "domain_id": "D09",
+      "domain_name": "DevOps, Cloud & Operations",
+      "title": "Compose local services and configuration",
+      "source_ids": [
+        "S18"
+      ],
+      "source_urls": [
+        "https://docs.docker.com/compose/intro/compose-application-model/",
+        "https://docs.docker.com/compose/how-tos/startup-order/",
+        "https://docs.docker.com/compose/how-tos/environment-variables/",
+        "https://docs.docker.com/compose/how-tos/use-secrets/",
+        "https://docs.docker.com/compose/how-tos/production/"
+      ],
+      "publishers": [
+        "Docker, Inc."
+      ],
+      "source_versions": {
+        "S18": "Docker Docs living documentation; accessed 2026-12-06"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-06",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "Compose local services and configuration"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original synthesis; Official vendor docs; blanket docs-site reuse license not verified; link/cite only. No source passages or code reproduced.",
+      "path": "03_Curated_Knowledge/D09_DevOps_Cloud_Operations/D09-PILOT-01_COMPOSE_LOCAL_SERVICES_AND_CONFIG.md"
+    },
+    {
+      "document_id": "D09-PILOT-02",
+      "domain_id": "D09",
+      "domain_name": "DevOps, Cloud & Operations",
+      "title": "GitHub Actions workflow and test jobs",
+      "source_ids": [
+        "S19"
+      ],
+      "source_urls": [
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+        "https://docs.github.com/en/actions/tutorials/build-and-test-code/python"
+      ],
+      "publishers": [
+        "GitHub, Inc."
+      ],
+      "source_versions": {
+        "S19": "GitHub Actions/GitHub Docs living documentation; accessed 2026-12-06"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-06",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "GitHub Actions workflow and test jobs"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original synthesis; Official vendor docs; blanket docs-site reuse license not verified; link/cite only. No source passages or code reproduced.",
+      "path": "03_Curated_Knowledge/D09_DevOps_Cloud_Operations/D09-PILOT-02_GITHUB_ACTIONS_WORKFLOW_AND_TEST_JOBS.md"
+    },
+    {
+      "document_id": "D09-PILOT-03",
+      "domain_id": "D09",
+      "domain_name": "DevOps, Cloud & Operations",
+      "title": "GitHub Actions security and gates",
+      "source_ids": [
+        "S19"
+      ],
+      "source_urls": [
+        "https://docs.github.com/en/actions/reference/security/secure-use"
+      ],
+      "publishers": [
+        "GitHub, Inc."
+      ],
+      "source_versions": {
+        "S19": "GitHub Actions/GitHub Docs living documentation; accessed 2026-12-06"
+      },
+      "publication_date": null,
+      "accessed_at": "2026-12-06",
+      "language": "en",
+      "document_type": "curated_knowledge",
+      "topics": [
+        "GitHub Actions security and gates"
+      ],
+      "quality_status": "draft",
+      "review_status": "draft",
+      "license_status": "limitations_recorded",
+      "license_note": "Original synthesis; Official vendor docs; blanket docs-site reuse license not verified; link/cite only. No source passages or code reproduced.",
+      "path": "03_Curated_Knowledge/D09_DevOps_Cloud_Operations/D09-PILOT-03_GITHUB_ACTIONS_SECURITY_AND_GATES.md"
+    }
+  ]
+}
