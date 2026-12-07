@@ -17,6 +17,8 @@ from .dtos import (
     FileInput,
     MentorMessageDTO,
     MentorReplyDTO,
+    RetrievalHitDTO,
+    SearchFiltersDTO,
     SourceRefDTO,
     StageDTO,
 )
@@ -108,6 +110,15 @@ class MentorPort(Protocol):
 @runtime_checkable
 class KnowledgePort(Protocol):
     """Service boundary for learner competency and source lookups."""
+
+    def search(
+        self,
+        query: str,
+        project_id: UUID,
+        user_id: UUID,
+        filters: SearchFiltersDTO | None = None,
+        top_k: int = 5,
+    ) -> list[RetrievalHitDTO]: ...
 
     def get_competency(
         self,

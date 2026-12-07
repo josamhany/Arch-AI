@@ -1,0 +1,9 @@
+# KnowledgePort.search
+
+The existing synchronous knowledge service accepts a nonblank query, trusted caller project and user UUIDs, optional SearchFiltersDTO and top_k (default 5, integer range 1 through 10). Invalid requests raise PortValidationError. A successful empty search returns an empty list. An unavailable backend raises PortUnavailable. Filters only narrow authorized candidates. DEC-07 corpus scope, shared/private access and stage/domain filter semantics remain unresolved. No stage-to-domain mapping is implied.
+
+M3 owns hybrid retrieval. Select up to 20 semantic and 20 keyword candidates. Apply the configurable cosine threshold (initially 0.75) to semantic candidates before reciprocal rank fusion. Apply a configurable keyword floor relative to the best keyword score to the keyword candidates. M3 calibrates this floor. Fuse admitted ranked lists with RRF constant 60 and return the requested top_k (default 5). Provenance records admission to each list before fusion. A keyword candidate remains eligible with missing or low cosine similarity. Keyword-only search works without pgvector. DEC-03 remains pending.
+
+Each hit carries its actual available scores. Absent cosine or keyword scores remain null. Semantic admission requires cosine, keyword admission requires a keyword score, and dual admission requires both. M3 enforces DEC-09 against the actual source policy before returning content or citations. For link-only material, return empty content and only permitted metadata. M2 may surface the link but cannot use it as textual evidence for grounded claims.
+
+M2 owns this shared contract, M1 reviews the changes, and M3 supplies the real service and authorization enforcement. The existing mock validates requests and returns an empty corpus. SourceRefDTO and the existing competency and message-source methods retain their interfaces.
