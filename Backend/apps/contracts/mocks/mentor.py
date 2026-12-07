@@ -29,7 +29,7 @@ from ..enums import (
     StageKey,
     StageStatus,
 )
-from ..ports import EventSink, PortValidationError
+from ..ports import EventSink, PortUnavailable, PortValidationError
 from .events import MockEventSink
 
 STAGE_ORDER = tuple(StageKey)
@@ -467,6 +467,11 @@ class MockMentor:
             ),
             runs_by_agent={"mentor": mentor_count},
             tokens_used=None,
+        )
+
+    def open_final_review(self, project_id: UUID) -> DecisionDTO:
+        raise PortUnavailable(
+            "Final Review requires a verified release and the real mentor backend."
         )
 
     @staticmethod

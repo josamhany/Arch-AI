@@ -9,16 +9,26 @@ from apps.contracts.ports import EngineeringPort
 
 def test_engineering_port_lists_completed_artifacts_and_exports(
     service_registry,
+    contract_backend,
+    contract_user,
+    contract_project,
+    confirmed_contract_project,
 ) -> None:
-    user_id = uuid4()
-    project_id = uuid4()
-    mentor = service_registry.mentor()
-    mentor.start_discovery(
-        user_id,
-        project_id,
-        "A customer support product.",
-        [FileInput(uuid4(), "idea.txt", "text/plain", "Support idea.")],
+    user_id = contract_user.pk
+    project = (
+        confirmed_contract_project
+        if contract_backend == "real"
+        else contract_project
     )
+    project_id = project.pk
+    mentor = service_registry.mentor()
+    if contract_backend == "mock":
+        mentor.start_discovery(
+            user_id,
+            project_id,
+            "A customer support product.",
+            [FileInput(uuid4(), "idea.txt", "text/plain", "Support idea.")],
+        )
     mentor.send_message(user_id, project_id, "First turn", None)
     decision = mentor.send_message(user_id, project_id, "Second turn", None).decision
     assert decision is not None
@@ -27,7 +37,8 @@ def test_engineering_port_lists_completed_artifacts_and_exports(
         project_id,
         decision.id,
         decision.options[0].id,
-        "This choice supports the required workflow while keeping the MVP focused.",
+        "We should prioritize order tracking because it supports customer support "
+        "needs and keeps the first release focused.",
     )
 
     engineering = service_registry.engineering()

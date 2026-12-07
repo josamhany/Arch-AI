@@ -13,11 +13,25 @@ on:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: archai_test
+          POSTGRES_USER: archai
+          POSTGRES_PASSWORD: archai
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U archai -d archai_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     defaults:
       run:
         working-directory: Backend
     env:
-      DATABASE_URL: sqlite:///:memory:
+      DATABASE_URL: postgres://archai:archai@127.0.0.1:5432/archai_test
       SECRET_KEY: ci-only-secret
     steps:
       - uses: actions/checkout@v4
@@ -36,5 +50,7 @@ jobs:
         run: python manage.py makemigrations --check --dry-run
       - name: Test
         run: pytest -q
+      - name: Real backend contracts
+        run: pytest apps/contracts/tests --backend=real
       - name: Build production image
         run: docker build --tag archai-backend:ci .

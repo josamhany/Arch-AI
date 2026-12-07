@@ -10,10 +10,20 @@ from django.db import transaction
 
 from apps.accounts.models import User
 from apps.contracts.dtos import DomainEvent, ProjectBriefDTO
-from apps.contracts.enums import CompetencyArea, EventType, Level, StageKey
+from apps.contracts.enums import (
+    CompetencyArea,
+    DecisionStatus,
+    EventType,
+    Level,
+    StageKey,
+    StageStatus,
+)
 from apps.contracts.registry import registry
+from apps.core.seed_providers import SeedGenerationProvider
 from apps.gamification.services import GamificationService
 from apps.instructor.models import InstructorAssignment
+from apps.intelligence.evaluation import DeterministicEvaluationProvider
+from apps.orchestration.services import MentorService
 from apps.projects.models import Project
 from apps.projects.services import BriefService, ProjectService
 
@@ -36,13 +46,6 @@ class Command(BaseCommand):
         if not settings.DEBUG and not options["force"]:
             raise CommandError(
                 "Refusing to run seed_demo when DEBUG=False without --force."
-            )
-
-        if settings.SERVICE_BACKENDS.get("mentor") != "mock":
-            raise CommandError(
-                "seed_demo requires SERVICE_BACKENDS mentor=mock because it "
-                "builds state with the mock mentor. Switch mentor to mock and "
-                "restart the command."
             )
 
         password = os.environ.get("DEMO_PASSWORD") or os.environ.get(
@@ -119,7 +122,8 @@ class Command(BaseCommand):
                 owner=learner,
                 title="Support Chatbot",
             ).first()
-            if project is None:
+            created_project = project is None
+            if created_project:
                 project = ProjectService.create(
                     learner,
                     "Support Chatbot",
@@ -128,69 +132,10 @@ class Command(BaseCommand):
                         "that answers FAQs and tracks order status."
                     ),
                 )
-                brief = ProjectBriefDTO(
-                    problem=(
-                        "Online shop owners spend hours answering repetitive "
-                        "customer support questions."
-                    ),
-                    target_users=["Shop owners", "Online shoppers"],
-                    scope=[
-                        "Answer product and shipping FAQs",
-                        "Look up order status safely",
-                        "Escalate complex tickets to human agents",
-                    ],
-                    assumptions=[
-                        "English-first interface",
-                        "PostgreSQL primary database",
-                    ],
-                    open_questions=[],
-                    source_file_ids=[],
-                )
-                BriefService.update(project, brief.to_dict())
-                BriefService.confirm(project, learner)
-
-                # Advance mock mentor through discovery into requirements
-                mentor = registry.mentor()
-                mentor.start_discovery(learner.pk, project.pk, project.idea_text, [])
-                mentor.start_discovery(learner.pk, project.pk, project.idea_text, [])
-                mentor.send_message(
-                    learner.pk,
-                    project.pk,
-                    "Our shop handles 200 support tickets per day.",
-                    None,
-                )
-                reply = mentor.send_message(
-                    learner.pk,
-                    project.pk,
-                    "We need order tracking and FAQ retrieval.",
-                    None,
-                )
-                if reply.decision is not None:
-                    opt_id = reply.decision.options[0].id
-                    mentor.submit_decision(
-                        learner.pk,
-                        project.pk,
-                        reply.decision.id,
-                        opt_id,
-                        (
-                            "We will prioritize FAQ and order tracking first because "
-                            "they resolve 80% of repetitive tickets."
-                        ),
-                    )
-                registry.event_sink().publish(
-                    DomainEvent(
-                        event_id=uuid4(),
-                        type=EventType.STAGE_STARTED,
-                        occurred_at=project.created_at,
-                        user_id=learner.pk,
-                        project_id=project.pk,
-                        stage_key=StageKey.REQUIREMENTS,
-                        payload={
-                            "progress_pct": 10,
-                            "stage_key": StageKey.REQUIREMENTS.value,
-                        },
-                    )
-                )
+            if settings.SERVICE_BACKENDS.get("mentor") == "real":
+                self._seed_real_workflow(project, learner)
+            elif created_project:
+                self._seed_mock_workflow(project, learner)
 
         self.stdout.write(
             self.style.SUCCESS(
@@ -198,3 +143,143 @@ class Command(BaseCommand):
                 "admin@example.com (project: Support Chatbot)"
             )
         )
+
+    @staticmethod
+    def _seed_mock_workflow(project, learner) -> None:
+        brief = ProjectBriefDTO(
+            problem=(
+                "Online shop owners spend hours answering repetitive "
+                "customer support questions."
+            ),
+            target_users=["Shop owners", "Online shoppers"],
+            scope=[
+                "Answer product and shipping FAQs",
+                "Look up order status safely",
+                "Escalate complex tickets to human agents",
+            ],
+            assumptions=[
+                "English-first interface",
+                "PostgreSQL primary database",
+            ],
+            open_questions=[],
+            source_file_ids=[],
+        )
+        BriefService.update(project, brief.to_dict())
+        BriefService.confirm(project, learner)
+        mentor = registry.mentor()
+        mentor.start_discovery(learner.pk, project.pk, project.idea_text, [])
+        mentor.start_discovery(learner.pk, project.pk, project.idea_text, [])
+        mentor.send_message(
+            learner.pk,
+            project.pk,
+            "Our shop handles 200 support tickets per day.",
+            None,
+        )
+        reply = mentor.send_message(
+            learner.pk,
+            project.pk,
+            "We need order tracking and FAQ retrieval.",
+            None,
+        )
+        if reply.decision is not None:
+            mentor.submit_decision(
+                learner.pk,
+                project.pk,
+                reply.decision.id,
+                reply.decision.options[0].id,
+                (
+                    "We will prioritize FAQ and order tracking first because "
+                    "they resolve 80% of repetitive tickets."
+                ),
+            )
+        registry.event_sink().publish(
+            DomainEvent(
+                event_id=uuid4(),
+                type=EventType.STAGE_STARTED,
+                occurred_at=project.created_at,
+                user_id=learner.pk,
+                project_id=project.pk,
+                stage_key=StageKey.REQUIREMENTS,
+                payload={
+                    "progress_pct": 10,
+                    "stage_key": StageKey.REQUIREMENTS.value,
+                },
+            )
+        )
+
+    @staticmethod
+    def _seed_real_workflow(project, learner) -> None:
+        mentor = MentorService(
+            generation=SeedGenerationProvider(),
+            evaluation=DeterministicEvaluationProvider(),
+        )
+        stages = mentor.get_stage_map(project.pk)
+        discovery = next(
+            stage for stage in stages if stage.key == StageKey.DISCOVERY
+        )
+        if discovery.status == StageStatus.CURRENT:
+            draft = mentor.start_discovery(
+                learner.pk,
+                project.pk,
+                project.idea_text,
+                [],
+            )
+            if draft.brief is None:
+                raise CommandError(
+                    "The offline seed provider did not return a brief."
+                )
+            if project.brief_confirmed:
+                brief = ProjectBriefDTO.from_dict(project.brief)
+                mentor.accept_confirmed_brief(
+                    confirmation_id=uuid4(),
+                    user_id=learner.pk,
+                    project_id=project.pk,
+                    brief=brief,
+                )
+            else:
+                BriefService.update(project, draft.brief.to_dict())
+                BriefService.confirm(project, learner)
+
+        stages = mentor.get_stage_map(project.pk)
+        requirements = next(
+            stage for stage in stages if stage.key == StageKey.REQUIREMENTS
+        )
+        if requirements.status != StageStatus.CURRENT:
+            return
+        decisions = mentor.list_decisions(project.pk, StageKey.REQUIREMENTS)
+        decision = decisions[-1] if decisions else None
+        if decision is None:
+            mentor.send_message(
+                learner.pk,
+                project.pk,
+                "Our shop needs order tracking and FAQ support.",
+                None,
+            )
+            reply = mentor.send_message(
+                learner.pk,
+                project.pk,
+                "Which requirement should be delivered first?",
+                None,
+            )
+            decision = reply.decision
+            if decision is None:
+                raise CommandError(
+                    "The offline seed provider did not create a requirements "
+                    "decision."
+                )
+        if decision.status != DecisionStatus.APPROVED:
+            result = mentor.submit_decision(
+                learner.pk,
+                project.pk,
+                decision.id,
+                decision.options[0].id,
+                (
+                    "We should prioritize order tracking because it supports "
+                    "customer support needs and keeps the first release focused."
+                ),
+            )
+            if result.status != DecisionStatus.APPROVED:
+                raise CommandError(
+                    "The offline seed decision was not approved: "
+                    f"{result.feedback}"
+                )

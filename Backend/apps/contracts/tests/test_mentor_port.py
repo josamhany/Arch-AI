@@ -11,11 +11,14 @@ from apps.contracts.ports import MentorPort, PortValidationError
 
 def test_mentor_port_discovery_decision_retry_and_approval(
     service_registry,
+    contract_backend,
+    contract_user,
+    contract_project,
 ) -> None:
     mentor = service_registry.mentor()
     assert isinstance(mentor, MentorPort)
-    user_id = uuid4()
-    project_id = uuid4()
+    user_id = contract_user.pk
+    project_id = contract_project.pk
     file_id = uuid4()
     assert mentor.get_mode(project_id) == MentoringMode.LEARN
     selected_mode = mentor.set_mode(user_id, project_id, MentoringMode.PAIR)
@@ -31,6 +34,12 @@ def test_mentor_port_discovery_decision_retry_and_approval(
     assert discovery.status == "brief_ready"
     assert discovery.brief is not None
     assert discovery.brief.source_file_ids == [file_id]
+    if contract_backend == "real":
+        from apps.projects.services import BriefService
+
+        contract_project.brief = discovery.brief.to_dict()
+        contract_project.save(update_fields=["brief"])
+        BriefService.confirm(contract_project, contract_user)
 
     first_reply = mentor.send_message(
         user_id, project_id, "I need a support assistant.", None
@@ -48,10 +57,13 @@ def test_mentor_port_discovery_decision_retry_and_approval(
         project_id,
         decision.id,
         decision.options[0].id,
-        "too short",
+        "I choose this option without giving supporting reasons.",
     )
     assert weak.status == DecisionStatus.NEEDS_REVISION
-    assert weak.feedback == "Explain the trade-off in more detail"
+    if contract_backend == "mock":
+        assert weak.feedback == "Explain the trade-off in more detail"
+    else:
+        assert "Needs revision" in weak.feedback
     assert weak.attempts == 1
     assert len(mentor.get_blockers(project_id)) == 1
 
@@ -60,7 +72,8 @@ def test_mentor_port_discovery_decision_retry_and_approval(
         project_id,
         decision.id,
         decision.options[0].id,
-        "This option covers the core user need while keeping the first release small.",
+        "We should prioritize order tracking because it supports customer support "
+        "needs and keeps the first release focused.",
     )
     assert strong.status == DecisionStatus.APPROVED
     assert strong.attempts == 2
@@ -70,11 +83,32 @@ def test_mentor_port_discovery_decision_retry_and_approval(
     assert stages[0].status == StageStatus.COMPLETED
     assert stages[1].status == StageStatus.COMPLETED
     assert stages[2].status == StageStatus.CURRENT
-    assert [event.type.value for event in service_registry.event_sink().events] == [
-        "decision.needs_revision",
-        "decision.approved",
-        "stage.completed",
-    ]
+    if contract_backend == "mock":
+        assert [
+            event.type.value for event in service_registry.event_sink().events
+        ] == [
+            "decision.needs_revision",
+            "decision.approved",
+            "stage.completed",
+        ]
+    else:
+        from apps.gamification.models import ProcessedDomainEvent
+        from apps.orchestration.events import drain_project, pending_events
+        from apps.orchestration.models import WorkflowCheckpoint
+
+        drain_project(project_id)
+        assert not pending_events().filter(project_id=project_id).exists()
+        envelopes = [
+            envelope
+            for checkpoint in WorkflowCheckpoint.objects.filter(
+                project_id=project_id
+            )
+            for envelope in checkpoint.events
+        ]
+        event_ids = [envelope["event_id"] for envelope in envelopes]
+        assert ProcessedDomainEvent.objects.filter(
+            event_id__in=event_ids
+        ).count() == len(event_ids)
 
 
 def test_mentor_port_handles_question_then_brief_and_message_cursor() -> None:

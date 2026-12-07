@@ -16,6 +16,7 @@ def test_health_reports_database_and_selected_backends():
         "status": "ok",
         "db": "ok",
         "contract_version": "1.0.0",
+        "commit": "unknown",
         "backends": {
             "mentor": "mock",
             "knowledge": "mock",

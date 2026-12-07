@@ -28,7 +28,8 @@
   </div>
 </div>
 
-<div data-projects-list></div>
+<p class="form-hint" id="project-members-help">Project owners can add or remove collaborators and reviewers from a project card.</p>
+<div data-projects-list aria-label="Projects" aria-live="polite" aria-describedby="project-members-help"></div>
 {% endblock %}
 {% block page_script %}
 <script type="module" src="{% static 'js/pages/projects.js' %}"></script>

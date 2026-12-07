@@ -18,6 +18,7 @@ from .enums import (
     EventType,
     ExportKind,
     ExportStatus,
+    ExtractionStatus,
     KnowledgeDomain,
     KnowledgeLanguage,
     MentoringMode,
@@ -176,6 +177,14 @@ class FileInput(ContractDTO):
 
 
 @dataclass(frozen=True, slots=True)
+class ExtractionResultDTO(ContractDTO):
+    """Extracted text and outcome for an uploaded project file."""
+
+    status: ExtractionStatus
+    text: str
+
+
+@dataclass(frozen=True, slots=True)
 class ProjectBriefDTO(ContractDTO):
     """Discovery output describing the product problem and scope."""
 
@@ -312,6 +321,16 @@ class ExportDTO(ContractDTO):
     download_url: str | None
     repo_url: str | None
     created_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
+class ReleaseEvidenceDTO(ContractDTO):
+    """Externally verified deployment evidence bound to a DevOps decision."""
+
+    project_id: UUID
+    devops_decision_id: UUID
+    deployment_ref: str
+    verification_ref: str
 
 
 @dataclass(frozen=True, slots=True)

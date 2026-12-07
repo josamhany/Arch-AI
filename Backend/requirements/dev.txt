@@ -4,8 +4,9 @@ pytest-django
 pytest-cov
 factory_boy
 requests-mock
-ruff
+ruff==0.17.6
 black
 pre-commit
 playwright
+axe-playwright-python
 django-debug-toolbar

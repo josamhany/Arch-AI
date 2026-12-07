@@ -118,3 +118,33 @@ class ExportRecord(BaseModel):
                 name="exports_project_status_idx",
             ),
         ]
+
+
+class ReleaseRecord(BaseModel):
+    """Deployment and health-check evidence written by verify_release only."""
+
+    project = models.ForeignKey(
+        "projects.Project",
+        on_delete=models.CASCADE,
+        related_name="engineering_release_records",
+    )
+    devops_decision_id = models.UUIDField()
+    deployment_ref = models.URLField(max_length=2048)
+    verification_ref = models.TextField()
+    commit_sha = models.CharField(max_length=64)
+    verified_at = models.DateTimeField()
+
+    class Meta:
+        db_table = "release_records"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["project", "devops_decision_id"],
+                name="eng_release_proj_decision",
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=["project", "verified_at"],
+                name="eng_release_project_verified",
+            ),
+        ]

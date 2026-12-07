@@ -21,6 +21,7 @@ from apps.contracts.enums import MentoringMode, StageKey
 from apps.contracts.ports import KnowledgePort, PortValidationError
 
 from .agents import TechLead
+from .final_review import FinalReview, ReleaseProvider
 from .providers import EvaluationProvider, GenerationProvider, configured
 
 if apps.is_installed("apps.orchestration"):
@@ -59,10 +60,12 @@ class MentorService(ConfirmedBriefReceiver):
         generation: GenerationProvider | None = None,
         evaluation: EvaluationProvider | None = None,
         knowledge: KnowledgePort | None = None,
+        release_provider: ReleaseProvider | None = None,
     ):
         self.generation = generation
         self.knowledge = knowledge
         self.evaluation = evaluation
+        self.release_provider = release_provider
         self.lead = TechLead()
 
     def _generator(self):
@@ -113,6 +116,9 @@ class MentorService(ConfirmedBriefReceiver):
 
     def get_decision(self, project_id: UUID, decision_id: UUID) -> DecisionDTO:
         return records.get_decision(project_id, decision_id)
+
+    def open_final_review(self, project_id: UUID) -> DecisionDTO:
+        return FinalReview(self.release_provider).open(project_id)
 
     def submit_decision(
         self,

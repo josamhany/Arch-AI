@@ -143,3 +143,9 @@ class RetrievalMethod(str, Enum):
     SEMANTIC = "semantic"
     KEYWORD = "keyword"
     BOTH = "both"
+
+
+class ExtractionStatus(str, Enum):
+    OK = "ok"
+    FAILED = "failed"
+    UNSUPPORTED = "unsupported"

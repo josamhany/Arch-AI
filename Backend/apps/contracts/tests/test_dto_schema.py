@@ -17,10 +17,12 @@ from apps.contracts.dtos import (
     DiscoveryResultDTO,
     DomainEvent,
     ExportDTO,
+    ExtractionResultDTO,
     FileInput,
     MentorMessageDTO,
     MentorReplyDTO,
     ProjectBriefDTO,
+    ReleaseEvidenceDTO,
     SourceRefDTO,
     StageDTO,
 )
@@ -33,6 +35,7 @@ from apps.contracts.enums import (
     EventType,
     ExportKind,
     ExportStatus,
+    ExtractionStatus,
     Level,
     MentoringMode,
     MessageRole,
@@ -128,6 +131,11 @@ def test_enum_values_match_the_shared_specification() -> None:
         "project.completed",
     ]
     assert [item.value for item in MessageRole] == ["user", "mentor", "system"]
+    assert [item.value for item in ExtractionStatus] == [
+        "ok",
+        "failed",
+        "unsupported",
+    ]
 
 
 def test_every_dto_round_trips_as_json() -> None:
@@ -172,6 +180,7 @@ def test_every_dto_round_trips_as_json() -> None:
     )
     samples = [
         FileInput(file_id, "proposal.txt", "text/plain", "Proposal text"),
+        ExtractionResultDTO(ExtractionStatus.OK, "Proposal text"),
         brief,
         DiscoveryResultDTO("brief_ready", [], brief, message),
         StageDTO(
@@ -212,6 +221,12 @@ def test_every_dto_round_trips_as_json() -> None:
             "/download/export.zip",
             None,
             now,
+        ),
+        ReleaseEvidenceDTO(
+            project_id,
+            uuid4(),
+            "https://example.test/deployment",
+            "GET /health returned HTTP 200",
         ),
         CompetencyDTO(CompetencyArea.DATABASE, 75, 2, now),
         AgentContributionDTO(4, 3, 5, 38, {"mentor": 3}, None),

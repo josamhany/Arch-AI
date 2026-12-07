@@ -114,30 +114,45 @@ def configured(name: str):
     if not path:
         raise PortUnavailable(f"{name} is not configured.")
     try:
-        adapter = import_string(path)()
-        methods = {
-            "M2_GENERATION_PROVIDER": ("discover", "generate"),
-            "M2_EVALUATION_PROVIDER": ("evaluate",),
-            "M2_RELEASE_PROVIDER": ("verified_release",),
-        }[name]
-        if not all(callable(getattr(adapter, method, None)) for method in methods):
-            raise TypeError
-        return adapter
-    except Exception:
-        raise PortUnavailable(f"{name} could not be loaded.") from None
+        implementation = import_string(path)
+    except (ImportError, AttributeError) as exc:
+        raise PortUnavailable(f"{name} could not be loaded: {exc}") from exc
+    try:
+        adapter = implementation()
+    except Exception as exc:
+        raise PortUnavailable(f"{name} could not be initialized: {exc}") from exc
+    methods = {
+        "M2_GENERATION_PROVIDER": ("discover", "generate"),
+        "M2_EVALUATION_PROVIDER": ("evaluate",),
+        "M2_RELEASE_PROVIDER": ("verified_release",),
+    }[name]
+    missing = [
+        method for method in methods if not callable(getattr(adapter, method, None))
+    ]
+    if missing:
+        raise PortUnavailable(
+            f"{name} is missing required methods: {', '.join(missing)}."
+        )
+    return adapter
 
 
 def invoke(call, result_type, *args):
     """Validate even an in-process provider's response before it can change state."""
     try:
         result = call(*args)
-        if not isinstance(result, result_type):
-            raise TypeError
-        return result_type.from_dict(result.to_dict())
-    except Exception:
+    except PortUnavailable:
+        raise
+    except Exception as exc:
+        raise PortUnavailable(f"Provider call failed: {exc}") from exc
+    if not isinstance(result, result_type):
         raise PortUnavailable(
-            "Provider failed or returned an invalid response."
-        ) from None
+            f"Provider returned {type(result).__name__}; expected "
+            f"{result_type.__name__}."
+        )
+    try:
+        return result_type.from_dict(result.to_dict())
+    except (TypeError, ValueError) as exc:
+        raise PortUnavailable(f"Provider returned an invalid DTO: {exc}") from exc
 
 
 def authorize_tool_start(*, project_id: UUID, user_id: UUID, tool_key: str) -> None:

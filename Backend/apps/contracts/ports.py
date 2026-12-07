@@ -14,9 +14,11 @@ from .dtos import (
     DiscoveryResultDTO,
     DomainEvent,
     ExportDTO,
+    ExtractionResultDTO,
     FileInput,
     MentorMessageDTO,
     MentorReplyDTO,
+    ReleaseEvidenceDTO,
     RetrievalHitDTO,
     SearchFiltersDTO,
     SourceRefDTO,
@@ -93,6 +95,8 @@ class MentorPort(Protocol):
 
     def get_decision(self, project_id: UUID, decision_id: UUID) -> DecisionDTO: ...
 
+    def open_final_review(self, project_id: UUID) -> DecisionDTO: ...
+
     def submit_decision(
         self,
         user_id: UUID,
@@ -132,6 +136,20 @@ class KnowledgePort(Protocol):
         message_id: UUID,
     ) -> list[SourceRefDTO]: ...
 
+    def record_message_sources(
+        self,
+        project_id: UUID,
+        message_id: UUID,
+        source_ids: list[str],
+    ) -> None: ...
+
+    def extract_text(
+        self,
+        name: str,
+        mime_type: str,
+        content: bytes,
+    ) -> ExtractionResultDTO: ...
+
 
 @runtime_checkable
 class EngineeringPort(Protocol):
@@ -160,6 +178,12 @@ class EngineeringPort(Protocol):
     ) -> ExportDTO: ...
 
     def get_export(self, project_id: UUID, export_id: UUID) -> ExportDTO: ...
+
+    def verified_release(
+        self,
+        project_id: UUID,
+        devops_decision_id: UUID,
+    ) -> ReleaseEvidenceDTO: ...
 
 
 @runtime_checkable
