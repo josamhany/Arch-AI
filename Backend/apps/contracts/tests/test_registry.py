@@ -16,13 +16,27 @@ def test_registry_reports_missing_real_service_clearly() -> None:
 
     registry = ServiceRegistry(
         backend_overrides={
+            "mentor": "mock",
+            "knowledge": "real",
+            "engineering": "mock",
+        }
+    )
+    with pytest.raises(ImproperlyConfigured, match="apps.intelligence.services"):
+        registry.knowledge()
+
+
+def test_registry_resolves_the_real_mentor() -> None:
+    from apps.contracts.registry import ServiceRegistry
+    from apps.orchestration.services import MentorService
+
+    registry = ServiceRegistry(
+        backend_overrides={
             "mentor": "real",
             "knowledge": "mock",
             "engineering": "mock",
         }
     )
-    with pytest.raises(ImproperlyConfigured, match="apps.orchestration.services"):
-        registry.mentor()
+    assert isinstance(registry.mentor(), MentorService)
 
 
 def test_registry_reports_http_backends_as_unconfigured() -> None:

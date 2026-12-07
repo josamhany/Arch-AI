@@ -132,4 +132,30 @@ class ServiceRegistry:
         return instance
 
 
+class NullConfirmedBriefReceiver:
+    """Accept a confirmed brief without starting an orchestration workflow."""
+
+    def accept_confirmed_brief(
+        self,
+        *,
+        confirmation_id,
+        user_id,
+        project_id,
+        brief,
+    ) -> None:
+        """Do nothing while the mentor backend is a mock."""
+        return None
+
+
+def confirmed_brief_receiver():
+    """Return the receiver that starts the workflow for a confirmed brief."""
+    from django.conf import settings
+
+    if settings.SERVICE_BACKENDS.get("mentor") == "mock":
+        return NullConfirmedBriefReceiver()
+    from apps.orchestration.services import ConfirmedBriefReceiver
+
+    return ConfirmedBriefReceiver()
+
+
 registry = ServiceRegistry()

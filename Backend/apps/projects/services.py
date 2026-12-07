@@ -2,7 +2,7 @@
 
 import hashlib
 from pathlib import Path
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from django.conf import settings
 from django.db import transaction
@@ -11,9 +11,10 @@ from apps.contracts.dtos import (
     DiscoveryResultDTO,
     DomainEvent,
     FileInput,
+    ProjectBriefDTO,
 )
 from apps.contracts.enums import EventType
-from apps.contracts.registry import registry
+from apps.contracts.registry import confirmed_brief_receiver, registry
 from apps.core.exceptions import Conflict, NotFound, PermissionDenied, ValidationFailed
 
 from .models import Project, ProjectFile, ProjectMember
@@ -251,14 +252,18 @@ class BriefService:
     @staticmethod
     @transaction.atomic
     def confirm(project: Project, user) -> list:
-        """Confirm the mentor brief and publish its domain event."""
-        if project.brief_confirmed:
+        """Confirm the mentor brief, start the workflow, publish its event."""
+        locked = Project.objects.select_for_update().get(pk=project.pk)
+        if locked.owner_id != user.pk:
+            raise PermissionDenied("Only the project owner can confirm the brief.")
+        if locked.brief_confirmed:
             raise Conflict("The project brief is already confirmed.")
-        if not project.brief.get("problem") or not project.brief.get("scope"):
+        brief = locked.brief or {}
+        if not brief.get("problem") or not brief.get("scope"):
             raise ValidationFailed("A brief with a problem and scope is required.")
-        project.brief_confirmed = True
-        project.status = "active"
-        project.save(update_fields=["brief_confirmed", "status", "updated_at"])
+        locked.brief_confirmed = True
+        locked.status = "active"
+        locked.save(update_fields=["brief_confirmed", "status", "updated_at"])
         from django.utils import timezone
 
         event = DomainEvent(
@@ -266,9 +271,25 @@ class BriefService:
             type=EventType.BRIEF_CONFIRMED,
             occurred_at=timezone.now(),
             user_id=user.pk,
-            project_id=project.pk,
+            project_id=locked.pk,
             stage_key=None,
             payload={},
         )
+        confirmed_brief_receiver().accept_confirmed_brief(
+            confirmation_id=event.event_id,
+            user_id=user.pk,
+            project_id=locked.pk,
+            brief=ProjectBriefDTO(
+                problem=brief.get("problem", ""),
+                target_users=list(brief.get("target_users") or []),
+                scope=list(brief.get("scope") or []),
+                assumptions=list(brief.get("assumptions") or []),
+                open_questions=list(brief.get("open_questions") or []),
+                source_file_ids=[
+                    UUID(str(item)) for item in (brief.get("source_file_ids") or [])
+                ],
+            ),
+        )
         transaction.on_commit(lambda: registry.event_sink().publish(event))
+        project.refresh_from_db()
         return []
