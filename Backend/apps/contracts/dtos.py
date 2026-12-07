@@ -356,6 +356,9 @@ class SearchFiltersDTO(ContractDTO):
     language: KnowledgeLanguage | None = None
     source_ids: list[str] | None = None
 
+    def __post_init__(self) -> None:
+        self.validate()
+
     def validate(self) -> None:
         for value, enum in (
             (self.stage_key, StageKey),

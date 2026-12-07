@@ -1,3 +1,4 @@
+from dataclasses import replace
 from uuid import uuid4
 
 import pytest
@@ -12,13 +13,13 @@ from apps.contracts.enums import (
 from apps.contracts.ports import KnowledgePort, PortValidationError
 
 
-def hit(method, cosine, keyword):
+def hit(method, cosine, keyword, *, content):
     return RetrievalHitDTO(
         "c",
         "s",
         "doc",
         "Title",
-        "",
+        content,
         None,
         None,
         "https://example.org",
@@ -39,10 +40,17 @@ def hit(method, cosine, keyword):
         (RetrievalMethod.KEYWORD, -0.1, 0.3),
     ],
 )
-def test_link_only_hit_round_trip(method, cosine, keyword):
-    value = hit(method, cosine, keyword)
+@pytest.mark.parametrize(
+    "content",
+    [
+        pytest.param("", id="link-only"),
+        pytest.param("Permitted excerpt.", id="text-bearing"),
+    ],
+)
+def test_hit_content_round_trip(method, cosine, keyword, content):
+    value = hit(method, cosine, keyword, content=content)
     assert RetrievalHitDTO.from_dict(value.to_dict()) == value
-    assert value.content == ""
+    assert value.to_dict()["content"] == content
 
 
 @pytest.mark.parametrize(
@@ -61,10 +69,49 @@ def test_link_only_hit_round_trip(method, cosine, keyword):
         ("retriever", "bogus"),
     ],
 )
-def test_invalid_score_or_provenance(field, value):
-    data = hit(RetrievalMethod.BOTH, 0.8, 0.2).to_dict()
-    with pytest.raises((ValueError, TypeError)):
+def test_constructor_rejects_invalid_score_or_provenance(field, value):
+    base = hit(RetrievalMethod.BOTH, 0.8, 0.2, content="Excerpt")
+    with pytest.raises(ValueError):
+        replace(base, **{field: value})
+
+
+@pytest.mark.parametrize(
+    "field,value,error",
+    [
+        ("rrf_score", None, TypeError),
+        ("rrf_score", "0.1", TypeError),
+        ("keyword_score", "0.2", ValueError),
+        ("retriever", "unknown", ValueError),
+    ],
+)
+def test_from_dict_rejects_invalid_wire_values(field, value, error):
+    data = hit(RetrievalMethod.BOTH, 0.8, 0.2, content="Excerpt").to_dict()
+    with pytest.raises(error):
         RetrievalHitDTO.from_dict(data | {field: value})
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        {"domain": "unknown"},
+        {"stage_key": "requirements"},
+        {"language": "fr"},
+        {"source_ids": "source"},
+        {"source_ids": [3]},
+        {"source_ids": [" "]},
+    ],
+)
+def test_constructor_rejects_invalid_filters(kwargs):
+    with pytest.raises(ValueError):
+        SearchFiltersDTO(**kwargs)
+
+
+def test_port_revalidates_mutable_source_ids(service_registry):
+    source_ids = ["s"]
+    filters = SearchFiltersDTO(source_ids=source_ids)
+    source_ids.append(" ")
+    with pytest.raises(PortValidationError):
+        service_registry.knowledge().search("question", uuid4(), uuid4(), filters)
 
 
 def test_filters_round_trip_and_enum_values():
@@ -87,9 +134,6 @@ def test_filters_round_trip_and_enum_values():
         {"project_id": "id"},
         {"user_id": None},
         {"filters": {}},
-        {"filters": SearchFiltersDTO(domain="unknown")},
-        {"filters": SearchFiltersDTO(source_ids=[3])},
-        {"filters": SearchFiltersDTO(source_ids=[" "])},
         {"top_k": 0},
         {"top_k": 11},
         {"top_k": True},
