@@ -108,9 +108,9 @@
         "D03"
       ],
       "title": "PostgreSQL Documentation",
-      "source_url": "https://www.postgresql.org/docs/15/",
+      "source_url": "https://www.postgresql.org/docs/16/",
       "publisher": "PostgreSQL Global Development Group",
-      "source_version": "PostgreSQL 15 manual (current 15.20); project requires 15+; exact ArchAI server major unconfirmed",
+      "source_version": "PostgreSQL 16.16 manual; project server major confirmed as 16 (postgres:16-alpine)",
       "publication_date": null,
       "accessed_at": "2026-12-03",
       "document_type": "Official database documentation",
