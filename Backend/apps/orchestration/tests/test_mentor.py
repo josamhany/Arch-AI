@@ -11,7 +11,12 @@ from django.test import TransactionTestCase, override_settings
 
 from apps.contracts.dtos import DecisionOptionDTO, DiscoveryResultDTO, ProjectBriefDTO
 from apps.contracts.enums import MentoringMode, StageKey
-from apps.contracts.ports import MentorPort, PortUnavailable, PortValidationError
+from apps.contracts.ports import (
+    KnowledgePort,
+    MentorPort,
+    PortUnavailable,
+    PortValidationError,
+)
 from apps.contracts.registry import ServiceRegistry
 from apps.core.exceptions import Conflict, NotFound, PermissionDenied
 from apps.gamification.models import XPEvent
@@ -348,7 +353,8 @@ class MentorTests(TransactionTestCase):
             self.assertEqual(WorkspaceService.blockers(project), [])
         self.assertEqual(MentorService().get_mode(self.p), MentoringMode.PAIR)
         ref = SourceRefDTO("fixture-source", "Fixture source", None, "v1")
-        self.s.knowledge = Mock()
+        self.s.knowledge = Mock(spec=KnowledgePort)
+        self.s.knowledge.search.return_value = []
         self.s.knowledge.get_sources_for_message.return_value = [ref]
         self.s.send_message(self.u, self.p, "Discuss the evidence", None)
         self.s.knowledge.get_sources_for_message.assert_called_once_with(

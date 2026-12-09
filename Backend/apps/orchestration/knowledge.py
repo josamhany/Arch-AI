@@ -36,6 +36,8 @@ def refresh_message_sources(project_id, message_id, knowledge=None):
         raise PortUnavailable(
             f"Message source retrieval returned invalid data: {exc}"
         ) from exc
+    except Exception as exc:
+        raise PortUnavailable("Message source retrieval is unavailable.") from exc
     with transaction.atomic():
         row = rows.select_for_update().get()
         if sources:

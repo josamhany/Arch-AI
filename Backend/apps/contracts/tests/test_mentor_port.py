@@ -57,7 +57,9 @@ def test_mentor_port_discovery_decision_retry_and_approval(
         project_id,
         decision.id,
         decision.options[0].id,
-        "I choose this option without giving supporting reasons.",
+        "too short"
+        if contract_backend == "mock"
+        else "I choose this option without giving supporting reasons.",
     )
     assert weak.status == DecisionStatus.NEEDS_REVISION
     if contract_backend == "mock":
