@@ -9,7 +9,7 @@ Official SEBoK release history identifies **v2.15 as current**, released 2026-11
 
 ## S06 disposition
 
-The catalog points to the versioned PostgreSQL 15 manual as the review baseline, per user direction, because the project requires PostgreSQL 15+. The current official versioned manual is PostgreSQL 15.20; the global index separately lists PostgreSQL 19 as current. This is a documentation-index/current-release versus project-baseline distinction, not a broken link. The actual ArchAI server major remains unconfirmed and the catalog must be updated when the team confirms it. **Final status: Approved with limitations.** Limitation: version alignment with the deployed server is pending; lift by confirming the server major and pinning its matching manual if different.
+The catalog points to the versioned PostgreSQL 16 manual, matching the confirmed ArchAI server major (`postgres:16-alpine`). The PostgreSQL 16.16 manual is the cataloged minor baseline; the global index separately lists PostgreSQL 19 as current. This is a documentation-index/current-release versus project-baseline distinction, not a broken link. **Final status: Approved with limitations.** Limitation: this baseline follows the confirmed PostgreSQL 16 project runtime; revise it if the server major changes.
 
 ## S15 edition comparison
 
@@ -81,13 +81,13 @@ OWASP's official project identifies the 2026 Top 10 as its latest edition, publi
 **Final status: Approved with limitations.**
 - **Authority:** Official PostgreSQL Global Development Group.
 - **Accuracy:** Official source identity/content checked; use the source-specific version and the catalog caveat where applicable.
-- **Freshness:** PostgreSQL 15.20 manual under the PostgreSQL 15 version path; global index lists v19 as current.
+- **Freshness:** PostgreSQL 16.16 manual under the PostgreSQL 16 version path; global index lists v19 as current.
 - **Relevance:** Core D03 SQL/index/transactions.
-- **Traceability:** Versioned v15 canonical link; source discrepancy recorded.
+- **Traceability:** Versioned v16 canonical link; project baseline confirmed by `postgres:16-alpine`.
 - **Licensing and reuse:** PostgreSQL docs notice; cite/link.
 - **Coverage:** Broad DB docs; pgvector separate.
 - **Security and trust:** No commands executed.
-- **Limitation / what lifts it:** Exact ArchAI server major is unconfirmed; project requires 15+. Update the catalog when the team confirms the server major, and pin its matching manual if needed.
+- **Limitation / what lifts it:** The source tracks the confirmed PostgreSQL 16 project runtime, while the global index lists a newer major; revisit the manual if ArchAI changes its server major.
 
 ### S07 — pgvector official repository and README
 **Final status: Approved.**
@@ -316,7 +316,7 @@ OWASP's official project identifies the 2026 Top 10 as its latest edition, publi
 
 ### Outdated/conflicting/vendor-biased sources
 - S02 v2.14 download result was stale; official release history confirms v2.15 current.
-- S06 global index lists PostgreSQL 19 while the selected project baseline is the PostgreSQL 15 manual (currently 15.20); actual server major is unconfirmed.
+- S06 global index lists PostgreSQL 19 while the selected project baseline is the PostgreSQL 16 manual (currently 16.16); the project runtime is confirmed as `postgres:16-alpine`.
 - S15 now uses OWASP 2026; 2025 is retained as the previous edition. The 2026 page gives CC BY-SA 4.0 terms unless otherwise noted.
 - S05 ATAM paper is from 1998; use as historical method reference, not sole current architecture source. S13 (2023) should be monitored for a new edition.
 - No direct factual contradiction was established. AWS (S03) and Azure (S04) are vendor-biased and need SEI or other neutral counterweights. Docker (S18) and GitHub (S19) are tool-specific; use only if selected.

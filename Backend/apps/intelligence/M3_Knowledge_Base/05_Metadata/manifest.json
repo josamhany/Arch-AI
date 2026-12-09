@@ -44,8 +44,8 @@
     },
     {
       "path": "04_Evaluation/evaluation_dataset.csv",
-      "sha256": "f3d51feef2a448a671d73335931b1e95a13b6fbcaae55d94b00608629b5d0f5f",
-      "bytes": 42700
+      "sha256": "f60a5a1ed13b0220484fcfdfe4d2b13bdba27e7de03d260aebe170dd7b7e1803",
+      "bytes": 42804
     },
     {
       "path": "04_Evaluation/evaluation_dataset.json",
@@ -204,28 +204,28 @@
     },
     {
       "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-01_RELATIONAL_MODELING.md",
-      "sha256": "1f57a70cfb6250072604d546c2bb9c1ae48631473809e7ebc2d8eca1ec8dbfc8",
-      "bytes": 4101
+      "sha256": "caa68d8fd32bc5c1dd5c44848cd2850132fbbe69d0ad21854a23c321669e444e",
+      "bytes": 4105
     },
     {
       "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-02_TRANSACTIONS_AND_CONCURRENCY.md",
-      "sha256": "e72896f4354ba1f0d13fe95fa3a00d68930fb1944a77d75744bf42f7db8cb410",
-      "bytes": 4008
+      "sha256": "6fffbf32243eb6fc8838bae91d1a99dc91c6165b10c3a9c617354756d38b3210",
+      "bytes": 4012
     },
     {
       "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-03_INDEXES_AND_QUERY_PLANS.md",
-      "sha256": "311fcd301da50f99700ee7479d8354267377dc60bbefebccd9efc31c546e1fa9",
-      "bytes": 4179
+      "sha256": "bd1a298521efbaa47efa1385886a72ad8223c626200d4d7fac7b1035e1ccaede",
+      "bytes": 4183
     },
     {
       "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-04_JSONB_AND_VECTOR_DATA.md",
-      "sha256": "d8bf12f972fe34168d8346768a02c8110c31d06b1edf8ddaca92692792b53f9f",
-      "bytes": 3774
+      "sha256": "21243c2df6468f4ba13402bdc3360b2c2c134edacaa4290721ed5f47ba74ef9f",
+      "bytes": 3778
     },
     {
       "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-05_BACKUPS_MIGRATIONS_LIFECYCLE.md",
-      "sha256": "3604d43c27ddc18a43db60b042c9f282b1de37964cca4db1680a9c08611a68aa",
-      "bytes": 3906
+      "sha256": "6280dec02b7d0affe09e0cb73243a3b983d726bb0952ec6e2a7ee04c3af8de83",
+      "bytes": 3910
     },
     {
       "path": "03_Curated_Knowledge/D04_AI_ML_RAG/D04-PILOT-01_RAG_BASICS.md",
@@ -349,8 +349,8 @@
     },
     {
       "path": "01_Source_Catalog/SOURCE_QUALITY_REVIEW.md",
-      "sha256": "4a4bfd5b492bff16da0f43af8359f76cf75e3b2b81125950b8a2818c5003b438",
-      "bytes": 25121
+      "sha256": "4c223a2c2d3bfe0444625ebcab9be0efac64e442175cfe5f5625ff6e9c433e70",
+      "bytes": 25005
     },
     {
       "path": "01_Source_Catalog/SOURCE_CHANGELOG.md",
@@ -363,7 +363,7 @@
       "bytes": 1121
     }
   ],
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-09",
   "phase8_coverage_analysis": "complete",
   "phase9_final_handoff": "complete",
   "ingestion_ready": false,
