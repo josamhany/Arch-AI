@@ -12,7 +12,13 @@ from django.db import transaction
 from django.urls import reverse
 from django.utils import timezone
 
-from apps.contracts.dtos import ArtifactDTO, DomainEvent, ExportDTO, StageDTO
+from apps.contracts.dtos import (
+    ArtifactDTO,
+    DomainEvent,
+    ExportDTO,
+    ReleaseEvidenceDTO,
+    StageDTO,
+)
 from apps.contracts.enums import (
     ArtifactFormat,
     ArtifactStatus,
@@ -27,7 +33,7 @@ from apps.contracts.ports import EventSink, PortUnavailable
 from apps.core.exceptions import Conflict, NotFound, PermissionDenied, ValidationFailed
 from apps.projects.models import Project
 
-from .models import ArtifactRecord, ExportRecord
+from .models import ArtifactRecord, ExportRecord, ReleaseRecord
 
 logger = logging.getLogger(__name__)
 
@@ -250,6 +256,28 @@ class EngineeringService:
         if export is None:
             raise NotFound("Export was not found.")
         return self._export_dto(export)
+
+    def verified_release(
+        self,
+        project_id: UUID,
+        devops_decision_id: UUID,
+    ) -> ReleaseEvidenceDTO:
+        """Return evidence only for the exact project and approved plan UUID."""
+        record = ReleaseRecord.objects.filter(
+            project_id=project_id,
+            devops_decision_id=devops_decision_id,
+        ).first()
+        if record is None:
+            raise PortUnavailable(
+                "No verified release record exists for this project and DevOps "
+                "decision."
+            )
+        return ReleaseEvidenceDTO(
+            project_id=record.project_id,
+            devops_decision_id=record.devops_decision_id,
+            deployment_ref=record.deployment_ref,
+            verification_ref=record.verification_ref,
+        )
 
     @staticmethod
     def _project(project_id: UUID) -> Project:

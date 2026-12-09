@@ -11,7 +11,7 @@ from apps.contracts.dtos import DomainEvent
 from apps.core.exceptions import NotFound
 from apps.projects.models import Project
 
-from .models import Achievement, UserAchievement, XPEvent
+from .models import Achievement, ProcessedDomainEvent, UserAchievement, XPEvent
 from .rules import XP_TABLE, level_for, xp_for_next, xp_into_level
 
 logger = logging.getLogger(__name__)
@@ -56,6 +56,12 @@ class GamificationService:
     @transaction.atomic
     def handle_event(cls, event: DomainEvent) -> list[Achievement]:
         """Apply one typed domain event and return badges earned by it."""
+        _, created = ProcessedDomainEvent.objects.get_or_create(
+            event_id=event.event_id
+        )
+        if not created:
+            logger.info("Ignoring duplicate domain event event_id=%s", event.event_id)
+            return []
         user = User.objects.filter(pk=event.user_id).first()
         if user is None:
             raise NotFound("Event user was not found.")

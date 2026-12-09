@@ -6,8 +6,14 @@ from uuid import UUID
 
 from apps.core.exceptions import NotFound
 
-from ..dtos import CompetencyDTO, SourceRefDTO
-from ..enums import CompetencyArea
+from ..dtos import (
+    CompetencyDTO,
+    ExtractionResultDTO,
+    RetrievalHitDTO,
+    SearchFiltersDTO,
+    SourceRefDTO,
+)
+from ..enums import CompetencyArea, ExtractionStatus
 from ..ports import PortUnavailable, PortValidationError
 
 
@@ -20,11 +26,40 @@ class MockKnowledge:
     ) -> None:
         self._profile_loader = profile_loader or self._load_profile
         self._test_profiles: dict[UUID, dict[str, int]] = {}
+        self._message_sources: dict[tuple[UUID, UUID], list[str]] = {}
 
     def set_profile_scores(self, user_id: UUID, scores: Mapping[str, int]) -> None:
         """Supply profile scores to the in-memory mock in isolated contract tests."""
         self._validate_scores(scores)
         self._test_profiles[user_id] = dict(scores)
+
+    def search(
+        self,
+        query: str,
+        project_id: UUID,
+        user_id: UUID,
+        filters: SearchFiltersDTO | None = None,
+        top_k: int = 5,
+    ) -> list[RetrievalHitDTO]:
+        if not isinstance(query, str) or not query.strip():
+            raise PortValidationError("Expected a nonblank query.")
+        if not isinstance(project_id, UUID) or not isinstance(user_id, UUID):
+            raise PortValidationError("Expected project and user UUIDs.")
+        if type(top_k) is not int or not 1 <= top_k <= 10:
+            raise PortValidationError("Expected top_k between 1 and 10.")
+        if filters is not None:
+            if not isinstance(filters, SearchFiltersDTO):
+                raise PortValidationError("Expected SearchFiltersDTO.")
+            try:
+                filters.validate()
+            except ValueError as exc:
+                raise PortValidationError(str(exc)) from exc
+            if filters.stage_key is not None:
+                raise PortValidationError(
+                    "Stage filtering is unavailable until stage/domain semantics "
+                    "are approved."
+                )
+        return []
 
     def get_competency(
         self,
@@ -54,6 +89,44 @@ class MockKnowledge:
     ) -> list[SourceRefDTO]:
         """Return no citations because the deterministic mock uses no sources."""
         return []
+
+    def record_message_sources(
+        self,
+        project_id: UUID,
+        message_id: UUID,
+        source_ids: list[str],
+    ) -> None:
+        """Retain message-source associations for contract-compatible calls."""
+        if not isinstance(project_id, UUID) or not isinstance(message_id, UUID):
+            raise PortValidationError("Expected project and message UUIDs.")
+        if not isinstance(source_ids, list) or not all(
+            isinstance(source_id, str) and source_id.strip()
+            for source_id in source_ids
+        ):
+            raise PortValidationError("Expected nonblank source IDs.")
+        self._message_sources[(project_id, message_id)] = list(
+            dict.fromkeys(source_ids)
+        )
+
+    def extract_text(
+        self,
+        name: str,
+        mime_type: str,
+        content: bytes,
+    ) -> ExtractionResultDTO:
+        """Decode simple text files without pretending to parse binary formats."""
+        if not isinstance(content, bytes):
+            raise PortValidationError("File content must be bytes.")
+        if name.lower().endswith((".txt", ".md")):
+            try:
+                text = content.decode("utf-8-sig").strip()
+            except UnicodeDecodeError:
+                return ExtractionResultDTO(ExtractionStatus.FAILED, "")
+            return ExtractionResultDTO(
+                ExtractionStatus.OK if text else ExtractionStatus.FAILED,
+                text,
+            )
+        return ExtractionResultDTO(ExtractionStatus.UNSUPPORTED, "")
 
     @staticmethod
     def _validate_scores(scores: Mapping[str, int]) -> None:

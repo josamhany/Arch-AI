@@ -9,7 +9,7 @@ from uuid import NAMESPACE_URL, UUID, uuid5
 
 from apps.core.exceptions import NotFound
 
-from ..dtos import ArtifactDTO, ExportDTO, StageDTO
+from ..dtos import ArtifactDTO, ExportDTO, ReleaseEvidenceDTO, StageDTO
 from ..enums import (
     ArtifactFormat,
     ArtifactStatus,
@@ -19,6 +19,7 @@ from ..enums import (
     StageKey,
     StageStatus,
 )
+from ..ports import PortUnavailable
 
 
 class MockEngineering:
@@ -109,6 +110,14 @@ class MockEngineering:
         if export is None:
             raise NotFound("Export was not found.")
         return export
+
+    def verified_release(
+        self,
+        project_id: UUID,
+        devops_decision_id: UUID,
+    ) -> ReleaseEvidenceDTO:
+        """Do not fabricate external deployment verification in the mock."""
+        raise PortUnavailable("The mock has no externally verified release record.")
 
     def _project_artifacts(self, project_id: UUID) -> dict[UUID, ArtifactDTO]:
         if project_id not in self._artifacts:

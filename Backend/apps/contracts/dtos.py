@@ -1,5 +1,6 @@
 """Typed, JSON-safe data transfer objects shared across member boundaries."""
 
+import math
 import types
 from collections.abc import Mapping
 from dataclasses import dataclass, fields, is_dataclass
@@ -17,8 +18,12 @@ from .enums import (
     EventType,
     ExportKind,
     ExportStatus,
+    ExtractionStatus,
+    KnowledgeDomain,
+    KnowledgeLanguage,
     MentoringMode,
     MessageRole,
+    RetrievalMethod,
     StageKey,
     StageStatus,
 )
@@ -172,6 +177,14 @@ class FileInput(ContractDTO):
 
 
 @dataclass(frozen=True, slots=True)
+class ExtractionResultDTO(ContractDTO):
+    """Extracted text and outcome for an uploaded project file."""
+
+    status: ExtractionStatus
+    text: str
+
+
+@dataclass(frozen=True, slots=True)
 class ProjectBriefDTO(ContractDTO):
     """Discovery output describing the product problem and scope."""
 
@@ -311,6 +324,16 @@ class ExportDTO(ContractDTO):
 
 
 @dataclass(frozen=True, slots=True)
+class ReleaseEvidenceDTO(ContractDTO):
+    """Externally verified deployment evidence bound to a DevOps decision."""
+
+    project_id: UUID
+    devops_decision_id: UUID
+    deployment_ref: str
+    verification_ref: str
+
+
+@dataclass(frozen=True, slots=True)
 class CompetencyDTO(ContractDTO):
     """Competency score and evidence summary for one area."""
 
@@ -343,3 +366,61 @@ class DomainEvent(ContractDTO):
     project_id: UUID | None
     stage_key: StageKey | None
     payload: dict[str, Any]
+
+
+@dataclass(frozen=True, slots=True)
+class SearchFiltersDTO(ContractDTO):
+    stage_key: StageKey | None = None
+    domain: KnowledgeDomain | None = None
+    language: KnowledgeLanguage | None = None
+    source_ids: list[str] | None = None
+
+    def validate(self) -> None:
+        for value, enum in (
+            (self.stage_key, StageKey),
+            (self.domain, KnowledgeDomain),
+            (self.language, KnowledgeLanguage),
+        ):
+            if value is not None and not isinstance(value, enum):
+                raise ValueError(f"Expected {enum.__name__}.")
+        if self.source_ids is not None and (
+            not isinstance(self.source_ids, list)
+            or not all(isinstance(s, str) and s.strip() for s in self.source_ids)
+        ):
+            raise ValueError("Expected a list of nonblank source IDs.")
+
+
+@dataclass(frozen=True, slots=True)
+class RetrievalHitDTO(ContractDTO):
+    chunk_id: str
+    source_id: str
+    document_id: str
+    title: str
+    content: str
+    section: str | None
+    page: int | None
+    url: str | None
+    version: str | None
+    cosine_score: float | None
+    keyword_score: float | None
+    rrf_score: float
+    retriever: RetrievalMethod
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.retriever, RetrievalMethod):
+            raise ValueError("Invalid retrieval method.")
+        for score in (self.rrf_score, self.keyword_score, self.cosine_score):
+            if score is not None and (
+                not isinstance(score, float) or not math.isfinite(score)
+            ):
+                raise ValueError("Expected a finite float score.")
+        if self.rrf_score is None or self.rrf_score < 0:
+            raise ValueError("RRF score must be nonnegative.")
+        if self.cosine_score is not None and not -1 <= self.cosine_score <= 1:
+            raise ValueError("Cosine score must be between -1 and 1.")
+        if self.keyword_score is not None and self.keyword_score < 0:
+            raise ValueError("Keyword score must be nonnegative.")
+        if self.retriever != RetrievalMethod.KEYWORD and self.cosine_score is None:
+            raise ValueError("Semantic admission requires a cosine score.")
+        if self.retriever != RetrievalMethod.SEMANTIC and self.keyword_score is None:
+            raise ValueError("Keyword admission requires a keyword score.")

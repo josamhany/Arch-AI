@@ -119,3 +119,13 @@ class XPEvent(models.Model):
             models.Index(fields=["user", "-created_at"], name="xp_user_created_idx"),
             models.Index(fields=["project"], name="xp_project_idx"),
         ]
+
+
+class ProcessedDomainEvent(models.Model):
+    """Receipt that makes event delivery idempotent, including zero-XP events."""
+
+    event_id = models.UUIDField(primary_key=True, editable=False)
+    processed_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        db_table = "processed_domain_events"

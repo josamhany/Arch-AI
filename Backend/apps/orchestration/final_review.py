@@ -1,13 +1,12 @@
 """Open a readiness decision only on independently verified release evidence."""
 
-from dataclasses import dataclass
 from typing import Protocol
 from uuid import UUID
 
 from django.db import transaction
 from django.utils import timezone
 
-from apps.contracts.dtos import ContractDTO
+from apps.contracts.dtos import ReleaseEvidenceDTO
 from apps.contracts.enums import EventType, StageKey
 from apps.contracts.ports import PortUnavailable
 from apps.core.exceptions import Conflict
@@ -26,18 +25,10 @@ from .stages import STAGES
 from .workflow import StageEngine
 
 
-@dataclass(frozen=True)
-class ReleaseEvidence(ContractDTO):
-    project_id: UUID
-    devops_decision_id: UUID
-    deployment_ref: str
-    verification_ref: str
-
-
 class ReleaseProvider(Protocol):
     def verified_release(
         self, project_id: UUID, devops_decision_id: UUID
-    ) -> ReleaseEvidence: ...
+    ) -> ReleaseEvidenceDTO: ...
 
 
 def release_snapshot(project_id):
@@ -85,7 +76,7 @@ class FinalReview:
             else configured("M2_RELEASE_PROVIDER")
         )
         receipt = invoke(
-            provider.verified_release, ReleaseEvidence, project_id, plan.pk
+            provider.verified_release, ReleaseEvidenceDTO, project_id, plan.pk
         )
         if (
             receipt.project_id != project_id

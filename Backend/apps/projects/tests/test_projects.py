@@ -2,6 +2,7 @@
 
 import pytest
 from django.contrib.auth import get_user_model
+from django.test import Client
 from rest_framework.test import APIClient
 
 from apps.projects.models import Project, ProjectMember
@@ -71,3 +72,24 @@ def test_registered_member_can_be_added_and_removed_by_owner():
     assert added.data["user"]["id"] == str(collaborator.pk)
     removed = client.delete(f"/api/v1/projects/{project_id}/members/{collaborator.pk}")
     assert removed.status_code == 204
+
+
+def test_projects_page_exposes_accessible_owner_member_management():
+    owner = get_user_model().objects.create_user(
+        "members-page@example.test",
+        "ArchAI-Secure-Password-42!",
+    )
+    owner.profile.onboarding_completed = True
+    owner.profile.save(update_fields=["onboarding_completed"])
+    client = Client()
+    client.force_login(owner)
+
+    response = client.get("/projects/")
+
+    assert response.status_code == 200
+    assert (
+        b"Project owners can add or remove collaborators and reviewers"
+        in response.content
+    )
+    assert b"data-projects-list" in response.content
+    assert b"js/pages/projects.js" in response.content

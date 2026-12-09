@@ -1,6 +1,7 @@
 """Project and upload use cases."""
 
 import hashlib
+import logging
 from pathlib import Path
 from uuid import UUID, uuid4
 
@@ -10,16 +11,19 @@ from django.db import transaction
 from apps.contracts.dtos import (
     DiscoveryResultDTO,
     DomainEvent,
+    ExtractionResultDTO,
     FileInput,
     ProjectBriefDTO,
 )
 from apps.contracts.enums import EventType
+from apps.contracts.ports import PortUnavailable
 from apps.contracts.registry import confirmed_brief_receiver, registry
 from apps.core.exceptions import Conflict, NotFound, PermissionDenied, ValidationFailed
 
 from .models import Project, ProjectFile, ProjectMember
 
 ALLOWED_EXTENSIONS = {".pdf", ".docx", ".txt", ".md"}
+logger = logging.getLogger(__name__)
 
 
 class FileTooLarge(ValidationFailed):
@@ -167,6 +171,32 @@ class FileService:
         storage_name = f"{uuid4().hex}_{original_name}"
         project_file.file.save(storage_name, upload, save=False)
         project_file.save()
+        try:
+            with project_file.file.open("rb") as stored_file:
+                extraction = registry.knowledge().extract_text(
+                    original_name,
+                    content_type,
+                    stored_file.read(),
+                )
+            if not isinstance(extraction, ExtractionResultDTO):
+                raise PortUnavailable(
+                    "Knowledge extraction returned an invalid response."
+                )
+            extraction = ExtractionResultDTO.from_dict(extraction.to_dict())
+        except PortUnavailable as exc:
+            logger.warning(
+                "File extraction unavailable; upload retained file_id=%s error=%s",
+                project_file.pk,
+                exc,
+            )
+            project_file.extracted_text = ""
+            project_file.extraction_status = "failed"
+        else:
+            project_file.extracted_text = extraction.text
+            project_file.extraction_status = extraction.status.value
+        project_file.save(
+            update_fields=["extracted_text", "extraction_status"],
+        )
         return project_file
 
     @staticmethod
@@ -204,7 +234,7 @@ class DiscoveryService:
                 file_id=item.pk,
                 name=item.original_name,
                 mime_type=item.mime_type,
-                text="",
+                text=item.extracted_text,
             )
             for item in selected_files
         ]

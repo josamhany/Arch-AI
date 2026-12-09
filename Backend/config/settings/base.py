@@ -98,6 +98,7 @@ INSTALLED_APPS = [
     "apps.gamification.apps.GamificationConfig",
     "apps.instructor.apps.InstructorConfig",
     "apps.orchestration.apps.OrchestrationConfig",
+    "apps.intelligence.apps.IntelligenceConfig",
     "apps.engineering.apps.EngineeringConfig",
 ]
 
@@ -232,6 +233,27 @@ if any(_service_backends.values()):
 else:
     _backends_value = env("SERVICE_BACKENDS")
 SERVICE_BACKENDS = parse_service_backends(_backends_value)
+
+M2_GENERATION_PROVIDER = env(
+    "M2_GENERATION_PROVIDER",
+    default="apps.orchestration.gemini.GeminiGenerationProvider",
+)
+M2_EVALUATION_PROVIDER = env(
+    "M2_EVALUATION_PROVIDER",
+    default="apps.intelligence.evaluation.DeterministicEvaluationProvider",
+)
+M2_RELEASE_PROVIDER = env(
+    "M2_RELEASE_PROVIDER",
+    default="apps.engineering.services.EngineeringService",
+)
+M3_SEMANTIC_COSINE_THRESHOLD = env.float(
+    "M3_SEMANTIC_COSINE_THRESHOLD",
+    default=0.75,
+)
+M3_KEYWORD_SCORE_RATIO = env.float("M3_KEYWORD_SCORE_RATIO", default=0.5)
+M3_CHUNK_CHARS = env.int("M3_CHUNK_CHARS", default=1800)
+M3_CHUNK_OVERLAP_CHARS = env.int("M3_CHUNK_OVERLAP_CHARS", default=180)
+COMMIT_SHA = env("COMMIT_SHA", default="unknown")
 
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"

@@ -25,6 +25,7 @@ class HealthView(APIView):
                     "status": "error",
                     "db": "error",
                     "contract_version": "1.0.0",
+                    "commit": settings.COMMIT_SHA,
                     "backends": settings.SERVICE_BACKENDS,
                 },
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -34,6 +35,7 @@ class HealthView(APIView):
                 "status": "ok",
                 "db": "ok",
                 "contract_version": "1.0.0",
+                "commit": settings.COMMIT_SHA,
                 "backends": settings.SERVICE_BACKENDS,
             }
         )

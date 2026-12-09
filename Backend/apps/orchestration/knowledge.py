@@ -30,10 +30,17 @@ def refresh_message_sources(project_id, message_id, knowledge=None):
         ):
             raise ValueError
         sources = [SourceRefDTO.from_dict(ref.to_dict()).to_dict() for ref in refs]
-    except Exception:
-        raise PortUnavailable("Message source retrieval is unavailable.") from None
+    except PortUnavailable:
+        raise
+    except (TypeError, ValueError) as exc:
+        raise PortUnavailable(
+            f"Message source retrieval returned invalid data: {exc}"
+        ) from exc
+    except Exception as exc:
+        raise PortUnavailable("Message source retrieval is unavailable.") from exc
     with transaction.atomic():
         row = rows.select_for_update().get()
-        row.sources = sources
-        row.save(update_fields=["sources"])
+        if sources:
+            row.sources = sources
+            row.save(update_fields=["sources"])
         return message_dto(row)

@@ -9,7 +9,7 @@ from django.core.management import call_command
 from django.test import TestCase as DatabaseTestCase
 from django.test import override_settings
 
-from apps.contracts.dtos import DecisionOptionDTO, ProjectBriefDTO
+from apps.contracts.dtos import DecisionOptionDTO, ProjectBriefDTO, ReleaseEvidenceDTO
 from apps.contracts.enums import MentoringMode, StageKey
 from apps.contracts.ports import PortUnavailable
 from apps.core.exceptions import Conflict
@@ -173,7 +173,6 @@ class SpecialistWorkflowTests(DatabaseTestCase):
         from apps.contracts.registry import ServiceRegistry
 
         from ..events import drain_project
-        from ..final_review import FinalReview, ReleaseEvidence
         from ..models import WorkflowCheckpoint
         from ..services import MentorService
         from .test_mentor import Sink
@@ -192,7 +191,7 @@ class SpecialistWorkflowTests(DatabaseTestCase):
             brief=ProjectBriefDTO("Release", [], ["Scope"], [], [], []),
         )
         with self.assertRaises(Conflict):
-            FinalReview().open(project.pk)
+            service.open_final_review(project.pk)
         for stage in STAGES[1:-1]:
             card = service.send_message(user.pk, project.pk, "Compare", None).decision
             self.assertEqual(card.stage_key, stage)
@@ -200,18 +199,23 @@ class SpecialistWorkflowTests(DatabaseTestCase):
                 user.pk, project.pk, card.id, "small", "Approved fixture reasoning"
             )
         with self.assertRaises(PortUnavailable):
-            FinalReview().open(project.pk)
+            service.open_final_review(project.pk)
         m4 = Mock()
-        m4.verified_release.return_value = ReleaseEvidence(
+        m4.verified_release.return_value = ReleaseEvidenceDTO(
             uuid4(), card.id, "dep", "ver"
         )
+        review_service = MentorService(
+            generation=provider,
+            evaluation=Evaluator(),
+            release_provider=m4,
+        )
         with self.assertRaises(PortUnavailable):
-            FinalReview(m4).open(project.pk)
-        m4.verified_release.return_value = ReleaseEvidence(
+            review_service.open_final_review(project.pk)
+        m4.verified_release.return_value = ReleaseEvidenceDTO(
             project.pk, card.id, "dep", "ver"
         )
-        final = FinalReview(m4).open(project.pk)
-        self.assertEqual(FinalReview().open(project.pk), final)
+        final = review_service.open_final_review(project.pk)
+        self.assertEqual(review_service.open_final_review(project.pk), final)
         result = service.send_message(user.pk, project.pk, "Show evidence", None)
         self.assertIn("dep", result.message.content_md)
         self.assertEqual(result.decision, final)

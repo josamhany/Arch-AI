@@ -120,3 +120,32 @@ class MessageRole(str, Enum):
     USER = "user"
     MENTOR = "mentor"
     SYSTEM = "system"
+
+
+class KnowledgeDomain(str, Enum):
+    D01 = "D01"
+    D02 = "D02"
+    D03 = "D03"
+    D04 = "D04"
+    D05 = "D05"
+    D06 = "D06"
+    D07 = "D07"
+    D08 = "D08"
+    D09 = "D09"
+
+
+class KnowledgeLanguage(str, Enum):
+    AR = "ar"
+    EN = "en"
+
+
+class RetrievalMethod(str, Enum):
+    SEMANTIC = "semantic"
+    KEYWORD = "keyword"
+    BOTH = "both"
+
+
+class ExtractionStatus(str, Enum):
+    OK = "ok"
+    FAILED = "failed"
+    UNSUPPORTED = "unsupported"
