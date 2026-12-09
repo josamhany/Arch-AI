@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "Approved",
   "schema_version": "0.1-draft",
   "created_at": "2026-12-05",
   "source_workbook": "M3_Knowledge_Base_Preparation.xlsx",
@@ -84,8 +84,8 @@
     },
     {
       "path": "05_Metadata/documents.json",
-      "sha256": "aee29070629c5c50053d956596ae684306f34b6ce011b1be5a04508aaa9e8411",
-      "bytes": 71954
+      "sha256": "8f7007f52bd82cbddc6b32a44a28eeed8c89f14bdc15c72949c065e1a9baaf0c",
+      "bytes": 71984
     },
     {
       "path": "05_Metadata/domains.json",
@@ -366,7 +366,7 @@
   "updated_at": "2026-12-09",
   "phase8_coverage_analysis": "complete",
   "phase9_final_handoff": "complete",
-  "ingestion_ready": false,
+  "ingestion_ready": true,
   "manifest_scope": {
     "purpose": "Integrity hashes for ingestion-preparation content and its source, evaluation, and schema metadata; this is not a hash inventory of every repository file.",
     "included": [
