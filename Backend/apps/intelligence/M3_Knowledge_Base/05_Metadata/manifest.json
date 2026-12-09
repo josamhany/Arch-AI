@@ -1,5 +1,5 @@
 {
-  "status": "Approved",
+  "status": "approved",
   "schema_version": "0.1-draft",
   "created_at": "2026-12-05",
   "source_workbook": "M3_Knowledge_Base_Preparation.xlsx",
@@ -84,7 +84,7 @@
     },
     {
       "path": "05_Metadata/documents.json",
-      "sha256": "8f7007f52bd82cbddc6b32a44a28eeed8c89f14bdc15c72949c065e1a9baaf0c",
+      "sha256": "f39fdc9336a2202b3f0849c126a3f71ed3842fbb57000019bf4a62eefd67bee0",
       "bytes": 71984
     },
     {

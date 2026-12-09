@@ -393,8 +393,8 @@
       "topics": [
         "Relational tables, keys, and constraints"
       ],
-      "quality_status": "Approved",
-      "review_status": "Approved",
+      "quality_status": "approved",
+      "review_status": "approved",
       "license_status": "limitations_recorded",
       "license_note": "Original wording; cite/link only. PostgreSQL documentation legal notice permits reuse subject to retaining notices; no source text reproduced.",
       "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-01_RELATIONAL_MODELING.md"
@@ -427,8 +427,8 @@
       "topics": [
         "Transactions and concurrent work"
       ],
-      "quality_status": "Approved",
-      "review_status": "Approved",
+      "quality_status": "approved",
+      "review_status": "approved",
       "license_status": "limitations_recorded",
       "license_note": "Original wording; cite/link only. PostgreSQL documentation legal notice permits reuse subject to retaining notices; no source text reproduced.",
       "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-02_TRANSACTIONS_AND_CONCURRENCY.md"
@@ -465,8 +465,8 @@
       "topics": [
         "Indexes and query plans"
       ],
-      "quality_status": "Approved",
-      "review_status": "Approved",
+      "quality_status": "approved",
+      "review_status": "approved",
       "license_status": "limitations_recorded",
       "license_note": "Original wording; cite/link only. PostgreSQL legal notice permits reuse with notices retained; pgvector is MIT-licensed and notices must be retained if reused. No source text reproduced.",
       "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-03_INDEXES_AND_QUERY_PLANS.md"
@@ -501,8 +501,8 @@
       "topics": [
         "JSONB and vector data in PostgreSQL"
       ],
-      "quality_status": "Approved",
-      "review_status": "Approved",
+      "quality_status": "approved",
+      "review_status": "approved",
       "license_status": "limitations_recorded",
       "license_note": "Original wording; cite/link only. PostgreSQL legal notice permits reuse with notices retained; pgvector is MIT-licensed and notices must be retained if reused. No source text reproduced.",
       "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-04_JSONB_AND_VECTOR_DATA.md"
@@ -532,8 +532,8 @@
       "topics": [
         "Backups, migrations, and data lifecycle"
       ],
-      "quality_status": "Approved",
-      "review_status": "Approved",
+      "quality_status": "approved",
+      "review_status": "approved",
       "license_status": "limitations_recorded",
       "license_note": "Original wording; cite/link only. PostgreSQL documentation legal notice permits reuse subject to retaining notices; no source text reproduced.",
       "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-05_BACKUPS_MIGRATIONS_LIFECYCLE.md"
