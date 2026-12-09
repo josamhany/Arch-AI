@@ -44,8 +44,8 @@
     },
     {
       "path": "04_Evaluation/evaluation_dataset.csv",
-      "sha256": "f60a5a1ed13b0220484fcfdfe4d2b13bdba27e7de03d260aebe170dd7b7e1803",
-      "bytes": 42804
+      "sha256": "f3d51feef2a448a671d73335931b1e95a13b6fbcaae55d94b00608629b5d0f5f",
+      "bytes": 42700
     },
     {
       "path": "04_Evaluation/evaluation_dataset.json",
@@ -84,8 +84,8 @@
     },
     {
       "path": "05_Metadata/documents.json",
-      "sha256": "097b473139a58a1db087e3aef2cfc5a7de8baf58a7dd34ef3065ae674be224de",
-      "bytes": 72054
+      "sha256": "aee29070629c5c50053d956596ae684306f34b6ce011b1be5a04508aaa9e8411",
+      "bytes": 71954
     },
     {
       "path": "05_Metadata/domains.json",
@@ -94,8 +94,8 @@
     },
     {
       "path": "05_Metadata/sources.json",
-      "sha256": "a711f602eea76d055dee85426dc0f83a38ce85b098dca9484bb61a49956f5724",
-      "bytes": 27973
+      "sha256": "5bd96824a3c647ee6e304df4b088ecc954cecc853ad1f04cdf715ad953898f32",
+      "bytes": 27958
     },
     {
       "path": "03_Curated_Knowledge/D06_Frontend_UX/D06-PILOT-01_ACCESSIBLE_FORMS_AND_LABELS.md",
