@@ -642,11 +642,11 @@ Constraints: UNIQUE `(project_id, user_id)`. Rule: every project has exactly one
 | mime_type | varchar(100) | NOT NULL |
 | size_bytes | integer | NOT NULL, CHECK > 0 |
 | sha256 | char(64) | NOT NULL |
-| M3 extraction output (`extracted_text`) | text | M3-owned; not stored in M1's `project_files` table; supplied to MentorPort through INT-011 handoff |
-| M3 extraction status (`extraction_status`) | varchar(12) | M3-owned; not stored in M1's `project_files` table |
+| extracted_text | text | NOT NULL, default empty; produced by M3 and persisted by M1 on its `project_files` row; supplied to MentorPort through INT-011 handoff |
+| extraction_status | varchar(12) | NOT NULL, default `pending`, CHECK in (`pending`, `ok`, `failed`, `unsupported`); produced by M3 and persisted by M1 on its `project_files` row |
 | created_at | timestamptz | NOT NULL |
 
-Constraints: UNIQUE `(project_id, sha256)` (reject duplicate content). Index: `(project_id, created_at)`.
+Constraints: CHECK `size_bytes > 0`; CHECK `extraction_status` in (`pending`, `ok`, `failed`, `unsupported`). `sha256` is a plain `CharField`; UNIQUE `(project_id, sha256)` is not yet implemented. Index: `(project_id, created_at)`.
 
 ## 9.8 `achievements` [TEAM] (catalog)
 
@@ -918,7 +918,7 @@ Python `typing.Protocol` classes. A member's service satisfies a port by providi
 
 - **`Project(BaseModel)`** (table `projects`): attributes in 9.5. Methods: `is_member(user) -> bool`, `role_of(user) -> str or None`, `archive() -> None` (sets status archived and `archived_at`), `__str__`.
 - **`ProjectMember(BaseModel)`** (table `project_members`): attributes in 9.6.
-- **`ProjectFile(BaseModel)`** (table `project_files`): original-upload metadata in 9.7. Method `delete_file() -> None` removes the stored file; M3 owns any extracted-text preview.
+- **`ProjectFile(BaseModel)`** (table `project_files`): original-upload metadata and M3-produced extracted text/status persisted by M1, as in 9.7. Methods: `delete_file() -> None` removes the stored file; `text_preview(n=300) -> str` returns the first `n` characters of `extracted_text`.
 - **`ProjectService`** (`projects/services.py`): `create(user, title, idea_text="") -> Project` (atomic: project + owner member; emits local `project.created` XP event), `update(project, user, **fields) -> Project` (owner only), `archive(project, user) -> None`, `add_member(project, user, email, role) -> ProjectMember` (owner only; target must exist, A-032: collaborators must already be registered), `remove_member(project, user, member_user_id) -> None` (owner cannot remove self), `apply_stage_cache(project_id, stage_key, pct) -> None` (called by `PlatformEventSink` only).
 - **`selectors.py`**: `projects_for_user(user, status=None) -> QuerySet[Project]`, `get_project_for_user(user, project_id) -> Project` (raises `NotFound` when user is not a member, including instructors who are not assigned), `get_project_for_instructor(instructor, project_id) -> Project`.
 - **`FileService`**: constants `ALLOWED_MIME_TYPES = {"application/pdf", DOCX mime, "text/plain", "text/markdown"}`, `ALLOWED_EXTENSIONS = {".pdf", ".docx", ".txt", ".md"}`, `MAX_BYTES`, `MAX_FILES_PER_PROJECT`; methods `validate(upload) -> None` (checks extension, size, magic bytes for PDF and DOCX zip signature, filename sanitising), `save(project, user, upload) -> ProjectFile` (hash, dedupe, store under `projects/<project_id>/<uuid>_<safe_name>`), `delete(file, user) -> None`, `open_for_download(file, user)`. M3 owns extraction and supplies extracted text to MentorPort without direct access to M1's database tables (INT-011).
@@ -1133,7 +1133,7 @@ Base URL `/api/v1/`. All endpoints are JSON unless noted. All endpoint definitio
 ```
 **File**
 ```json
-{"id": "uuid", "original_name": "proposal.pdf", "mime_type": "application/pdf", "size_bytes": 182233, "created_at": "...", "download_url": "/api/v1/projects/<id>/files/<fid>/download"}
+{"id": "uuid", "original_name": "proposal.pdf", "mime_type": "application/pdf", "size_bytes": 182233, "extraction_status": "ok", "text_preview": "Extracted text preview...", "created_at": "...", "download_url": "/api/v1/projects/<id>/files/<fid>/download"}
 ```
 **Stage** (`StageDTO`)
 ```json

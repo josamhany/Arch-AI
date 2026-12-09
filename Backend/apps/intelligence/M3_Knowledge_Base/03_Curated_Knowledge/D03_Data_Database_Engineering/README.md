@@ -34,7 +34,7 @@ This README preserves the approved workbook taxonomy only. Future claims must tr
 4. [JSONB and vector data](D03-PILOT-04_JSONB_AND_VECTOR_DATA.md)
 5. [Backups, migrations, and data lifecycle](D03-PILOT-05_BACKUPS_MIGRATIONS_LIFECYCLE.md)
 
-The drafts use original wording, cite S06 (PostgreSQL 15 manual) and S07 (pgvector v0.8.7) where applicable, include common mistakes, and mark unsupported project-specific topics as **needs verification**. The exact ArchAI PostgreSQL server major and pgvector availability remain unconfirmed. Migration, normalization, retention, and operational recovery policies need further approved sources or project evidence.
+The drafts use original wording, cite S06 (PostgreSQL 16 manual) and S07 (pgvector v0.8.7) where applicable, include common mistakes, and mark unsupported project-specific topics as **needs verification**. The ArchAI PostgreSQL server major is confirmed as 16; pgvector availability remains unconfirmed. Migration, normalization, retention, and operational recovery policies need further approved sources or project evidence.
 
 ## Scope boundary
 

@@ -374,17 +374,17 @@
         "S06"
       ],
       "source_urls": [
-        "https://www.postgresql.org/docs/15/ddl-basics.html",
-        "https://www.postgresql.org/docs/15/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS",
-        "https://www.postgresql.org/docs/15/ddl-constraints.html#DDL-CONSTRAINTS-FK",
-        "https://www.postgresql.org/docs/15/ddl-schemas.html",
-        "https://www.postgresql.org/docs/15/ddl-constraints.html"
+        "https://www.postgresql.org/docs/16/ddl-basics.html",
+        "https://www.postgresql.org/docs/16/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS",
+        "https://www.postgresql.org/docs/16/ddl-constraints.html#DDL-CONSTRAINTS-FK",
+        "https://www.postgresql.org/docs/16/ddl-schemas.html",
+        "https://www.postgresql.org/docs/16/ddl-constraints.html"
       ],
       "publishers": [
         "PostgreSQL Global Development Group"
       ],
       "source_versions": {
-        "S06": "PostgreSQL 15 manual; 15.20 listed as current minor at catalog review; ArchAI server major unconfirmed"
+        "S06": "PostgreSQL 16.16 manual; project server major confirmed as 16 (postgres:16-alpine)"
       },
       "publication_date": null,
       "accessed_at": "2026-12-05",
@@ -393,8 +393,8 @@
       "topics": [
         "Relational tables, keys, and constraints"
       ],
-      "quality_status": "draft",
-      "review_status": "draft",
+      "quality_status": "approved",
+      "review_status": "approved",
       "license_status": "limitations_recorded",
       "license_note": "Original wording; cite/link only. PostgreSQL documentation legal notice permits reuse subject to retaining notices; no source text reproduced.",
       "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-01_RELATIONAL_MODELING.md"
@@ -408,17 +408,17 @@
         "S06"
       ],
       "source_urls": [
-        "https://www.postgresql.org/docs/15/tutorial-transactions.html",
-        "https://www.postgresql.org/docs/15/transaction-iso.html",
-        "https://www.postgresql.org/docs/15/mvcc-serialization-failure-handling.html",
-        "https://www.postgresql.org/docs/15/explicit-locking.html#LOCKING-DEADLOCKS",
-        "https://www.postgresql.org/docs/15/mvcc.html"
+        "https://www.postgresql.org/docs/16/tutorial-transactions.html",
+        "https://www.postgresql.org/docs/16/transaction-iso.html",
+        "https://www.postgresql.org/docs/16/mvcc-serialization-failure-handling.html",
+        "https://www.postgresql.org/docs/16/explicit-locking.html#LOCKING-DEADLOCKS",
+        "https://www.postgresql.org/docs/16/mvcc.html"
       ],
       "publishers": [
         "PostgreSQL Global Development Group"
       ],
       "source_versions": {
-        "S06": "PostgreSQL 15 manual; 15.20 listed as current minor at catalog review; ArchAI server major unconfirmed"
+        "S06": "PostgreSQL 16.16 manual; project server major confirmed as 16 (postgres:16-alpine)"
       },
       "publication_date": null,
       "accessed_at": "2026-12-05",
@@ -427,8 +427,8 @@
       "topics": [
         "Transactions and concurrent work"
       ],
-      "quality_status": "draft",
-      "review_status": "draft",
+      "quality_status": "approved",
+      "review_status": "approved",
       "license_status": "limitations_recorded",
       "license_note": "Original wording; cite/link only. PostgreSQL documentation legal notice permits reuse subject to retaining notices; no source text reproduced.",
       "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-02_TRANSACTIONS_AND_CONCURRENCY.md"
@@ -443,19 +443,19 @@
         "S07"
       ],
       "source_urls": [
-        "https://www.postgresql.org/docs/15/indexes.html",
-        "https://www.postgresql.org/docs/15/indexes-types.html",
-        "https://www.postgresql.org/docs/15/indexes-examine.html",
-        "https://www.postgresql.org/docs/15/sql-explain.html",
+        "https://www.postgresql.org/docs/16/indexes.html",
+        "https://www.postgresql.org/docs/16/indexes-types.html",
+        "https://www.postgresql.org/docs/16/indexes-examine.html",
+        "https://www.postgresql.org/docs/16/sql-explain.html",
         "https://github.com/pgvector/pgvector/tree/v0.8.7#indexing",
-        "https://www.postgresql.org/docs/15/using-explain.html"
+        "https://www.postgresql.org/docs/16/using-explain.html"
       ],
       "publishers": [
         "PostgreSQL Global Development Group",
         "pgvector maintainers"
       ],
       "source_versions": {
-        "S06": "PostgreSQL 15 manual; 15.20 listed as current minor at catalog review; ArchAI server major unconfirmed",
+        "S06": "PostgreSQL 16.16 manual; project server major confirmed as 16 (postgres:16-alpine)",
         "S07": "pgvector v0.8.7 (released 2026-10-01); 0.9.0 was marked unreleased in catalog"
       },
       "publication_date": null,
@@ -465,8 +465,8 @@
       "topics": [
         "Indexes and query plans"
       ],
-      "quality_status": "draft",
-      "review_status": "draft",
+      "quality_status": "approved",
+      "review_status": "approved",
       "license_status": "limitations_recorded",
       "license_note": "Original wording; cite/link only. PostgreSQL legal notice permits reuse with notices retained; pgvector is MIT-licensed and notices must be retained if reused. No source text reproduced.",
       "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-03_INDEXES_AND_QUERY_PLANS.md"
@@ -481,8 +481,8 @@
         "S07"
       ],
       "source_urls": [
-        "https://www.postgresql.org/docs/15/datatype-json.html",
-        "https://www.postgresql.org/docs/15/datatype-json.html#JSON-INDEXING",
+        "https://www.postgresql.org/docs/16/datatype-json.html",
+        "https://www.postgresql.org/docs/16/datatype-json.html#JSON-INDEXING",
         "https://github.com/pgvector/pgvector/tree/v0.8.7",
         "https://github.com/pgvector/pgvector/tree/v0.8.7#indexing"
       ],
@@ -491,7 +491,7 @@
         "pgvector maintainers"
       ],
       "source_versions": {
-        "S06": "PostgreSQL 15 manual; 15.20 listed as current minor at catalog review; ArchAI server major unconfirmed",
+        "S06": "PostgreSQL 16.16 manual; project server major confirmed as 16 (postgres:16-alpine)",
         "S07": "pgvector v0.8.7 (released 2026-10-01); 0.9.0 was marked unreleased in catalog"
       },
       "publication_date": null,
@@ -501,8 +501,8 @@
       "topics": [
         "JSONB and vector data in PostgreSQL"
       ],
-      "quality_status": "draft",
-      "review_status": "draft",
+      "quality_status": "approved",
+      "review_status": "approved",
       "license_status": "limitations_recorded",
       "license_note": "Original wording; cite/link only. PostgreSQL legal notice permits reuse with notices retained; pgvector is MIT-licensed and notices must be retained if reused. No source text reproduced.",
       "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-04_JSONB_AND_VECTOR_DATA.md"
@@ -516,14 +516,14 @@
         "S06"
       ],
       "source_urls": [
-        "https://www.postgresql.org/docs/15/backup.html",
-        "https://www.postgresql.org/docs/15/continuous-archiving.html"
+        "https://www.postgresql.org/docs/16/backup.html",
+        "https://www.postgresql.org/docs/16/continuous-archiving.html"
       ],
       "publishers": [
         "PostgreSQL Global Development Group"
       ],
       "source_versions": {
-        "S06": "PostgreSQL 15 manual; 15.20 listed as current minor at catalog review; ArchAI server major unconfirmed"
+        "S06": "PostgreSQL 16.16 manual; project server major confirmed as 16 (postgres:16-alpine)"
       },
       "publication_date": null,
       "accessed_at": "2026-12-05",
@@ -532,8 +532,8 @@
       "topics": [
         "Backups, migrations, and data lifecycle"
       ],
-      "quality_status": "draft",
-      "review_status": "draft",
+      "quality_status": "approved",
+      "review_status": "approved",
       "license_status": "limitations_recorded",
       "license_note": "Original wording; cite/link only. PostgreSQL documentation legal notice permits reuse subject to retaining notices; no source text reproduced.",
       "path": "03_Curated_Knowledge/D03_Data_Database_Engineering/D03-PILOT-05_BACKUPS_MIGRATIONS_LIFECYCLE.md"
