@@ -489,7 +489,11 @@ def _verify_manifest(
 
 def _license_level(license_status: object) -> str:
     """Map only explicit corpus reuse statuses to the reusable level."""
-    normalized = str(license_status or "").strip().casefold()
+    normalized = (
+        license_status.strip().casefold()
+        if isinstance(license_status, str)
+        else ""
+    )
     if normalized in {"reusable", "cleared_for_reuse"}:
         return LicenseLevel.REUSABLE
     return LicenseLevel.LINK_ONLY
