@@ -85,7 +85,7 @@ Backend/
 │   ├── gamification/       # XP ledger, levels, 12 badges, PlatformEventSink, /internal/events
 │   ├── instructor/         # InstructorAssignment, learner list, project report (graceful port degradation)
 │   ├── orchestration/      # Real MentorPort and ten-stage workflow (M2)
-│   ├── intelligence/       # README-only placeholder; real port not delivered (M3)
+│   ├── intelligence/       # Knowledge retrieval, embeddings, competency, and deterministic evaluation (M3)
 │   └── engineering/        # Persistent artifacts and ZIP exports (M4)
 ├── templates/              # Django HTML shells (landing, auth, onboarding, projects, discovery, workspace, dashboard, me, instructor, 403/404/500)
 ├── static/
@@ -112,7 +112,7 @@ Backend/
 | Instructor Dashboard & Project Report | **Built (hybrid)** | Assignments in M1; competency remains on the KnowledgePort mock until M3 is delivered; AI share uses the selected MentorPort |
 | Real AI Tech Lead and Stage Engine | **Built (M2)** | `apps/orchestration` provides discovery, mentoring, ten stages, decisions, and recoverable events |
 | Decision Evaluator and Knowledge Base | **Blocked (M3)** | `apps/intelligence` has no implementation files in this checkout; real decisions cannot be evaluated and knowledge stays mocked |
-| Engineering artifacts and exports | **Built (M4)** | Persistent static artifacts, owner approval, private ZIP downloads/events, production Docker image, local Compose and CI; GitHub publishing and deployment remain blocked |
+| Engineering artifacts and exports | **Built (M4)** | Persistent Gemini-generated artifacts, versioned regeneration, owner approval, private ZIP downloads/events; GitHub publishing and deployment remain blocked |
 
 ---
 

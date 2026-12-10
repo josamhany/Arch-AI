@@ -18,99 +18,206 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.CreateModel(
-            name='Project',
+            name="Project",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('title', models.CharField(max_length=200)),
-                ('idea_text', models.TextField(blank=True, default='')),
-                ('brief', models.JSONField(default=dict)),
-                ('brief_confirmed', models.BooleanField(default=False)),
-                ('status', models.CharField(default='draft', max_length=12)),
-                ('cached_stage_key', models.CharField(blank=True, max_length=30, null=True)),
-                ('cached_progress_pct', models.SmallIntegerField(default=0)),
-                ('archived_at', models.DateTimeField(blank=True, null=True)),
-                ('owner', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='owned_projects', to=settings.AUTH_USER_MODEL)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("title", models.CharField(max_length=200)),
+                ("idea_text", models.TextField(blank=True, default="")),
+                ("brief", models.JSONField(default=dict)),
+                ("brief_confirmed", models.BooleanField(default=False)),
+                ("status", models.CharField(default="draft", max_length=12)),
+                (
+                    "cached_stage_key",
+                    models.CharField(blank=True, max_length=30, null=True),
+                ),
+                ("cached_progress_pct", models.SmallIntegerField(default=0)),
+                ("archived_at", models.DateTimeField(blank=True, null=True)),
+                (
+                    "owner",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT,
+                        related_name="owned_projects",
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
             options={
-                'db_table': 'projects',
+                "db_table": "projects",
             },
         ),
         migrations.CreateModel(
-            name='ProjectFile',
+            name="ProjectFile",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ('original_name', models.CharField(max_length=255)),
-                ('file', models.FileField(max_length=500, upload_to=apps.projects.models.project_file_path)),
-                ('mime_type', models.CharField(max_length=100)),
-                ('size_bytes', models.IntegerField()),
-                ('sha256', models.CharField(max_length=64)),
-                ('extracted_text', models.TextField(blank=True, default='')),
-                ('extraction_status', models.CharField(default='pending', max_length=12)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('project', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='files', to='projects.project')),
-                ('uploaded_by', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='project_files', to=settings.AUTH_USER_MODEL)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("original_name", models.CharField(max_length=255)),
+                (
+                    "file",
+                    models.FileField(
+                        max_length=500, upload_to=apps.projects.models.project_file_path
+                    ),
+                ),
+                ("mime_type", models.CharField(max_length=100)),
+                ("size_bytes", models.IntegerField()),
+                ("sha256", models.CharField(max_length=64)),
+                ("extracted_text", models.TextField(blank=True, default="")),
+                (
+                    "extraction_status",
+                    models.CharField(default="pending", max_length=12),
+                ),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                (
+                    "project",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="files",
+                        to="projects.project",
+                    ),
+                ),
+                (
+                    "uploaded_by",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT,
+                        related_name="project_files",
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
             options={
-                'db_table': 'project_files',
+                "db_table": "project_files",
             },
         ),
         migrations.CreateModel(
-            name='ProjectMember',
+            name="ProjectMember",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ('role', models.CharField(max_length=12)),
-                ('added_at', models.DateTimeField(default=django.utils.timezone.now)),
-                ('project', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='members', to='projects.project')),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='project_memberships', to=settings.AUTH_USER_MODEL)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("role", models.CharField(max_length=12)),
+                ("added_at", models.DateTimeField(default=django.utils.timezone.now)),
+                (
+                    "project",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="members",
+                        to="projects.project",
+                    ),
+                ),
+                (
+                    "user",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="project_memberships",
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
             options={
-                'db_table': 'project_members',
+                "db_table": "project_members",
             },
         ),
         migrations.AddIndex(
-            model_name='project',
-            index=models.Index(fields=['owner', 'status'], name='projects_owner_status_idx'),
+            model_name="project",
+            index=models.Index(
+                fields=["owner", "status"], name="projects_owner_status_idx"
+            ),
         ),
         migrations.AddIndex(
-            model_name='project',
-            index=models.Index(fields=['-updated_at'], name='projects_updated_idx'),
+            model_name="project",
+            index=models.Index(fields=["-updated_at"], name="projects_updated_idx"),
         ),
         migrations.AddIndex(
-            model_name='project',
-            index=models.Index(condition=models.Q(('archived_at__isnull', True)), fields=['owner'], name='projects_owner_active_idx'),
+            model_name="project",
+            index=models.Index(
+                condition=models.Q(("archived_at__isnull", True)),
+                fields=["owner"],
+                name="projects_owner_active_idx",
+            ),
         ),
         migrations.AddConstraint(
-            model_name='project',
-            constraint=models.CheckConstraint(condition=models.Q(('status__in', ('draft', 'discovery', 'active', 'completed', 'archived'))), name='projects_status_check'),
+            model_name="project",
+            constraint=models.CheckConstraint(
+                condition=models.Q(
+                    (
+                        "status__in",
+                        ("draft", "discovery", "active", "completed", "archived"),
+                    )
+                ),
+                name="projects_status_check",
+            ),
         ),
         migrations.AddConstraint(
-            model_name='project',
-            constraint=models.CheckConstraint(condition=models.Q(('cached_progress_pct__gte', 0), ('cached_progress_pct__lte', 100)), name='projects_progress_check'),
+            model_name="project",
+            constraint=models.CheckConstraint(
+                condition=models.Q(
+                    ("cached_progress_pct__gte", 0), ("cached_progress_pct__lte", 100)
+                ),
+                name="projects_progress_check",
+            ),
         ),
         migrations.AddIndex(
-            model_name='projectfile',
-            index=models.Index(fields=['project', 'created_at'], name='proj_files_project_created_idx'),
+            model_name="projectfile",
+            index=models.Index(
+                fields=["project", "created_at"], name="proj_files_project_created_idx"
+            ),
         ),
         migrations.AddConstraint(
-            model_name='projectfile',
-            constraint=models.CheckConstraint(condition=models.Q(('size_bytes__gt', 0)), name='project_files_size_check'),
+            model_name="projectfile",
+            constraint=models.CheckConstraint(
+                condition=models.Q(("size_bytes__gt", 0)),
+                name="project_files_size_check",
+            ),
         ),
         migrations.AddConstraint(
-            model_name='projectfile',
-            constraint=models.CheckConstraint(condition=models.Q(('extraction_status__in', ('pending', 'ok', 'failed', 'unsupported'))), name='proj_files_extract_status_check'),
+            model_name="projectfile",
+            constraint=models.CheckConstraint(
+                condition=models.Q(
+                    (
+                        "extraction_status__in",
+                        ("pending", "ok", "failed", "unsupported"),
+                    )
+                ),
+                name="proj_files_extract_status_check",
+            ),
         ),
         migrations.AddIndex(
-            model_name='projectmember',
-            index=models.Index(fields=['user'], name='project_members_user_idx'),
+            model_name="projectmember",
+            index=models.Index(fields=["user"], name="project_members_user_idx"),
         ),
         migrations.AddConstraint(
-            model_name='projectmember',
-            constraint=models.UniqueConstraint(fields=('project', 'user'), name='proj_members_user_uniq'),
+            model_name="projectmember",
+            constraint=models.UniqueConstraint(
+                fields=("project", "user"), name="proj_members_user_uniq"
+            ),
         ),
         migrations.AddConstraint(
-            model_name='projectmember',
-            constraint=models.CheckConstraint(condition=models.Q(('role__in', ('owner', 'collaborator', 'reviewer'))), name='project_members_role_check'),
+            model_name="projectmember",
+            constraint=models.CheckConstraint(
+                condition=models.Q(("role__in", ("owner", "collaborator", "reviewer"))),
+                name="project_members_role_check",
+            ),
         ),
     ]

@@ -16,40 +16,112 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.CreateModel(
-            name='OnboardingQuestion',
+            name="OnboardingQuestion",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('area', models.CharField(max_length=30)),
-                ('text', models.TextField()),
-                ('options', models.JSONField()),
-                ('correct_option_id', models.CharField(max_length=20)),
-                ('weight', models.SmallIntegerField(default=1)),
-                ('order', models.IntegerField(default=0)),
-                ('is_active', models.BooleanField(default=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("area", models.CharField(max_length=30)),
+                ("text", models.TextField()),
+                ("options", models.JSONField()),
+                ("correct_option_id", models.CharField(max_length=20)),
+                ("weight", models.SmallIntegerField(default=1)),
+                ("order", models.IntegerField(default=0)),
+                ("is_active", models.BooleanField(default=True)),
             ],
             options={
-                'db_table': 'onboarding_questions',
-                'indexes': [models.Index(fields=['is_active', 'order'], name='onboarding_active_order_idx'), models.Index(fields=['area'], name='onboarding_area_idx')],
-                'constraints': [models.CheckConstraint(condition=models.Q(('area__in', ['architecture', 'database', 'backend', 'security', 'ai', 'devops'])), name='onboarding_area_check'), models.CheckConstraint(condition=models.Q(('weight__gte', 1), ('weight__lte', 5)), name='onboarding_weight_check')],
+                "db_table": "onboarding_questions",
+                "indexes": [
+                    models.Index(
+                        fields=["is_active", "order"],
+                        name="onboarding_active_order_idx",
+                    ),
+                    models.Index(fields=["area"], name="onboarding_area_idx"),
+                ],
+                "constraints": [
+                    models.CheckConstraint(
+                        condition=models.Q(
+                            (
+                                "area__in",
+                                [
+                                    "architecture",
+                                    "database",
+                                    "backend",
+                                    "security",
+                                    "ai",
+                                    "devops",
+                                ],
+                            )
+                        ),
+                        name="onboarding_area_check",
+                    ),
+                    models.CheckConstraint(
+                        condition=models.Q(("weight__gte", 1), ("weight__lte", 5)),
+                        name="onboarding_weight_check",
+                    ),
+                ],
             },
         ),
         migrations.CreateModel(
-            name='OnboardingAttempt',
+            name="OnboardingAttempt",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ('answers', models.JSONField()),
-                ('scores', models.JSONField()),
-                ('level', models.CharField(choices=[('beginner', 'Beginner'), ('intermediate', 'Intermediate'), ('advanced', 'Advanced')], max_length=12)),
-                ('started_at', models.DateTimeField()),
-                ('completed_at', models.DateTimeField(blank=True, null=True)),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='onboarding_attempts', to=settings.AUTH_USER_MODEL)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("answers", models.JSONField()),
+                ("scores", models.JSONField()),
+                (
+                    "level",
+                    models.CharField(
+                        choices=[
+                            ("beginner", "Beginner"),
+                            ("intermediate", "Intermediate"),
+                            ("advanced", "Advanced"),
+                        ],
+                        max_length=12,
+                    ),
+                ),
+                ("started_at", models.DateTimeField()),
+                ("completed_at", models.DateTimeField(blank=True, null=True)),
+                (
+                    "user",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="onboarding_attempts",
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
             options={
-                'db_table': 'onboarding_attempts',
-                'indexes': [models.Index(fields=['user', '-completed_at'], name='onboarding_user_completed_idx')],
-                'constraints': [models.CheckConstraint(condition=models.Q(('level__in', ['beginner', 'intermediate', 'advanced'])), name='onboarding_attempt_level_check')],
+                "db_table": "onboarding_attempts",
+                "indexes": [
+                    models.Index(
+                        fields=["user", "-completed_at"],
+                        name="onboarding_user_completed_idx",
+                    )
+                ],
+                "constraints": [
+                    models.CheckConstraint(
+                        condition=models.Q(
+                            ("level__in", ["beginner", "intermediate", "advanced"])
+                        ),
+                        name="onboarding_attempt_level_check",
+                    )
+                ],
             },
         ),
     ]

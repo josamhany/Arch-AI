@@ -44,6 +44,7 @@ class ArtifactRecord(BaseModel):
         choices=[(item.value, item.value) for item in ArtifactFormat],
     )
     content = models.TextField()
+    generation_provider = models.CharField(max_length=255, blank=True, default="")
     stage_key = models.CharField(
         max_length=30,
         choices=[(item.value, item.value) for item in StageKey],

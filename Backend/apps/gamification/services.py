@@ -56,9 +56,7 @@ class GamificationService:
     @transaction.atomic
     def handle_event(cls, event: DomainEvent) -> list[Achievement]:
         """Apply one typed domain event and return badges earned by it."""
-        _, created = ProcessedDomainEvent.objects.get_or_create(
-            event_id=event.event_id
-        )
+        _, created = ProcessedDomainEvent.objects.get_or_create(event_id=event.event_id)
         if not created:
             logger.info("Ignoring duplicate domain event event_id=%s", event.event_id)
             return []
@@ -117,11 +115,14 @@ class GamificationService:
             reason = f"stage.completed:{stage_key}"
         elif event_name == "export.created":
             reason = f"export.created:{payload.get('kind', '')}"
-            if project and XPEvent.objects.filter(
-                user=user,
-                project=project,
-                reason=reason,
-            ).exists():
+            if (
+                project
+                and XPEvent.objects.filter(
+                    user=user,
+                    project=project,
+                    reason=reason,
+                ).exists()
+            ):
                 amount = 0
         if amount:
             cls.award_xp(user, amount, reason, project, source_event_id)
@@ -243,9 +244,9 @@ class GamificationService:
                     "xp_reward": achievement.xp_reward,
                     "earned": record is not None,
                     "earned_at": record.earned_at.isoformat() if record else None,
-                    "project_id": str(record.project_id)
-                    if record and record.project_id
-                    else None,
+                    "project_id": (
+                        str(record.project_id) if record and record.project_id else None
+                    ),
                 }
             )
         return items

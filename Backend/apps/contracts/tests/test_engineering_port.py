@@ -16,9 +16,7 @@ def test_engineering_port_lists_completed_artifacts_and_exports(
 ) -> None:
     user_id = contract_user.pk
     project = (
-        confirmed_contract_project
-        if contract_backend == "real"
-        else contract_project
+        confirmed_contract_project if contract_backend == "real" else contract_project
     )
     project_id = project.pk
     mentor = service_registry.mentor()

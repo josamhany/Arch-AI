@@ -28,7 +28,7 @@
 |---|---|---|---|---|---|
 | INT-001 | MentorPort implementation | M2 | M2 | IMPLEMENTED | `apps/contracts/ports.py`; real `apps/orchestration/services.py` |
 | INT-002 | Enum values and DTO freeze | All | M2, M3, M4 | OPEN | `apps/contracts/enums.py`, `dtos.py` |
-| INT-003 | KnowledgePort and decision evaluator | M3 | M3 | BLOCKED | `apps/intelligence/` contains README only; mock `apps/contracts/mocks/knowledge.py` |
+| INT-003 | KnowledgePort and decision evaluator | M3 | M3 | IMPLEMENTED | `apps/intelligence/services.py`, `evaluation.py`; deterministic evaluator and embedding-dimension guard |
 | INT-004 | EngineeringPort, artifact approval, exports | M4 | M4 | IMPLEMENTED | `apps/engineering/`; GitHub export awaits authorization |
 | INT-005 | EventSink publishing | M2, M4 publish; M1 consumes | M2, M4 | IMPLEMENTED | M2 persists and drains workflow envelopes; M4 publishes after commit |
 | INT-006 | ServiceRegistry and backend switch | M1 | All | IMPLEMENTED | `apps/contracts/registry.py` |
@@ -63,22 +63,22 @@
 - How to verify: Contract tests and explicit approval from M2, M3, and M4.
 - Decision needed from the team? Yes, freeze the draft.
 
-### INT-003 KnowledgePort (M1 needs, M3 provides)
-- Status: BLOCKED
-- Owner who must act: M3
+### INT-003 KnowledgePort and decision evaluator (M1/M2 need, M3 provides)
+- Status: IMPLEMENTED
+- Owner who must act: M3 for future integration changes
 - What M1 assumes: The synchronous `KnowledgePort` contract in section 10.4.
-- What M3 must supply: A real `KnowledgeService` implementing both port methods and the idempotent evaluation adapter required by M2. `apps/intelligence` currently contains only its README.
+- What M3 supplies: A real `KnowledgeService` implementing retrieval, source associations, and competency evidence, plus an idempotent deterministic evaluation adapter. Evaluation remains rule-based and does not make model or network calls.
 - Contract version: 1.0.0
 - Used by (M1 files): `apps/workspace/`, `apps/progress/`, `apps/instructor/`
 - Mock to replace: `apps/contracts/mocks/knowledge.py`.
-- How to verify: `pytest apps/contracts/tests/test_knowledge_port.py --backend=real` after M3 supplies the implementation.
+- How to verify: `pytest apps/intelligence/tests apps/contracts/tests/test_knowledge_port.py`.
 - Decision needed from the team? No.
 
 ### INT-004 EngineeringPort, approval, and exports (M1 needs, M4 provides)
 - Status: IMPLEMENTED
 - Owner who must act: M4 for GitHub authorization configuration
 - What M1 assumes: The synchronous `EngineeringPort` contract in section 10.4.
-- What M4 supplies: A persistent `EngineeringService`, owner-only artifact approvals, static stage-gated artifacts, private ZIP export and authenticated download, and post-commit events. Its service tests pass.
+- What M4 supplies: A persistent `EngineeringService`, configurable model-generated stage artifacts, versioned regeneration, owner-only approvals, latest-approved-version ZIP export, authenticated download, and post-commit events.
 - Remaining: GitHub repository export requires team-provided authorization and consent-flow configuration.
 - Contract version: 1.0.0
 - Used by (M1 files): `apps/workspace/` artifact and export gateways.

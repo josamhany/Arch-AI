@@ -17,18 +17,59 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.CreateModel(
-            name='InstructorAssignment',
+            name="InstructorAssignment",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ('active', models.BooleanField(default=True)),
-                ('assigned_at', models.DateTimeField(default=django.utils.timezone.now)),
-                ('instructor', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='learner_assignments', to=settings.AUTH_USER_MODEL)),
-                ('learner', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='instructor_assignments', to=settings.AUTH_USER_MODEL)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("active", models.BooleanField(default=True)),
+                (
+                    "assigned_at",
+                    models.DateTimeField(default=django.utils.timezone.now),
+                ),
+                (
+                    "instructor",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="learner_assignments",
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
+                (
+                    "learner",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="instructor_assignments",
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
             options={
-                'db_table': 'instructor_assignments',
-                'indexes': [models.Index(fields=['learner'], name='assignment_learner_idx'), models.Index(fields=['instructor', 'active'], name='assign_instructor_active_idx')],
-                'constraints': [models.UniqueConstraint(fields=('instructor', 'learner'), name='instructor_learner_uniq'), models.CheckConstraint(condition=models.Q(('instructor', models.F('learner')), _negated=True), name='instructor_learner_distinct')],
+                "db_table": "instructor_assignments",
+                "indexes": [
+                    models.Index(fields=["learner"], name="assignment_learner_idx"),
+                    models.Index(
+                        fields=["instructor", "active"],
+                        name="assign_instructor_active_idx",
+                    ),
+                ],
+                "constraints": [
+                    models.UniqueConstraint(
+                        fields=("instructor", "learner"), name="instructor_learner_uniq"
+                    ),
+                    models.CheckConstraint(
+                        condition=models.Q(
+                            ("instructor", models.F("learner")), _negated=True
+                        ),
+                        name="instructor_learner_distinct",
+                    ),
+                ],
             },
         ),
     ]

@@ -1,8 +1,10 @@
 """M2 evaluation provider tests for the deterministic offline rubric."""
 
+import socket
 from uuid import uuid4
 
 import pytest
+from django.db import connection
 from django.utils import timezone
 
 from apps.contracts.dtos import (
@@ -102,3 +104,21 @@ def test_evaluator_rejects_justification_below_server_minimum():
 
     with pytest.raises(PortValidationError, match="40-4000"):
         provider.evaluate(request(uuid4(), "x" * 39))
+
+
+def test_evaluator_stays_offline_and_requires_rationale_marker(monkeypatch):
+    connection.ensure_connection()
+
+    def reject_network(*args, **kwargs):
+        raise AssertionError("the deterministic evaluator must not use the network")
+
+    monkeypatch.setattr(socket.socket, "connect", reject_network)
+    result = DeterministicEvaluationProvider().evaluate(
+        request(
+            uuid4(),
+            "This focused API supports shop owners with order status quickly.",
+        )
+    )
+
+    assert result.meets_rubric is False
+    assert "Needs revision" in result.feedback

@@ -27,7 +27,14 @@ if not apps.is_installed("apps.orchestration"):
     raise SkipTest("M2 test settings required")
 
 from ..events import drain_project
-from ..models import AgentRun, MentorMessage, StageApproval, WorkflowCheckpoint
+from ..models import (
+    AgentRun,
+    Decision,
+    DecisionOption,
+    MentorMessage,
+    StageApproval,
+    WorkflowCheckpoint,
+)
 from ..providers import Assessment, Card, Turn, authorize_tool_start
 from ..services import MentorService
 
@@ -168,6 +175,28 @@ class MentorTests(TransactionTestCase):
         )
         with self.assertRaises(PortUnavailable):
             self.s.send_message(self.u, self.p, "Architecture request", None)
+
+    def test_decision_card_and_usage_are_persisted_from_generation_provider(self):
+        card = self.card()
+        stored = Decision.objects.get(pk=card.id)
+        options = list(
+            DecisionOption.objects.filter(decision=stored).order_by("position")
+        )
+        message = MentorMessage.objects.get(decision=stored, role="mentor")
+
+        self.assertEqual(stored.question, "Which MVP?")
+        self.assertEqual(
+            [
+                (option.key, option.label, option.pros, option.cons)
+                for option in options
+            ],
+            [
+                ("faq", "faq", ["benefit"], ["cost"]),
+                ("orders", "orders", ["benefit"], ["cost"]),
+            ],
+        )
+        self.assertEqual(message.run.agent_key, "requirements")
+        self.assertEqual(message.run.tokens_used, 12)
 
     def test_pagination_and_isolation(self):
         card = self.card()

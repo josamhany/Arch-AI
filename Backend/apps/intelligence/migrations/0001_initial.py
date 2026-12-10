@@ -12,75 +12,147 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='KnowledgeSource',
+            name="KnowledgeSource",
             fields=[
-                ('source_id', models.CharField(max_length=16, primary_key=True, serialize=False)),
-                ('title', models.CharField(max_length=500)),
-                ('url', models.URLField(max_length=2048)),
-                ('version', models.CharField(blank=True, max_length=500)),
+                (
+                    "source_id",
+                    models.CharField(max_length=16, primary_key=True, serialize=False),
+                ),
+                ("title", models.CharField(max_length=500)),
+                ("url", models.URLField(max_length=2048)),
+                ("version", models.CharField(blank=True, max_length=500)),
             ],
             options={
-                'db_table': 'm3_knowledge_sources',
+                "db_table": "m3_knowledge_sources",
             },
         ),
         migrations.CreateModel(
-            name='KnowledgeDocument',
+            name="KnowledgeDocument",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('document_id', models.CharField(max_length=64, unique=True)),
-                ('domain_id', models.CharField(max_length=8)),
-                ('title', models.CharField(max_length=500)),
-                ('language', models.CharField(max_length=8)),
-                ('review_status', models.CharField(max_length=32)),
-                ('corpus_path', models.CharField(max_length=1024)),
-                ('source_ids', models.JSONField(default=list)),
-                ('content_sha256', models.CharField(max_length=64)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("document_id", models.CharField(max_length=64, unique=True)),
+                ("domain_id", models.CharField(max_length=8)),
+                ("title", models.CharField(max_length=500)),
+                ("language", models.CharField(max_length=8)),
+                ("review_status", models.CharField(max_length=32)),
+                ("corpus_path", models.CharField(max_length=1024)),
+                ("source_ids", models.JSONField(default=list)),
+                ("content_sha256", models.CharField(max_length=64)),
             ],
             options={
-                'db_table': 'm3_knowledge_documents',
-                'indexes': [models.Index(fields=['domain_id', 'language'], name='m3_doc_domain_lang')],
+                "db_table": "m3_knowledge_documents",
+                "indexes": [
+                    models.Index(
+                        fields=["domain_id", "language"], name="m3_doc_domain_lang"
+                    )
+                ],
             },
         ),
         migrations.CreateModel(
-            name='KnowledgeMessageSources',
+            name="KnowledgeMessageSources",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('project_id', models.UUIDField()),
-                ('message_id', models.UUIDField(unique=True)),
-                ('source_ids', models.JSONField(default=list)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("project_id", models.UUIDField()),
+                ("message_id", models.UUIDField(unique=True)),
+                ("source_ids", models.JSONField(default=list)),
             ],
             options={
-                'db_table': 'm3_message_sources',
-                'indexes': [models.Index(fields=['project_id', 'message_id'], name='m3_msg_sources')],
+                "db_table": "m3_message_sources",
+                "indexes": [
+                    models.Index(
+                        fields=["project_id", "message_id"], name="m3_msg_sources"
+                    )
+                ],
             },
         ),
         migrations.CreateModel(
-            name='KnowledgeChunk',
+            name="KnowledgeChunk",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('chunk_index', models.PositiveIntegerField()),
-                ('section', models.TextField(blank=True)),
-                ('page', models.PositiveIntegerField(blank=True, null=True)),
-                ('content', models.TextField()),
-                ('embedding', django.contrib.postgres.fields.ArrayField(base_field=models.FloatField(), blank=True, default=list, size=None)),
-                ('document', models.ForeignKey(db_column='document_id', on_delete=django.db.models.deletion.CASCADE, related_name='chunks', to='intelligence.knowledgedocument', to_field='document_id')),
-                ('source', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='chunks', to='intelligence.knowledgesource')),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("chunk_index", models.PositiveIntegerField()),
+                ("section", models.TextField(blank=True)),
+                ("page", models.PositiveIntegerField(blank=True, null=True)),
+                ("content", models.TextField()),
+                (
+                    "embedding",
+                    django.contrib.postgres.fields.ArrayField(
+                        base_field=models.FloatField(),
+                        blank=True,
+                        default=list,
+                        size=None,
+                    ),
+                ),
+                (
+                    "document",
+                    models.ForeignKey(
+                        db_column="document_id",
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="chunks",
+                        to="intelligence.knowledgedocument",
+                        to_field="document_id",
+                    ),
+                ),
+                (
+                    "source",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT,
+                        related_name="chunks",
+                        to="intelligence.knowledgesource",
+                    ),
+                ),
             ],
             options={
-                'db_table': 'm3_knowledge_chunks',
-                'indexes': [models.Index(fields=['document', 'chunk_index'], name='m3_chunk_doc_order'), django.contrib.postgres.indexes.GinIndex(django.contrib.postgres.search.SearchVector('content', config='simple'), name='m3_chunk_content_fts')],
-                'constraints': [models.UniqueConstraint(fields=('document', 'chunk_index'), name='m3_chunk_doc_index')],
+                "db_table": "m3_knowledge_chunks",
+                "indexes": [
+                    models.Index(
+                        fields=["document", "chunk_index"], name="m3_chunk_doc_order"
+                    ),
+                    django.contrib.postgres.indexes.GinIndex(
+                        django.contrib.postgres.search.SearchVector(
+                            "content", config="simple"
+                        ),
+                        name="m3_chunk_content_fts",
+                    ),
+                ],
+                "constraints": [
+                    models.UniqueConstraint(
+                        fields=("document", "chunk_index"), name="m3_chunk_doc_index"
+                    )
+                ],
             },
         ),
     ]

@@ -48,19 +48,19 @@ temporary database was removed after the run. The PostgreSQL test server was
 | FR-04 | done | `Backend/apps/orchestration/`, `Backend/apps/workspace/`; `pytest -q` -> `215 passed` |
 | FR-05 | done | `Backend/apps/orchestration/`; `pytest -q` -> `215 passed` |
 | FR-06 | done | `Backend/apps/orchestration/`; `pytest -q` -> `215 passed` |
-| FR-07 | missing | `Backend/apps/contracts/registry.py` points to absent `apps.intelligence.services.KnowledgeService`; real contracts -> missing import |
+| FR-07 | done | `Backend/apps/intelligence/services.py` implements `KnowledgeService`; `pytest apps/intelligence/tests apps/contracts/tests/test_knowledge_port.py` |
 | FR-08 | done | `Backend/apps/orchestration/`; `pytest -q` -> `215 passed` |
 | FR-09 | partial | `Backend/apps/engineering/`; local artifacts exist, but no real verification/release evidence; tests -> `215 passed` |
 | FR-10 | done | `Backend/apps/orchestration/`; `pytest -q` -> `215 passed` |
-| FR-11 | missing | No real M3 evaluator/knowledge implementation in `Backend/apps/intelligence/`; real contracts fail |
+| FR-11 | partial | `Backend/apps/intelligence/evaluation.py` provides a deterministic, network-free rubric; it is not model-based evaluation |
 | FR-12 | done | `Backend/apps/orchestration/`; `pytest -q` -> `215 passed` |
-| FR-13 | partial | `Backend/apps/engineering/`; static artifacts exist; execution/tooling scope remains incomplete; `pytest -q` |
+| FR-13 | partial | `Backend/apps/engineering/`; artifacts are Gemini-generated; generated-code execution/tooling remains incomplete; `pytest -q` |
 | FR-14 | partial | `Backend/apps/engineering/`; deployment/release verification absent; `pytest -q` |
 | FR-15 | partial | `Backend/apps/engineering/`; exports exist, GitHub authorization does not; `pytest -q` |
 | FR-16 | partial | `Backend/apps/engineering/`; no configured deployment provider; `pytest -q` |
 | FR-17 | done | `Backend/apps/progress/`, `Backend/apps/workspace/`; `pytest -q` -> `215 passed` |
 | FR-18 | done | `Backend/apps/gamification/`; `pytest -q` -> `215 passed` |
-| FR-19 | missing | Real competency evidence service absent; `Backend/apps/instructor/services.py` uses KnowledgePort and `--backend=real` cannot resolve KnowledgeService |
+| FR-19 | partial | `Backend/apps/intelligence/services.py` implements competency evidence through the real KnowledgePort; confirm parity against the feature inventory |
 | FR-20 | partial | `Backend/apps/instructor/`; report routes exist, but real competency unavailable; `pytest -q` |
 | FR-21 | partial | `Backend/apps/engineering/`; ZIP path exists, GitHub export awaits auth; `pytest -q` |
 | FR-22 | partial | `Backend/apps/engineering/`; GitHub publishing unavailable pending auth/consent; code/docs read |

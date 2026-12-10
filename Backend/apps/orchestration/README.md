@@ -36,7 +36,7 @@ The real mentor uses the Gemini Developer API for discovery and all eight stages
 with specialist mentors. Set `GEMINI_API_KEY` in the backend process environment.
 Each generation request has a 60-second timeout and one SDK retry. Gemini error
 messages are surfaced in a bounded, API-key-redacted `PortUnavailable` detail.
-The default model is `gemini-3.8-flash`. Override it with `M2_GEMINI_MODEL` and set
+The default model is `gemini-3.5-flash-lite`. Override it with `M2_GEMINI_MODEL` and set
 `M2_GEMINI_MAX_OUTPUT_TOKENS` to change the 4096-token output limit. The
 adapter requests low thinking on supported Gemini 3 text models. Responses
 are validated against the mentor DTOs before the conversation is saved.

@@ -7,23 +7,20 @@ from django.conf import settings
 from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.db.models import Max
 
 from apps.accounts.models import User
 from apps.contracts.dtos import DomainEvent, ProjectBriefDTO
 from apps.contracts.enums import (
     CompetencyArea,
-    DecisionStatus,
     EventType,
     Level,
     StageKey,
-    StageStatus,
 )
 from apps.contracts.registry import registry
-from apps.core.seed_providers import SeedGenerationProvider
 from apps.gamification.services import GamificationService
 from apps.instructor.models import InstructorAssignment
-from apps.intelligence.evaluation import DeterministicEvaluationProvider
-from apps.orchestration.services import MentorService
+from apps.orchestration.models import WorkflowCheckpoint
 from apps.projects.models import Project
 from apps.projects.services import BriefService, ProjectService
 
@@ -46,6 +43,11 @@ class Command(BaseCommand):
         if not settings.DEBUG and not options["force"]:
             raise CommandError(
                 "Refusing to run seed_demo when DEBUG=False without --force."
+            )
+        if settings.SERVICE_BACKENDS.get("mentor") == "real":
+            raise CommandError(
+                "seed_demo uses offline mentor data and refuses mentor=real. "
+                "Switch mentor to mock and restart the command process."
             )
 
         password = os.environ.get("DEMO_PASSWORD") or os.environ.get(
@@ -132,10 +134,9 @@ class Command(BaseCommand):
                         "that answers FAQs and tracks order status."
                     ),
                 )
-            if settings.SERVICE_BACKENDS.get("mentor") == "real":
-                self._seed_real_workflow(project, learner)
-            elif created_project:
+            if created_project:
                 self._seed_mock_workflow(project, learner)
+                self._record_offline_seed(project, "MockMentor")
 
         self.stdout.write(
             self.style.SUCCESS(
@@ -208,78 +209,30 @@ class Command(BaseCommand):
         )
 
     @staticmethod
-    def _seed_real_workflow(project, learner) -> None:
-        mentor = MentorService(
-            generation=SeedGenerationProvider(),
-            evaluation=DeterministicEvaluationProvider(),
-        )
-        stages = mentor.get_stage_map(project.pk)
-        discovery = next(
-            stage for stage in stages if stage.key == StageKey.DISCOVERY
-        )
-        if discovery.status == StageStatus.CURRENT:
-            draft = mentor.start_discovery(
-                learner.pk,
-                project.pk,
-                project.idea_text,
-                [],
-            )
-            if draft.brief is None:
-                raise CommandError(
-                    "The offline seed provider did not return a brief."
-                )
-            if project.brief_confirmed:
-                brief = ProjectBriefDTO.from_dict(project.brief)
-                mentor.accept_confirmed_brief(
-                    confirmation_id=uuid4(),
-                    user_id=learner.pk,
-                    project_id=project.pk,
-                    brief=brief,
-                )
-            else:
-                BriefService.update(project, draft.brief.to_dict())
-                BriefService.confirm(project, learner)
-
-        stages = mentor.get_stage_map(project.pk)
-        requirements = next(
-            stage for stage in stages if stage.key == StageKey.REQUIREMENTS
-        )
-        if requirements.status != StageStatus.CURRENT:
+    def _record_offline_seed(project, provider: str) -> None:
+        data = {
+            "provider": provider,
+            "decision_ids": [],
+            "artifact_ids": [],
+        }
+        checkpoint = WorkflowCheckpoint.objects.filter(
+            project=project,
+            kind="seeded_offline",
+        ).first()
+        if checkpoint:
+            checkpoint.data = data
+            checkpoint.save(update_fields=["data"])
             return
-        decisions = mentor.list_decisions(project.pk, StageKey.REQUIREMENTS)
-        decision = decisions[-1] if decisions else None
-        if decision is None:
-            mentor.send_message(
-                learner.pk,
-                project.pk,
-                "Our shop needs order tracking and FAQ support.",
-                None,
-            )
-            reply = mentor.send_message(
-                learner.pk,
-                project.pk,
-                "Which requirement should be delivered first?",
-                None,
-            )
-            decision = reply.decision
-            if decision is None:
-                raise CommandError(
-                    "The offline seed provider did not create a requirements "
-                    "decision."
-                )
-        if decision.status != DecisionStatus.APPROVED:
-            result = mentor.submit_decision(
-                learner.pk,
-                project.pk,
-                decision.id,
-                decision.options[0].id,
-                (
-                    "We should prioritize order tracking because it supports "
-                    "customer support needs and keeps the first release focused."
-                ),
-            )
-            if result.status != DecisionStatus.APPROVED:
-                raise CommandError(
-                    "The offline seed decision was not approved: "
-                    f"{result.feedback}"
-                )
+        latest_version = (
+            WorkflowCheckpoint.objects.filter(project=project).aggregate(
+                latest=Max("version")
+            )["latest"]
+            or 0
+        )
+        WorkflowCheckpoint.objects.create(
+            project=project,
+            version=latest_version + 1,
+            kind="seeded_offline",
+            dedupe_key=f"seed_demo:{project.pk}",
+            data=data,
+        )

@@ -2,6 +2,7 @@
 
 import io
 import logging
+import re
 import zipfile
 from collections.abc import Callable
 from datetime import UTC
@@ -14,6 +15,7 @@ from django.utils import timezone
 
 from apps.contracts.dtos import (
     ArtifactDTO,
+    DecisionOptionDTO,
     DomainEvent,
     ExportDTO,
     ReleaseEvidenceDTO,
@@ -23,6 +25,7 @@ from apps.contracts.enums import (
     ArtifactFormat,
     ArtifactStatus,
     ArtifactType,
+    DecisionStatus,
     EventType,
     ExportKind,
     ExportStatus,
@@ -31,9 +34,19 @@ from apps.contracts.enums import (
 )
 from apps.contracts.ports import EventSink, PortUnavailable
 from apps.core.exceptions import Conflict, NotFound, PermissionDenied, ValidationFailed
+from apps.orchestration.models import Decision, DecisionOption
+from apps.orchestration.stages import GUIDANCE
 from apps.projects.models import Project
 
 from .models import ArtifactRecord, ExportRecord, ReleaseRecord
+from .providers import (
+    ApprovedDecision,
+    ArtifactGenerationProvider,
+    ArtifactGenerationRequest,
+    GeneratedArtifact,
+    configured,
+    invoke,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -66,6 +79,64 @@ GENERATED_ARTIFACTS = {
 }
 
 
+def is_legacy_static_template(artifact: ArtifactRecord) -> bool:
+    """Recognize deterministic M4 content that predates model generation."""
+    content = artifact.content
+    if artifact.artifact_type == ArtifactType.ARCHITECTURE_DIAGRAM.value:
+        return content == (
+            "flowchart LR\n"
+            "  users[Project users] --> client[Client application]\n"
+            "  client --> api[Backend API]\n"
+            "  api --> data[(Project data)]\n"
+        )
+    if artifact.artifact_type == ArtifactType.DB_SCHEMA.value:
+        return bool(
+            re.fullmatch(
+                r"CREATE TABLE project_records_[0-9a-f]{12} \(\n"
+                r"    id UUID PRIMARY KEY,\n"
+                r"    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW\(\),\n"
+                r"    data JSONB NOT NULL DEFAULT '\{\}'::jsonb\n"
+                r"\);\n",
+                content,
+            )
+        )
+    if artifact.artifact_type != ArtifactType.REQUIREMENTS_DOC.value:
+        return False
+    brief = artifact.project.brief
+    if not isinstance(brief, dict):
+        return False
+    problem = brief.get("problem") or artifact.project.idea_text or "Not specified"
+    expected = "\n".join(
+        [
+            f"# {artifact.project.title} — Requirements",
+            "",
+            "## Problem",
+            str(problem),
+            "",
+            "## Target users",
+            _legacy_markdown_list(brief.get("target_users")),
+            "",
+            "## Initial scope",
+            _legacy_markdown_list(brief.get("scope")),
+            "",
+            "## Assumptions",
+            _legacy_markdown_list(brief.get("assumptions")),
+            "",
+            "## Open questions",
+            _legacy_markdown_list(brief.get("open_questions")),
+            "",
+        ]
+    )
+    return content == expected
+
+
+def _legacy_markdown_list(value) -> str:
+    if not isinstance(value, list) or not value:
+        return "- Not specified"
+    items = [item.strip() for item in value if isinstance(item, str) and item.strip()]
+    return "\n".join(f"- {item}" for item in items) or "- Not specified"
+
+
 class EngineeringService:
     """Implement EngineeringPort with project-scoped database records."""
 
@@ -73,39 +144,71 @@ class EngineeringService:
         self,
         stage_provider: Callable[[UUID], list[StageDTO]] | None = None,
         event_sink: EventSink | None = None,
+        artifact_provider: ArtifactGenerationProvider | None = None,
     ) -> None:
         self._stage_provider = stage_provider or self._load_stages
         self._event_sink = event_sink
+        self._artifact_provider = artifact_provider
 
-    @transaction.atomic
     def list_artifacts(
         self,
         project_id: UUID,
         stage_key: StageKey | None,
     ) -> list[ArtifactDTO]:
-        """Create missing static artifacts for completed stages and list them."""
+        """Create missing or legacy artifacts for completed stages and list them."""
         project = self._project(project_id)
         stages = self._stage_provider(project_id)
         completed_stages = {
             stage.key for stage in stages if stage.status == StageStatus.COMPLETED
         }
+        pending = []
         for key, (artifact_type, title, artifact_format) in GENERATED_ARTIFACTS.items():
             if key not in completed_stages:
                 continue
-            content = self._generate_content(project, key, artifact_format)
-            self._validate_content(content)
-            ArtifactRecord.objects.get_or_create(
-                project=project,
-                artifact_type=artifact_type.value,
-                version=1,
-                defaults={
-                    "title": title,
-                    "status": ArtifactStatus.DRAFT.value,
-                    "format": artifact_format.value,
-                    "content": content,
-                    "stage_key": key.value,
-                },
+            latest = (
+                ArtifactRecord.objects.filter(
+                    project=project,
+                    artifact_type=artifact_type.value,
+                )
+                .order_by("-version")
+                .first()
             )
+            if latest is not None and not is_legacy_static_template(latest):
+                continue
+            pending.append((key, artifact_type, title, artifact_format, latest))
+
+        if pending:
+            provider = self._artifact_provider or configured("M4_ARTIFACT_PROVIDER")
+            provider_name = f"{type(provider).__module__}.{type(provider).__qualname__}"
+            generated = []
+            for key, artifact_type, title, artifact_format, latest in pending:
+                request = self._generation_request(
+                    project,
+                    stages,
+                    key,
+                    artifact_type,
+                    title,
+                    artifact_format,
+                )
+                result = invoke(
+                    provider.generate_artifact,
+                    GeneratedArtifact,
+                    request,
+                )
+                self._validate_content(result.content)
+                generated.append(
+                    (
+                        key,
+                        artifact_type,
+                        title,
+                        artifact_format,
+                        latest,
+                        request,
+                        result,
+                        provider_name,
+                    )
+                )
+            self._persist_generated(project_id, generated)
 
         records = ArtifactRecord.objects.filter(project=project)
         if completed_stages:
@@ -116,7 +219,52 @@ class EngineeringService:
             records = records.none()
         if stage_key is not None:
             records = records.filter(stage_key=stage_key.value)
-        return [self._artifact_dto(record) for record in records.order_by("created_at")]
+        return [
+            self._artifact_dto(record)
+            for record in records.order_by("created_at")
+            if not is_legacy_static_template(record)
+        ]
+
+    def regenerate_artifact(
+        self,
+        project_id: UUID,
+        stage_key: StageKey,
+    ) -> ArtifactDTO:
+        """Explicitly create a new draft version for one completed artifact stage."""
+        project = self._project(project_id)
+        try:
+            artifact_type, title, artifact_format = GENERATED_ARTIFACTS[stage_key]
+        except KeyError as exc:
+            raise ValidationFailed("No artifact is configured for this stage.") from exc
+        stages = self._stage_provider(project_id)
+        if not any(
+            stage.key == stage_key and stage.status == StageStatus.COMPLETED
+            for stage in stages
+        ):
+            raise Conflict("Only completed stages can regenerate artifacts.")
+        request = self._generation_request(
+            project,
+            stages,
+            stage_key,
+            artifact_type,
+            title,
+            artifact_format,
+        )
+        provider = self._artifact_provider or configured("M4_ARTIFACT_PROVIDER")
+        result = invoke(provider.generate_artifact, GeneratedArtifact, request)
+        self._validate_content(result.content)
+        provider_name = f"{type(provider).__module__}.{type(provider).__qualname__}"
+        generated = (
+            stage_key,
+            artifact_type,
+            title,
+            artifact_format,
+            None,
+            request,
+            result,
+            provider_name,
+        )
+        return self._persist_generated(project_id, [generated], force=True)[0]
 
     def get_artifact(self, project_id: UUID, artifact_id: UUID) -> ArtifactDTO:
         """Return one project-owned artifact including its content."""
@@ -196,8 +344,12 @@ class EngineeringService:
             ArtifactRecord.objects.filter(
                 project=project,
                 status=ArtifactStatus.APPROVED.value,
-            ).order_by("artifact_type", "version")
+            ).order_by("artifact_type", "-version")
         )
+        latest_by_type = {}
+        for artifact in artifacts:
+            latest_by_type.setdefault(artifact.artifact_type, artifact)
+        artifacts = list(latest_by_type.values())
         if not artifacts:
             raise Conflict("Approve at least one artifact before exporting.")
         archive_bytes = self._build_zip(project, artifacts)
@@ -287,74 +439,150 @@ class EngineeringService:
         return project
 
     @staticmethod
+    def _generation_request(
+        project: Project,
+        stages: list[StageDTO],
+        stage_key: StageKey,
+        artifact_type: ArtifactType,
+        title: str,
+        artifact_format: ArtifactFormat,
+    ) -> ArtifactGenerationRequest:
+        if not isinstance(project.brief, dict):
+            raise PortUnavailable("Project brief is invalid for artifact generation.")
+        completed_keys = {
+            stage.key.value for stage in stages if stage.status == StageStatus.COMPLETED
+        }
+        approved = (
+            Decision.objects.filter(
+                stage__project=project,
+                stage__key__in=completed_keys,
+                stage__status=StageStatus.COMPLETED.value,
+                status=DecisionStatus.APPROVED.value,
+            )
+            .select_related("stage")
+            .order_by("stage__position", "created_at")
+        )
+        decisions = []
+        for decision in approved:
+            options = list(
+                DecisionOption.objects.filter(decision=decision).order_by("position")
+            )
+            if not any(
+                option.key == decision.selected_option_key for option in options
+            ):
+                raise PortUnavailable(
+                    "Approved decision is missing its selected option."
+                )
+            decisions.append(
+                ApprovedDecision(
+                    decision_id=str(decision.pk),
+                    stage_key=decision.stage.key,
+                    question=decision.question,
+                    selected_option_key=decision.selected_option_key,
+                    justification=decision.justification,
+                    options=[
+                        DecisionOptionDTO(
+                            option.key,
+                            option.label,
+                            option.pros,
+                            option.cons,
+                        )
+                        for option in options
+                    ],
+                )
+            )
+        guidance_title, description, entry_condition, exit_condition = GUIDANCE[
+            stage_key
+        ]
+        return ArtifactGenerationRequest(
+            project_title=project.title,
+            idea_text=project.idea_text,
+            brief=project.brief,
+            stage_key=stage_key.value,
+            artifact_type=artifact_type.value,
+            title=title,
+            format=artifact_format.value,
+            stage_guidance={
+                "title": guidance_title,
+                "description": description,
+                "entry_condition": entry_condition,
+                "exit_condition": exit_condition,
+            },
+            approved_decisions=decisions,
+        )
+
+    @staticmethod
+    def _persist_generated(
+        project_id: UUID,
+        generated: list[
+            tuple[
+                StageKey,
+                ArtifactType,
+                str,
+                ArtifactFormat,
+                ArtifactRecord | None,
+                ArtifactGenerationRequest,
+                GeneratedArtifact,
+                str,
+            ]
+        ],
+        *,
+        force: bool = False,
+    ) -> list[ArtifactDTO]:
+        created = []
+        with transaction.atomic():
+            project = Project.objects.select_for_update().get(pk=project_id)
+            for (
+                stage_key,
+                artifact_type,
+                title,
+                artifact_format,
+                expected_latest,
+                request,
+                result,
+                provider_name,
+            ) in generated:
+                latest = (
+                    ArtifactRecord.objects.select_for_update()
+                    .filter(project=project, artifact_type=artifact_type.value)
+                    .order_by("-version")
+                    .first()
+                )
+                if not force:
+                    if expected_latest is None and latest is not None:
+                        continue
+                    if expected_latest is not None and (
+                        latest is None or latest.pk != expected_latest.pk
+                    ):
+                        continue
+                version = latest.version + 1 if latest else 1
+                if latest is not None:
+                    latest.status = ArtifactStatus.SUPERSEDED.value
+                    latest.save(update_fields=["status", "updated_at"])
+                created.append(
+                    ArtifactRecord.objects.create(
+                        project=project,
+                        artifact_type=artifact_type.value,
+                        title=title,
+                        version=version,
+                        status=ArtifactStatus.DRAFT.value,
+                        format=artifact_format.value,
+                        content=result.content,
+                        generation_provider=provider_name,
+                        stage_key=stage_key.value,
+                        decision_ids=[
+                            decision.decision_id
+                            for decision in request.approved_decisions
+                        ],
+                    )
+                )
+        return [EngineeringService._artifact_dto(record) for record in created]
+
+    @staticmethod
     def _load_stages(project_id: UUID) -> list[StageDTO]:
         from apps.contracts.registry import registry
 
         return registry.mentor().get_stage_map(project_id)
-
-    @staticmethod
-    def _generate_content(
-        project: Project,
-        stage_key: StageKey,
-        artifact_format: ArtifactFormat,
-    ) -> str:
-        """Generate deterministic project documents; never execute project code."""
-        brief = project.brief if isinstance(project.brief, dict) else {}
-        if stage_key == StageKey.REQUIREMENTS:
-            problem = brief.get("problem") or project.idea_text or "Not specified"
-            return "\n".join(
-                [
-                    f"# {project.title} — Requirements",
-                    "",
-                    "## Problem",
-                    str(problem),
-                    "",
-                    "## Target users",
-                    EngineeringService._markdown_list(brief.get("target_users")),
-                    "",
-                    "## Initial scope",
-                    EngineeringService._markdown_list(brief.get("scope")),
-                    "",
-                    "## Assumptions",
-                    EngineeringService._markdown_list(brief.get("assumptions")),
-                    "",
-                    "## Open questions",
-                    EngineeringService._markdown_list(brief.get("open_questions")),
-                    "",
-                ]
-            )
-        if stage_key == StageKey.ARCHITECTURE:
-            return "\n".join(
-                [
-                    "flowchart LR",
-                    "  users[Project users] --> client[Client application]",
-                    "  client --> api[Backend API]",
-                    "  api --> data[(Project data)]",
-                    "",
-                ]
-            )
-        if stage_key == StageKey.DATABASE and artifact_format == ArtifactFormat.SQL:
-            table_name = f"project_records_{project.pk.hex[:12]}"
-            return "\n".join(
-                [
-                    f"CREATE TABLE {table_name} (",
-                    "    id UUID PRIMARY KEY,",
-                    "    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),",
-                    "    data JSONB NOT NULL DEFAULT '{}'::jsonb",
-                    ");",
-                    "",
-                ]
-            )
-        raise ValidationFailed("No static generator is configured for this stage.")
-
-    @staticmethod
-    def _markdown_list(value) -> str:
-        if not isinstance(value, list) or not value:
-            return "- Not specified"
-        items = [
-            item.strip() for item in value if isinstance(item, str) and item.strip()
-        ]
-        return "\n".join(f"- {item}" for item in items) or "- Not specified"
 
     @staticmethod
     def _validate_content(content: str) -> None:

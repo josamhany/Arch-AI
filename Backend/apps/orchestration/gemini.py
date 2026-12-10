@@ -45,7 +45,7 @@ def _provider_error_detail(error: errors.APIError) -> str:
 
 class GeminiGenerationProvider:
     def __init__(self):
-        self.model = os.environ.get("M2_GEMINI_MODEL", "gemini-3.8-flash").strip()
+        self.model = os.environ.get("M2_GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
         if not re.fullmatch(r"(?:models/)?[A-Za-z0-9][A-Za-z0-9._-]*", self.model):
             raise PortUnavailable("Invalid Gemini model configuration.")
         try:

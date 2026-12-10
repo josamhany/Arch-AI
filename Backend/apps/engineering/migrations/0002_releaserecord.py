@@ -8,28 +8,53 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('engineering', '0001_initial'),
-        ('projects', '0001_initial'),
+        ("engineering", "0001_initial"),
+        ("projects", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='ReleaseRecord',
+            name="ReleaseRecord",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('devops_decision_id', models.UUIDField()),
-                ('deployment_ref', models.URLField(max_length=2048)),
-                ('verification_ref', models.TextField()),
-                ('commit_sha', models.CharField(max_length=64)),
-                ('verified_at', models.DateTimeField()),
-                ('project', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='engineering_release_records', to='projects.project')),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("devops_decision_id", models.UUIDField()),
+                ("deployment_ref", models.URLField(max_length=2048)),
+                ("verification_ref", models.TextField()),
+                ("commit_sha", models.CharField(max_length=64)),
+                ("verified_at", models.DateTimeField()),
+                (
+                    "project",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="engineering_release_records",
+                        to="projects.project",
+                    ),
+                ),
             ],
             options={
-                'db_table': 'release_records',
-                'indexes': [models.Index(fields=['project', 'verified_at'], name='eng_release_project_verified')],
-                'constraints': [models.UniqueConstraint(fields=('project', 'devops_decision_id'), name='eng_release_proj_decision')],
+                "db_table": "release_records",
+                "indexes": [
+                    models.Index(
+                        fields=["project", "verified_at"],
+                        name="eng_release_project_verified",
+                    )
+                ],
+                "constraints": [
+                    models.UniqueConstraint(
+                        fields=("project", "devops_decision_id"),
+                        name="eng_release_proj_decision",
+                    )
+                ],
             },
         ),
     ]

@@ -9,23 +9,32 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('projects', '0001_initial'),
+        ("projects", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='MockMentorState',
+            name="MockMentorState",
             fields=[
-                ('project', models.OneToOneField(db_column='project_id', on_delete=django.db.models.deletion.CASCADE, primary_key=True, serialize=False, to='projects.project')),
-                ('stage_index', models.SmallIntegerField(default=0)),
-                ('turn_count', models.SmallIntegerField(default=0)),
-                ('messages', models.JSONField(default=list)),
-                ('decisions', models.JSONField(default=list)),
-                ('mode', models.CharField(default='learn', max_length=12)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
+                (
+                    "project",
+                    models.OneToOneField(
+                        db_column="project_id",
+                        on_delete=django.db.models.deletion.CASCADE,
+                        primary_key=True,
+                        serialize=False,
+                        to="projects.project",
+                    ),
+                ),
+                ("stage_index", models.SmallIntegerField(default=0)),
+                ("turn_count", models.SmallIntegerField(default=0)),
+                ("messages", models.JSONField(default=list)),
+                ("decisions", models.JSONField(default=list)),
+                ("mode", models.CharField(default="learn", max_length=12)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
             ],
             options={
-                'db_table': 'mock_mentor_state',
+                "db_table": "mock_mentor_state",
             },
         ),
     ]

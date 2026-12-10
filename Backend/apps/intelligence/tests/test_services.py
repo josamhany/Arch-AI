@@ -1,5 +1,6 @@
 """M3 retrieval, ingestion, evidence, and extraction service tests."""
 
+from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
@@ -34,6 +35,7 @@ from apps.intelligence.models import (
 )
 from apps.intelligence.services import (
     KnowledgeService,
+    _document_embeddings,
     _license_level,
     _local_embedding,
 )
@@ -184,6 +186,18 @@ def test_search_surfaces_embedding_outage(monkeypatch):
         KnowledgeService().search("retrieval", uuid4(), uuid4())
 
 
+def test_search_rejects_mixed_embedding_dimensions(monkeypatch):
+    _chunk()
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    monkeypatch.setattr(
+        "apps.intelligence.services._embedding",
+        lambda *args, **kwargs: [0.1, 0.2, 0.3],
+    )
+
+    with pytest.raises(PortUnavailable, match="re-ingest the corpus"):
+        KnowledgeService().search("retrieval", uuid4(), uuid4())
+
+
 def test_sources_are_resolved_from_m3_owned_association():
     service = KnowledgeService()
     _chunk()
@@ -222,6 +236,51 @@ def test_ingest_knowledge_verifies_manifest_and_loads_curated_documents(
     assert set(sources.values()) == {LicenseLevel.LINK_ONLY}
 
 
+def test_document_embeddings_retries_after_provider_rate_limit(monkeypatch):
+    from google import genai
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-only")
+    delays = []
+
+    class RateLimitError(Exception):
+        code = 429
+        details = {
+            "error": {
+                "details": [
+                    {
+                        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+                        "retryDelay": "17.5s",
+                    }
+                ]
+            }
+        }
+
+    class FakeClient:
+        def __init__(self):
+            self.models = self
+            self.calls = 0
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def embed_content(self, **kwargs):
+            self.calls += 1
+            if self.calls == 1:
+                raise RateLimitError
+            return SimpleNamespace(embeddings=[SimpleNamespace(values=[0.1, 0.2])])
+
+    client = FakeClient()
+    monkeypatch.setattr(genai, "Client", lambda **kwargs: client)
+    monkeypatch.setattr("apps.intelligence.services.time.sleep", delays.append)
+
+    assert _document_embeddings(["first chunk"]) == [[0.1, 0.2]]
+    assert client.calls == 2
+    assert delays == [17.5]
+
+
 def test_competency_uses_decision_stage_and_artifact_evidence(monkeypatch):
     from apps.contracts.registry import registry
 
@@ -248,9 +307,11 @@ def test_competency_uses_decision_stage_and_artifact_evidence(monkeypatch):
             key,
             key.value,
             index,
-            StageStatus.COMPLETED
-            if key == StageKey.ARCHITECTURE
-            else StageStatus.LOCKED,
+            (
+                StageStatus.COMPLETED
+                if key == StageKey.ARCHITECTURE
+                else StageStatus.LOCKED
+            ),
             "",
             [],
             [],

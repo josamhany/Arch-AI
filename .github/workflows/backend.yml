@@ -46,6 +46,11 @@ jobs:
         run: ruff check .
       - name: Django system check
         run: python manage.py check
+      - name: Check real backends are configured
+        env:
+          SERVICE_BACKENDS: mentor=real,knowledge=real,engineering=real
+          GEMINI_API_KEY: ci-only-not-used
+        run: python manage.py check_backends
       - name: Check migrations
         run: python manage.py makemigrations --check --dry-run
       - name: Test

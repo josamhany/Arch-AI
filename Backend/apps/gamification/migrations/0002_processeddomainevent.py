@@ -7,18 +7,24 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('gamification', '0001_initial'),
+        ("gamification", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='ProcessedDomainEvent',
+            name="ProcessedDomainEvent",
             fields=[
-                ('event_id', models.UUIDField(editable=False, primary_key=True, serialize=False)),
-                ('processed_at', models.DateTimeField(default=django.utils.timezone.now)),
+                (
+                    "event_id",
+                    models.UUIDField(editable=False, primary_key=True, serialize=False),
+                ),
+                (
+                    "processed_at",
+                    models.DateTimeField(default=django.utils.timezone.now),
+                ),
             ],
             options={
-                'db_table': 'processed_domain_events',
+                "db_table": "processed_domain_events",
             },
         ),
     ]

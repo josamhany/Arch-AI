@@ -105,9 +105,7 @@ class Command(BaseCommand):
                 f"{decision.id}, commit {commit_sha}."
             )
         )
-        self.stdout.write(
-            f"Final Review decision opened: {final_review.id}."
-        )
+        self.stdout.write(f"Final Review decision opened: {final_review.id}.")
 
     @staticmethod
     def _fetch_health(health_url: str) -> dict:

@@ -57,9 +57,11 @@ def test_mentor_port_discovery_decision_retry_and_approval(
         project_id,
         decision.id,
         decision.options[0].id,
-        "too short"
-        if contract_backend == "mock"
-        else "I choose this option without giving supporting reasons.",
+        (
+            "too short"
+            if contract_backend == "mock"
+            else "I choose this option without giving supporting reasons."
+        ),
     )
     assert weak.status == DecisionStatus.NEEDS_REVISION
     if contract_backend == "mock":
@@ -86,9 +88,7 @@ def test_mentor_port_discovery_decision_retry_and_approval(
     assert stages[1].status == StageStatus.COMPLETED
     assert stages[2].status == StageStatus.CURRENT
     if contract_backend == "mock":
-        assert [
-            event.type.value for event in service_registry.event_sink().events
-        ] == [
+        assert [event.type.value for event in service_registry.event_sink().events] == [
             "decision.needs_revision",
             "decision.approved",
             "stage.completed",
@@ -102,9 +102,7 @@ def test_mentor_port_discovery_decision_retry_and_approval(
         assert not pending_events().filter(project_id=project_id).exists()
         envelopes = [
             envelope
-            for checkpoint in WorkflowCheckpoint.objects.filter(
-                project_id=project_id
-            )
+            for checkpoint in WorkflowCheckpoint.objects.filter(project_id=project_id)
             for envelope in checkpoint.events
         ]
         event_ids = [envelope["event_id"] for envelope in envelopes]

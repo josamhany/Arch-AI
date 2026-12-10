@@ -7,6 +7,7 @@ import logging
 import math
 import os
 import re
+import time
 import zipfile
 from pathlib import Path
 from uuid import UUID
@@ -112,6 +113,14 @@ class KnowledgeService:
             if not candidates:
                 return []
             vector = _embedding(query, task_type="RETRIEVAL_QUERY")
+            stored_dimensions = {
+                len(chunk.embedding) for chunk in candidates if chunk.embedding
+            }
+            if stored_dimensions and stored_dimensions != {len(vector)}:
+                raise PortUnavailable(
+                    "Knowledge corpus embedding dimensions do not match the query "
+                    "model; re-ingest the corpus before searching."
+                )
             semantic = []
             for chunk in candidates:
                 score = _cosine(vector, chunk.embedding)
@@ -138,17 +147,13 @@ class KnowledgeService:
         if keyword_scores:
             keyword_floor = max(keyword_scores.values()) * keyword_ratio
             ranked = [
-                chunk
-                for chunk in ranked
-                if keyword_scores[chunk.pk] >= keyword_floor
+                chunk for chunk in ranked if keyword_scores[chunk.pk] >= keyword_floor
             ]
         semantic_rank = {
             chunk.pk: (rank, score)
             for rank, (chunk, score) in enumerate(semantic, start=1)
         }
-        keyword_rank = {
-            chunk.pk: rank for rank, chunk in enumerate(ranked, start=1)
-        }
+        keyword_rank = {chunk.pk: rank for rank, chunk in enumerate(ranked, start=1)}
         by_id = {chunk.pk: chunk for chunk, _ in semantic}
         by_id.update({chunk.pk: chunk for chunk in ranked})
         results = []
@@ -201,10 +206,7 @@ class KnowledgeService:
             raise PortValidationError("Expected a user UUID.")
         now = timezone.now()
         if project_id is None:
-            return [
-                CompetencyDTO(area, 0, 0, now)
-                for area in CompetencyArea
-            ]
+            return [CompetencyDTO(area, 0, 0, now) for area in CompetencyArea]
         if not isinstance(project_id, UUID):
             raise PortValidationError("Expected a project UUID or None.")
 
@@ -230,13 +232,10 @@ class KnowledgeService:
             stage = stages.get(stage_key)
             stage_completed = bool(stage and stage.status == StageStatus.COMPLETED)
             approved_artifacts = sum(
-                artifact.stage_key == stage_key
-                and artifact.status.value == "approved"
+                artifact.stage_key == stage_key and artifact.status.value == "approved"
                 for artifact in artifacts
             )
-            evidence_count = (
-                attempts + int(stage_completed) + approved_artifacts
-            )
+            evidence_count = attempts + int(stage_completed) + approved_artifacts
             score = min(
                 100,
                 int(40 * approved_decisions)
@@ -287,8 +286,7 @@ class KnowledgeService:
         if not isinstance(project_id, UUID) or not isinstance(message_id, UUID):
             raise PortValidationError("Expected project and message UUIDs.")
         if not isinstance(source_ids, list) or not all(
-            isinstance(source_id, str) and source_id.strip()
-            for source_id in source_ids
+            isinstance(source_id, str) and source_id.strip() for source_id in source_ids
         ):
             raise PortValidationError("Expected nonblank source IDs.")
         normalized = list(dict.fromkeys(source_ids))
@@ -366,10 +364,7 @@ class KnowledgeService:
     def ingest_corpus(self, corpus_root: Path | None = None) -> tuple[int, int]:
         """Load manifest-verified curated Markdown and their retrieval chunks."""
         knowledge_root = corpus_root or (
-            settings.BASE_DIR
-            / "apps"
-            / "intelligence"
-            / "M3_Knowledge_Base"
+            settings.BASE_DIR / "apps" / "intelligence" / "M3_Knowledge_Base"
         )
         metadata_root = knowledge_root / "05_Metadata"
         manifest = json.loads(
@@ -384,9 +379,7 @@ class KnowledgeService:
         documents_data = json.loads(
             (metadata_root / "documents.json").read_text(encoding="utf-8")
         )["documents"]
-        source_rows = {
-            source["source_id"]: source for source in sources_data
-        }
+        source_rows = {source["source_id"]: source for source in sources_data}
         _verify_manifest(manifest_hashes, metadata_root)
         KnowledgeSource.objects.bulk_create(
             [
@@ -490,9 +483,7 @@ def _verify_manifest(
 def _license_level(license_status: object) -> str:
     """Map only explicit corpus reuse statuses to the reusable level."""
     normalized = (
-        license_status.strip().casefold()
-        if isinstance(license_status, str)
-        else ""
+        license_status.strip().casefold() if isinstance(license_status, str) else ""
     )
     if normalized in {"reusable", "cleared_for_reuse"}:
         return LicenseLevel.REUSABLE
@@ -609,13 +600,30 @@ def _document_embeddings(texts: list[str]) -> list[list[float]]:
             ),
         ) as client:
             for start in range(0, len(texts), 50):
-                response = client.models.embed_content(
-                    model=model,
-                    contents=texts[start : start + 50],
-                    config=types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT"),
-                )
+                batch = texts[start : start + 50]
+                for attempt in range(3):
+                    try:
+                        response = client.models.embed_content(
+                            model=model,
+                            contents=batch,
+                            config=types.EmbedContentConfig(
+                                task_type="RETRIEVAL_DOCUMENT"
+                            ),
+                        )
+                        break
+                    except Exception as exc:
+                        delay = _embedding_rate_limit_retry_delay(exc)
+                        if delay is None or attempt == 2:
+                            raise
+                        logger.warning(
+                            "Gemini embedding rate limit reached; retrying in "
+                            "%.1f seconds (attempt %d/3).",
+                            delay,
+                            attempt + 1,
+                        )
+                        time.sleep(delay)
                 embeddings = response.embeddings or []
-                if len(embeddings) != len(texts[start : start + 50]):
+                if len(embeddings) != len(batch):
                     raise PortUnavailable(
                         "Gemini embedding response did not match the input batch."
                     )
@@ -626,6 +634,33 @@ def _document_embeddings(texts: list[str]) -> list[list[float]]:
         detail = _provider_error_detail(exc, api_key)
         raise PortUnavailable(f"Gemini embedding request failed: {detail}") from exc
     return vectors
+
+
+def _embedding_rate_limit_retry_delay(error: Exception) -> float | None:
+    if getattr(error, "code", None) != 429:
+        return None
+    details = getattr(error, "details", None)
+    if not isinstance(details, dict):
+        return None
+    error_details = details.get("error", details)
+    if not isinstance(error_details, dict):
+        return None
+    retry_details = error_details.get("details", [])
+    if not isinstance(retry_details, list):
+        return None
+    for item in retry_details:
+        if not isinstance(item, dict) or not item.get("@type", "").endswith(
+            "google.rpc.RetryInfo"
+        ):
+            continue
+        retry_delay = item.get("retryDelay", "")
+        if not isinstance(retry_delay, str):
+            continue
+        match = re.fullmatch(r"(\d+(?:\.\d+)?)s", retry_delay)
+        if match:
+            delay = float(match.group(1))
+            return delay if 0 <= delay <= 60 else None
+    return None
 
 
 def _embedding(text: str, *, task_type: str) -> list[float]:

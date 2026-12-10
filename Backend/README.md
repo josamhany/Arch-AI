@@ -41,7 +41,8 @@ cp .env.example .env
 ```
 
 Edit `.env` with a secret key, `DEMO_PASSWORD`, and the PostgreSQL credentials
-supplied by the database owner. Set `GEMINI_API_KEY` to enable M2's real mentor.
+supplied by the database owner. Set `GEMINI_API_KEY` to enable real M2 mentor
+and M4 artifact generation.
 Do not commit `.env` or any API key.
 
 ```sh
@@ -99,12 +100,11 @@ Set `SERVICE_BACKENDS` in `.env`, for example:
 SERVICE_BACKENDS=mentor=mock,knowledge=mock,engineering=mock
 ```
 
-M2's `MentorService` and M4's `EngineeringService` are available as real
-backends. M3 has not delivered
-its real `KnowledgeService` or evaluator in this checkout, so keep knowledge
-mocked. Switch only an implemented backend to `real`, then restart the process:
-`ServiceRegistry` caches each resolved service for that process lifetime. See
-[INTEGRATION.md](INTEGRATION.md).
+M2's `MentorService`, M3's `KnowledgeService` and deterministic evaluator, and
+M4's `EngineeringService` are available as real backends. Switch only an
+implemented backend to `real`, then restart the process: `ServiceRegistry`
+caches each resolved service for that process lifetime. `seed_demo` refuses
+`mentor=real` because it uses offline data. See [INTEGRATION.md](INTEGRATION.md).
 
 ## Project map
 
@@ -120,11 +120,12 @@ mocked. Switch only an implemented backend to `real`, then restart the process:
 
 M1 backend and UI are implemented. M2 provides a real `MentorPort` with
 confirmed-brief workflow creation, ten stages, decision-attempt persistence, and
-recoverable event delivery. Decision verdicts require M3's evaluator; it is not
-present in this checkout, so real decision submissions remain unavailable.
-M4 provides a real, persistent `EngineeringPort` for static artifacts, owner
-approval, ZIP exports, authenticated downloads, and post-commit events. GitHub
-authorization and a deployment provider also remain pending.
+recoverable event delivery. Decision verdicts use M3's deterministic,
+network-free rubric. M3 also provides knowledge retrieval and guarded Gemini
+embeddings. M4 provides a real, persistent `EngineeringPort` with configurable
+Gemini-generated artifacts, versioned regeneration, owner approval, ZIP
+exports, authenticated downloads, and post-commit events. GitHub authorization
+and a deployment provider also remain pending.
 
 For local development, copy `Backend/.env.example` to `Backend/.env` and run
 `docker compose --env-file Backend/.env up --build` from the repository root.
@@ -157,7 +158,7 @@ it for production.
 | Artifact approval and events | Done | Only the project owner may approve; `artifact.approved` and `export.created` publish after commit. Export XP is awarded once per kind per project. |
 | Private artifact exports | Done | ZIPs include approved text artifacts only, enforce content/archive size limits, and download through an authenticated project-member route. |
 | GitHub publishing | Blocked | Requires GitHub authorization and a user-consent flow; requests return an explicit unavailable response until configured. |
-| Scaffolds, generated tests, and sandbox execution | Deferred | The agreed scope is static artifacts only; generated code is not executed and no sandbox is provided. |
+| Scaffolds, generated tests, and sandbox execution | Deferred | Artifacts are model-generated documents; generated code is not executed and no sandbox is provided. |
 | Docker and CI delivery | Done | Non-root production image, local PostgreSQL Compose stack with migrations, and GitHub Actions checks/build. |
 | Cloud deployment | Pending | No deployment provider has been selected or configured. |
 

@@ -246,6 +246,10 @@ M2_RELEASE_PROVIDER = env(
     "M2_RELEASE_PROVIDER",
     default="apps.engineering.services.EngineeringService",
 )
+M4_ARTIFACT_PROVIDER = env(
+    "M4_ARTIFACT_PROVIDER",
+    default="apps.engineering.providers.GeminiArtifactGenerationProvider",
+)
 M3_SEMANTIC_COSINE_THRESHOLD = env.float(
     "M3_SEMANTIC_COSINE_THRESHOLD",
     default=0.75,

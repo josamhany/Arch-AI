@@ -67,7 +67,7 @@ class GeminiTests(TestCase):
                 os.environ,
                 {
                     "GEMINI_API_KEY": "test-only",
-                    "M2_GEMINI_MODEL": "gemini-3.8-flash",
+                    "M2_GEMINI_MODEL": "gemini-3.5-flash-lite",
                     "M2_GEMINI_MAX_OUTPUT_TOKENS": "2048",
                 },
             )
@@ -119,7 +119,7 @@ class GeminiTests(TestCase):
         )
         self.assertNotIn(str(self.context.user_id), args["contents"])
         self.assertNotIn(str(self.context.project_id), args["contents"])
-        self.assertEqual(args["model"], "gemini-3.8-flash")
+        self.assertEqual(args["model"], "gemini-3.5-flash-lite")
         cfg = args["config"]
         self.assertEqual(cfg.max_output_tokens, 2048)
         self.assertEqual(cfg.thinking_config.thinking_level, "LOW")
@@ -163,7 +163,7 @@ class GeminiTests(TestCase):
         self.assertEqual(reply.card.question, "Which workflow comes first?")
         (request,) = requests
         self.assertEqual(request.url.host, "generativelanguage.googleapis.com")
-        self.assertIn("gemini-3.8-flash:generateContent", request.url.path)
+        self.assertIn("gemini-3.5-flash-lite:generateContent", request.url.path)
         self.assertEqual(request.headers.get("x-goog-api-key"), "test-only")
         body = json.loads(request.content)
         self.assertIn(

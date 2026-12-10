@@ -100,8 +100,7 @@ class MockKnowledge:
         if not isinstance(project_id, UUID) or not isinstance(message_id, UUID):
             raise PortValidationError("Expected project and message UUIDs.")
         if not isinstance(source_ids, list) or not all(
-            isinstance(source_id, str) and source_id.strip()
-            for source_id in source_ids
+            isinstance(source_id, str) and source_id.strip() for source_id in source_ids
         ):
             raise PortValidationError("Expected nonblank source IDs.")
         self._message_sources[(project_id, message_id)] = list(

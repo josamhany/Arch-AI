@@ -12,12 +12,7 @@ class Command(BaseCommand):
     help = "Verify the M3 manifest and ingest curated knowledge into PostgreSQL."
 
     def handle(self, *args, **options) -> None:
-        root = (
-            settings.BASE_DIR
-            / "apps"
-            / "intelligence"
-            / "M3_Knowledge_Base"
-        )
+        root = settings.BASE_DIR / "apps" / "intelligence" / "M3_Knowledge_Base"
         documents, chunks = KnowledgeService().ingest_corpus(root)
         manifest = json.loads(
             (root / "05_Metadata" / "manifest.json").read_text(encoding="utf-8")

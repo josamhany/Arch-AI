@@ -1,13 +1,18 @@
 """Tests for graceful degradation when member ports raise PortUnavailable."""
 
+from datetime import UTC, datetime
+
 import pytest
 from django.contrib.auth import get_user_model
 
 # pyrefly: ignore[missing-import]
 from rest_framework.test import APIClient
 
+from apps.contracts.dtos import StageDTO
+from apps.contracts.enums import StageKey, StageStatus
 from apps.contracts.ports import PortUnavailable
 from apps.contracts.registry import registry
+from apps.engineering.services import EngineeringService
 from apps.projects.models import Project, ProjectMember
 
 pytestmark = pytest.mark.django_db
@@ -26,8 +31,8 @@ def test_workspace_and_progress_degrade_gracefully_on_port_unavailable(monkeypat
     )
     ProjectMember.objects.create(project=project, user=user, role="owner")
 
-    class BrokenEngineering:
-        def list_artifacts(self, project_id, stage_key=None):
+    class BrokenArtifactProvider:
+        def generate_artifact(self, request):
             raise PortUnavailable("Engineering offline")
 
     class BrokenMentor:
@@ -43,7 +48,22 @@ def test_workspace_and_progress_degrade_gracefully_on_port_unavailable(monkeypat
         def get_blockers(self, project_id):
             raise PortUnavailable("Blockers offline")
 
-    monkeypatch.setattr(registry, "engineering", lambda: BrokenEngineering())
+    engineering = EngineeringService(
+        stage_provider=lambda _project_id: [
+            StageDTO(
+                key=StageKey.REQUIREMENTS,
+                title="Requirements",
+                order=1,
+                status=StageStatus.COMPLETED,
+                description="",
+                entry_conditions=[],
+                exit_conditions=[],
+                completed_at=datetime.now(UTC),
+            )
+        ],
+        artifact_provider=BrokenArtifactProvider(),
+    )
+    monkeypatch.setattr(registry, "engineering", lambda: engineering)
     monkeypatch.setattr(registry, "mentor", lambda: BrokenMentor())
 
     client = APIClient()

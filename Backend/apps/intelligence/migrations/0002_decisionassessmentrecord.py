@@ -7,22 +7,30 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('intelligence', '0001_initial'),
+        ("intelligence", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='DecisionAssessmentRecord',
+            name="DecisionAssessmentRecord",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('attempt_id', models.UUIDField(unique=True)),
-                ('request_sha256', models.CharField(max_length=64)),
-                ('assessment_data', models.JSONField()),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("attempt_id", models.UUIDField(unique=True)),
+                ("request_sha256", models.CharField(max_length=64)),
+                ("assessment_data", models.JSONField()),
             ],
             options={
-                'db_table': 'm3_decision_assessments',
+                "db_table": "m3_decision_assessments",
             },
         ),
     ]

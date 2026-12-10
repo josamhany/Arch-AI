@@ -29,9 +29,7 @@ def test_knowledge_port_returns_contract_scores(
             },
         )
 
-    project_id = (
-        confirmed_contract_project.pk if contract_backend == "real" else None
-    )
+    project_id = confirmed_contract_project.pk if contract_backend == "real" else None
     scores = knowledge.get_competency(user_id, project_id)
     assert [score.area for score in scores] == list(CompetencyArea)
     if contract_backend == "mock":

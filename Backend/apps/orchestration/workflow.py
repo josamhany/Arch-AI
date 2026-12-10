@@ -67,9 +67,11 @@ def _advance(current: ProjectStage, target: ProjectStage, actor_id: UUID) -> lis
             user_id=actor_id,
             project_id=current.project_id,
             stage_key=StageKey(stage.key),
-            payload={**payload, "stage_key": stage.key}
-            if event_type == EventType.STAGE_STARTED
-            else payload,
+            payload=(
+                {**payload, "stage_key": stage.key}
+                if event_type == EventType.STAGE_STARTED
+                else payload
+            ),
         ).to_dict()
         for event_type, stage in (
             (EventType.STAGE_COMPLETED, current),

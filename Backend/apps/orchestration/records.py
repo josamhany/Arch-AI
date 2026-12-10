@@ -126,9 +126,11 @@ def blockers(project_id: UUID) -> list[BlockerDTO]:
         BlockerDTO(
             str(row.pk),
             StageKey(row.stage.key),
-            row.feedback
-            if row.status == "needs_revision"
-            else "Awaiting decision evaluation.",
+            (
+                row.feedback
+                if row.status == "needs_revision"
+                else "Awaiting decision evaluation."
+            ),
             "blocking",
         )
         for row in rows

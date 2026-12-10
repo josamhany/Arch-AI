@@ -59,8 +59,7 @@ class DeterministicEvaluationProvider:
         if (
             decision.status != DecisionStatus.SUBMITTED
             or not any(
-                option.id == decision.selected_option_id
-                for option in decision.options
+                option.id == decision.selected_option_id for option in decision.options
             )
             or not 40 <= len(justification) <= 4000
         ):
@@ -85,9 +84,7 @@ class DeterministicEvaluationProvider:
                     assessment_data=result.to_dict(),
                 )
         except IntegrityError:
-            record = DecisionAssessmentRecord.objects.get(
-                attempt_id=request.attempt_id
-            )
+            record = DecisionAssessmentRecord.objects.get(attempt_id=request.attempt_id)
         if record.request_sha256 != request_hash:
             raise PortValidationError(
                 "An attempt ID cannot be reused with different decision content."
@@ -111,9 +108,7 @@ def _assess(request: EvaluationRequest) -> Assessment:
         for word in WORD_PATTERN.findall(text)
         if len(word) > 3 and word.casefold() not in COMMON_WORDS
     }
-    has_rationale = bool(
-        justification_words.intersection(RATIONALE_MARKERS)
-    )
+    has_rationale = bool(justification_words.intersection(RATIONALE_MARKERS))
     grounded_in_scope = bool(justification_words.intersection(scope_words))
     enough_detail = len(justification_words) >= 8
     meets_rubric = enough_detail and has_rationale and grounded_in_scope
