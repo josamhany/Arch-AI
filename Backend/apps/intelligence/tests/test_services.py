@@ -30,8 +30,13 @@ from apps.intelligence.models import (
     KnowledgeChunk,
     KnowledgeDocument,
     KnowledgeSource,
+    LicenseLevel,
 )
-from apps.intelligence.services import KnowledgeService, _local_embedding
+from apps.intelligence.services import (
+    KnowledgeService,
+    _license_level,
+    _local_embedding,
+)
 
 pytestmark = pytest.mark.django_db
 
@@ -96,6 +101,61 @@ def test_search_returns_citations_and_all_available_scores(monkeypatch):
     assert type(hit).from_dict(hit.to_dict()) == hit
 
 
+def test_search_hides_link_only_content_but_keeps_citation(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    chunk = _chunk()
+    chunk.source.license_level = LicenseLevel.LINK_ONLY
+    chunk.source.save(update_fields=["license_level"])
+
+    hits = KnowledgeService().search(
+        "hybrid retrieval keyword search",
+        uuid4(),
+        uuid4(),
+    )
+
+    assert len(hits) == 1
+    hit = hits[0]
+    assert hit.content == ""
+    assert hit.source_id == chunk.source_id
+    assert hit.document_id == chunk.document_id
+    assert hit.title == chunk.document.title
+    assert hit.url == chunk.source.url
+    assert hit.version == chunk.source.version
+    assert hit.section == chunk.section
+    assert hit.page == chunk.page
+
+
+def test_search_returns_content_for_reusable_source(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    chunk = _chunk()
+    chunk.source.license_level = LicenseLevel.REUSABLE
+    chunk.source.save(update_fields=["license_level"])
+
+    hits = KnowledgeService().search(
+        "hybrid retrieval keyword search",
+        uuid4(),
+        uuid4(),
+    )
+
+    assert len(hits) == 1
+    assert hits[0].content == chunk.content
+
+
+@pytest.mark.parametrize(
+    ("status", "expected"),
+    [
+        ("reusable", LicenseLevel.REUSABLE),
+        (" ReUsAbLe ", LicenseLevel.REUSABLE),
+        ("cleared_for_reuse", LicenseLevel.REUSABLE),
+        ("limitations_recorded", LicenseLevel.LINK_ONLY),
+        ("needs_review", LicenseLevel.LINK_ONLY),
+        (None, LicenseLevel.LINK_ONLY),
+    ],
+)
+def test_license_level_uses_only_explicit_status(status, expected):
+    assert _license_level(status) == expected
+
+
 def test_search_empty_corpus_and_unsupported_stage_filter(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "")
     service = KnowledgeService()
@@ -154,6 +214,12 @@ def test_ingest_knowledge_verifies_manifest_and_loads_curated_documents(
     assert KnowledgeDocument.objects.count() == document_count
     assert KnowledgeChunk.objects.count() == chunk_count
     assert KnowledgeChunk.objects.filter(document__domain_id="D04").exists()
+    sources = {
+        source.source_id: source.license_level
+        for source in KnowledgeSource.objects.all()
+    }
+    assert len(sources) == 29
+    assert set(sources.values()) == {LicenseLevel.LINK_ONLY}
 
 
 def test_competency_uses_decision_stage_and_artifact_evidence(monkeypatch):

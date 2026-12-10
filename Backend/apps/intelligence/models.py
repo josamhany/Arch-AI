@@ -8,6 +8,11 @@ from django.db import models
 from apps.core.models import BaseModel
 
 
+class LicenseLevel(models.TextChoices):
+    LINK_ONLY = "link_only", "Link only"
+    REUSABLE = "reusable", "Reusable"
+
+
 class KnowledgeSource(models.Model):
     """Traceable source metadata referenced by curated knowledge chunks."""
 
@@ -15,6 +20,11 @@ class KnowledgeSource(models.Model):
     title = models.CharField(max_length=500)
     url = models.URLField(max_length=2048)
     version = models.CharField(max_length=500, blank=True)
+    license_level = models.CharField(
+        max_length=16,
+        choices=LicenseLevel.choices,
+        default=LicenseLevel.LINK_ONLY,
+    )
 
     class Meta:
         db_table = "m3_knowledge_sources"
