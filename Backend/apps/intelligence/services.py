@@ -42,6 +42,7 @@ from .models import (
     KnowledgeDocument,
     KnowledgeMessageSources,
     KnowledgeSource,
+    LicenseLevel,
 )
 
 logger = logging.getLogger(__name__)
@@ -172,7 +173,11 @@ class KnowledgeService:
                     source_id=chunk.source_id,
                     document_id=chunk.document_id,
                     title=chunk.document.title,
-                    content=chunk.content,
+                    content=(
+                        chunk.content
+                        if chunk.source.license_level == LicenseLevel.REUSABLE
+                        else ""
+                    ),
                     section=chunk.section or None,
                     page=chunk.page,
                     url=chunk.source.url,
@@ -390,11 +395,12 @@ class KnowledgeService:
                     title=source["title"],
                     url=source["source_url"],
                     version=source.get("source_version") or "",
+                    license_level=_license_level(source.get("license_status")),
                 )
                 for source in sources_data
             ],
             update_conflicts=True,
-            update_fields=["title", "url", "version"],
+            update_fields=["title", "url", "version", "license_level"],
             unique_fields=["source_id"],
         )
 
@@ -479,6 +485,16 @@ def _verify_manifest(
             raise PortUnavailable(
                 f"Knowledge manifest verification failed for {relative}."
             )
+
+
+def _license_level(license_status: object) -> str:
+    """Map only explicit corpus reuse statuses to the reusable level."""
+    normalized = str(license_status or "").strip().casefold()
+    if normalized in {"reusable", "cleared_for_reuse"}:
+        return LicenseLevel.REUSABLE
+    return LicenseLevel.LINK_ONLY
+
+
 def _split_markdown(
     markdown: str,
     default_source_ids: list[str],
